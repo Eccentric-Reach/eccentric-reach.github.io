@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eccentric Reach</title>
+<meta name="description" content="Eccentric Reach is a product studio and development agency: the team behind ReachSwap and AllDocs, and the developers of CodelessDev.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f1f);--ink:light-dark(#0e1220,#eef0f8);--muted:light-dark(#525a70,#a3aac0);--rule:light-dark(#e3e6ef,#232a44);--tint:light-dark(#f2f4fc,#121834);--blue:#163bd6;--deep:#0028c0;--orange:#ff6600;--link:light-dark(#163bd6,#8fa6ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+nav.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);max-width:1280px;margin:0 auto}
+nav.top img{height:30px;width:auto;display:block}
+nav.top .links{display:flex;gap:6px 22px;flex-wrap:wrap;font-weight:500}
+nav.top .links a{color:var(--ink);text-decoration:none}
+nav.top .links a:hover{color:var(--blue)}
+:root[data-theme=dark] nav.top .logo{background:#fff;border-radius:8px;padding:6px 10px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.top .logo{background:#fff;border-radius:8px;padding:6px 10px}}
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center}
+h1{font:800 clamp(42px,7vw,86px)/.98 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.035em;margin:0 0 22px}
+h1 .o{color:var(--orange)}
+.hero p.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:40ch;margin:0 0 12px;color:#e6eaff}
+.hero p.from{font-size:15px;color:#bcc7ff;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none}
+.btn.o{background:var(--orange);color:#fff}
+.btn.w{border:2px solid #fff;color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.mark{position:relative;aspect-ratio:1;max-width:340px;justify-self:center;width:100%}
+.mark img{width:100%;height:auto;display:block}
+@media(prefers-reduced-motion:no-preference){.mark img{animation:ecc 9s linear infinite;transform-origin:44% 56%}@keyframes ecc{to{rotate:360deg}}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #4a63e6;margin-top:36px}
+.facts div{padding:14px 12px 0 0}
+.facts b{display:block;font:800 clamp(28px,3.2vw,40px)/1.05 "Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:#bcc7ff}
+h2{font:800 clamp(28px,3.2vw,40px)/1.08 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 20px}
+h3{font:800 23px/1.2 "Hanken Grotesk",sans-serif;margin:0 0 4px}
+.plate{background:var(--tint);border-block:1px solid var(--rule)}
+.fig{position:relative;height:clamp(340px,42vw,480px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;font-size:15px;color:var(--muted);margin-top:10px}
+.item{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;padding:30px 0;border-top:1px solid var(--rule)}
+.item:first-of-type{border-top:3px solid var(--blue)}
+.tag{display:inline-block;font:600 12.5px/1 "IBM Plex Mono",monospace;color:var(--orange);margin-bottom:10px}
+.when{font-size:14.5px;color:var(--muted);margin-bottom:10px}
+.item p{margin:0 0 10px}
+.item ul{margin:0;padding-left:1.1em}
+.item li{margin:0 0 7px}
+.stack{font-size:14.5px;color:var(--muted);margin-top:12px}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:15.5px;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.svc div{border-top:3px solid var(--orange);padding-top:14px}
+.svc p{margin:0;font-size:16.5px}
+.svc .t{font-size:14.5px;color:var(--muted);margin-top:10px}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+ol.steps{margin:0;padding-left:1.25em}
+ol.steps li{margin:0 0 10px;padding-left:4px}
+ol.steps li::marker{font-weight:800;color:var(--blue)}
+.box{border:1px solid var(--rule);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.box p{margin:0 0 6px}
+.contact{background:var(--blue);color:#fff}
+.contact h2{color:#fff}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center}
+.contact a.big{color:#fff;font:800 clamp(20px,2.5vw,30px)/1.2 "Hanken Grotesk",sans-serif;overflow-wrap:anywhere}
+.contact p{color:#dbe2ff}
+footer{font-size:14.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap,.item,.how,.contact .grid{grid-template-columns:minmax(0,1fr);gap:22px}.mark{max-width:200px;justify-self:start}.svc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-bottom:1px solid #4a63e6;padding-bottom:10px}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Main">
+  <a href="#" class="logo" aria-label="Eccentric Reach home"><img src="logo.png" alt="eccentric reach" width="944" height="146"></a>
+  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#how">How we work</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Persuasive<br>by nature<span class="o">.</span></h1>
+      <p class="lede">Eccentric Reach is a product studio and development agency. We build software people use, then the landing pages and ad campaigns that bring them users.</p>
+      <p class="from">From the team behind ReachSwap and AllDocs, and the developers of CodelessDev.</p>
+      <div class="cta">
+        <a class="btn o" href="mailto:emmanuelpraiise@gmail.com">Start a project</a>
+        <a class="btn w" href="#work">See our work</a>
+      </div>
+      <div class="facts" aria-label="Key figures">
+        <div><b>3</b><span>live products</span></div>
+        <div><b>18</b><span>chains, one token address</span></div>
+        <div><b>650+</b><span>automated contract tests</span></div>
+      </div>
+    </div>
+    <div class="mark" aria-hidden="true"><img src="icon-white.png" alt="" width="251" height="251"></div>
+  </div>
+</header>
+
+<section class="band plate" aria-label="CodelessDev deterministic factory">
+  <div class="wrap">
+    <div class="fig"><svg id="s" role="img" aria-label="One factory address connected to the 18 EVM chains where CodelessDev deploys tokens."></svg></div>
+    <div class="figcap"><span>The CodelessDev factory sits at one address on 18 EVM chains, so a token lands at the same address on every one. We built the contracts, the app and the backend around it.</span><a href="https://bscscan.com/address/0x296661BcD6a8D314d9Ba2e1112a0Eb6b37101F2E#code">Verified factory on BscScan</a></div>
+  </div>
+</section>
+
+<main>
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Work</h2>
+
+    <article class="item">
+      <div>
+        <span class="tag">built for 1000PDF</span>
+        <h3>CodelessDev</h3>
+        <div class="when">No-code, multichain token launchpad · Dec 2025 to now</div>
+        <p>Pick a token type, set taxes or rewards, pay in the chain’s coin or in 1000PDF, and deploy to the same address on many chains in one flow.</p>
+        <div class="links"><a href="https://codelessdev.org">codelessdev.org</a><a href="https://bscscan.com/address/0x1FfC9F13351862B419e2b8Ac1d73E4e3211d2D38#code">Reward factory contract</a></div>
+      </div>
+      <div>
+        <ul>
+          <li>The full contract suite: five token types, five token factories (including a deterministic factory on 18 EVM chains and one paid in 1000PDF through a TWAP price oracle), DEX router adapters and an on-chain ads payment contract.</li>
+          <li>A developer API platform: API keys, usage tiers and rate limits, subscriptions paid on-chain and a developer console.</li>
+          <li>Gasless multichain deploys: pay once on BNB Chain and a relayer deploys on the other chains; 21 chains supported.</li>
+          <li>A token security scanner that simulates a buy and a sell against the live chain, plus a live market terminal, an ads marketplace and a referral program.</li>
+        </ul>
+        <div class="stack">Solidity, Hardhat, OpenZeppelin · React 19, TypeScript · Node.js, PostgreSQL · nginx, systemd</div>
+      </div>
+    </article>
+
+    <article class="item">
+      <div>
+        <span class="tag">our product</span>
+        <h3>ReachSwap</h3>
+        <div class="when">Decentralized exchange on LOOP Network · Aug 2025 to now</div>
+        <p>Swaps, liquidity, live charts and token pages. The first product to come out of Eccentric Reach.</p>
+        <div class="links"><a href="https://reachswap.app">reachswap.app</a></div>
+      </div>
+      <div>
+        <ul>
+          <li>AMM contracts (factory, pair, router), a liquidity locker, a multisender and the RHUNT project payment contracts.</li>
+          <li>An indexer and pricing engine over 190,000+ trades, with live prices and charts over WebSockets.</li>
+          <li>Routing across two DEXs by liquidity, pair pages with charts and trades, and a Telegram buy bot.</li>
+        </ul>
+        <div class="stack">Solidity · Next.js, TypeScript · Node.js, Socket.IO, PostgreSQL</div>
+      </div>
+    </article>
+
+    <article class="item">
+      <div>
+        <span class="tag">our product</span>
+        <h3>AllDocs</h3>
+        <div class="when">Document editor and converter · Jan 2026 to now</div>
+        <p>Edit and convert PDF, Word, Excel and PowerPoint files in the browser. Free, with no sign-up.</p>
+        <div class="links"><a href="https://getalldocs.com">getalldocs.com</a></div>
+      </div>
+      <div>
+        <ul>
+          <li>Edit PDF text in place, read scanned pages with OCR, add signatures, stamps and watermarks.</li>
+          <li>Converts between formats through a shared document model, so edits survive the trip.</li>
+          <li>Uploaded files are deleted automatically after 24 hours.</li>
+        </ul>
+        <div class="stack">Next.js, TypeScript · Python (PyMuPDF, OpenCV, Tesseract) · Rust</div>
+      </div>
+    </article>
+
+    <article class="item">
+      <div>
+        <span class="tag">in development for 1000PDF</span>
+        <h3>1000PDF Wallet</h3>
+        <div class="when">Non-custodial mobile wallet</div>
+        <p>Bitcoin, EVM chains, Solana, TON and TRON in one wallet.</p>
+      </div>
+      <div>
+        <ul>
+          <li>Security first: keys never leave the device, and every transaction is decoded and checked on the device before it is signed.</li>
+          <li>Each milestone is independently reviewed before it ships.</li>
+        </ul>
+        <div class="stack">Rust core · Android and iOS</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="services" style="padding-top:0">
+  <div class="wrap">
+    <h2>What we build for you</h2>
+    <div class="svc">
+      <div><h3>Tokens and smart contracts</h3><p>Custom tokens and launch support on EVM chains, factories, lockers, payment contracts, and security reviews before you go live.</p><p class="t">First delivery in 2 to 5 days.</p></div>
+      <div><h3>Web apps and platforms</h3><p>Full-stack products from a spec to a deployed service: dashboards, APIs, indexers, document tools.</p><p class="t">Scoped into weekly milestones.</p></div>
+      <div><h3>Landing pages and Facebook ads</h3><p>Pages built to convert, and ad campaigns that send them the right people.</p><p class="t">Page live in 72 hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" style="padding-top:0">
+  <div class="wrap how">
+    <div>
+      <h2>How we work</h2>
+      <ol class="steps">
+        <li>A short call or message about what you need.</li>
+        <li>A fixed scope and price, in writing, within 24 hours.</li>
+        <li>50% to start; the first milestone lands in 48 to 72 hours.</li>
+        <li>Daily progress updates; the balance when you approve the delivery.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="box"><h3>Payment</h3><p>Payoneer invoice (card or bank transfer), USDT or USDC, or local bank transfer. Invoices and receipts for every payment.</p></div>
+      <div class="box"><h3>Founder</h3><p><a href="https://d-praiise.github.io">Ekpe Emmanuel Praise</a>, full-stack and smart-contract engineer. B.Sc. Geology, University of Port Harcourt.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band contact" id="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Have a project in mind?</h2>
+      <p>Tell us what you want built and when you need it. We’ll reply with a scope and a price.</p>
+    </div>
+    <div><a class="big" href="mailto:emmanuelpraiise@gmail.com">emmanuelpraiise@gmail.com</a></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap"><span>Eccentric Reach · Nigeria, working worldwide (WAT, UTC+1)</span><span><a href="https://reachswap.app">ReachSwap</a> · <a href="https://getalldocs.com">AllDocs</a></span></div>
+</footer>
+
+<script>
+{
+  const chains = ["Ethereum","BNB Chain","Base","Arbitrum","Optimism","Polygon","Avalanche","Sonic","Monad","Sei","Plasma","Stable","HyperEVM","Gnosis","Cronos","PulseChain","Linea","Robinhood Chain"];
+  const short = { "Robinhood Chain": "Robinhood", "BNB Chain": "BNB" };
+  const s = document.getElementById('s');
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight;
+    const narrow = W < 560;
+    const cx = W / 2, cy = H / 2;
+    const rx = narrow ? Math.max(70, W / 2 - 88) : Math.min(W / 2 - 110, 470), ry = H / 2 - 34;
+    let g = '';
+    chains.forEach((full, i) => {
+      const name = narrow ? (short[full] || full) : full;
+      const a = -Math.PI / 2 + i * (2 * Math.PI / chains.length);
+      const x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
+      const anchor = Math.abs(Math.cos(a)) < .2 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
+      const dx = anchor === 'start' ? 10 : anchor === 'end' ? -10 : 0;
+      const dy = Math.abs(Math.cos(a)) < .2 ? (Math.sin(a) < 0 ? -12 : 20) : 5;
+      g += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#163bd6" stroke-opacity=".3" stroke-width="1.3"/>`;
+      g += `<circle cx="${x}" cy="${y}" r="${narrow ? 4.5 : 6}" fill="var(--bg)" stroke="#163bd6" stroke-width="2.2"/>`;
+      g += `<text x="${x + dx}" y="${y + dy}" text-anchor="${anchor}" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="${narrow ? 12 : 15}" fill="var(--ink)" style="paint-order:stroke;stroke:var(--tint);stroke-width:4px">${name}</text>`;
+    });
+    const label = narrow ? '0x2966…1F2E' : '0x296661…37101F2E';
+    const bw = narrow ? 134 : 234, bh = narrow ? 40 : 54;
+    g += `<rect x="${cx - bw / 2}" y="${cy - bh / 2}" width="${bw}" height="${bh}" rx="12" fill="#ff6600"/>`;
+    g += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-weight="600" font-size="${narrow ? 13 : 17}" fill="#fff">${label}</text>`;
+    g += `<text x="${cx}" y="${cy + bh / 2 + 21}" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="${narrow ? 12 : 14}" fill="var(--muted)" style="paint-order:stroke;stroke:var(--tint);stroke-width:4px">same factory address on every chain</text>`;
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    s.innerHTML = g;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(s);
+}
+</script>
+</body>
+</html>
