@@ -1,284 +1,339 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eccentric Reach</title>
-<meta name="description" content="Eccentric Reach is a product studio and development agency: the team behind ReachSwap and AllDocs, and the developers of CodelessDev.">
-<link rel="icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<title>Eccentric Reach: product studio and development agency</title>
+<meta name="description" content="We build software people use, then the landing pages and ads that bring them users.">
+<meta name="theme-color" content="#00073e">
+<link rel="canonical" href="https://eccentric-reach.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eccentric Reach">
+<meta property="og:title" content="Eccentric Reach: persuasive by nature">
+<meta property="og:description" content="We build software people use, then the landing pages and ads that bring them users.">
+<meta property="og:url" content="https://eccentric-reach.github.io/">
+<meta property="og:image" content="https://eccentric-reach.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/HankenGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-mark.webp" as="image" media="(min-width:761px)">
+<link rel="preload" href="img/hero-mark-tall.webp" as="image" media="(max-width:760px)">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f1f);--ink:light-dark(#0e1220,#eef0f8);--muted:light-dark(#525a70,#a3aac0);--rule:light-dark(#e3e6ef,#232a44);--tint:light-dark(#f2f4fc,#121834);--blue:#163bd6;--deep:#0028c0;--orange:#ff6600;--link:light-dark(#163bd6,#8fa6ff)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--link);text-underline-offset:3px}
-.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
-nav.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);max-width:1280px;margin:0 auto}
-nav.top img{height:30px;width:auto;display:block}
-nav.top .links{display:flex;gap:6px 22px;flex-wrap:wrap;font-weight:500}
-nav.top .links a{color:var(--ink);text-decoration:none}
-nav.top .links a:hover{color:var(--blue)}
-:root[data-theme=dark] nav.top .logo{background:#fff;border-radius:8px;padding:6px 10px}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.top .logo{background:#fff;border-radius:8px;padding:6px 10px}}
-.hero{background:var(--deep);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center}
-h1{font:800 clamp(42px,7vw,86px)/.98 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.035em;margin:0 0 22px}
-h1 .o{color:var(--orange)}
-.hero p.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:40ch;margin:0 0 12px;color:#e6eaff}
-.hero p.from{font-size:15px;color:#bcc7ff;margin:0}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none}
-.btn.o{background:var(--orange);color:#fff}
-.btn.w{border:2px solid #fff;color:#fff}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.mark{position:relative;aspect-ratio:1;max-width:340px;justify-self:center;width:100%}
-.mark img{width:100%;height:auto;display:block}
-@media(prefers-reduced-motion:no-preference){.mark img{animation:ecc 9s linear infinite;transform-origin:44% 56%}@keyframes ecc{to{rotate:360deg}}}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #4a63e6;margin-top:36px}
-.facts div{padding:14px 12px 0 0}
-.facts b{display:block;font:800 clamp(28px,3.2vw,40px)/1.05 "Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums}
-.facts span{font-size:14px;color:#bcc7ff}
-h2{font:800 clamp(28px,3.2vw,40px)/1.08 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 20px}
-h3{font:800 23px/1.2 "Hanken Grotesk",sans-serif;margin:0 0 4px}
-.plate{background:var(--tint);border-block:1px solid var(--rule)}
-.fig{position:relative;height:clamp(380px,46vw,580px)}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.figcap{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;font-size:15px;color:var(--muted);margin-top:10px}
-.chainlist{display:none;margin:12px 0 4px;font-size:14px;line-height:1.75;text-align:center;color:var(--ink)}
-@media(max-width:639px){.chainlist{display:block}}
-.item{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;padding:30px 0;border-top:1px solid var(--rule)}
-.item:first-of-type{border-top:3px solid var(--blue)}
-.tag{display:inline-block;font:600 12.5px/1 "IBM Plex Mono",monospace;color:var(--orange);margin-bottom:10px}
-.when{font-size:14.5px;color:var(--muted);margin-bottom:10px}
-.item p{margin:0 0 10px}
-.item ul{margin:0;padding-left:1.1em}
-.item li{margin:0 0 7px}
-.stack{font-size:14.5px;color:var(--muted);margin-top:12px}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:15.5px;font-weight:500}
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.svc div{border-top:3px solid var(--orange);padding-top:14px}
-.svc p{margin:0;font-size:16.5px}
-.svc .t{font-size:14.5px;color:var(--muted);margin-top:10px}
-.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-ol.steps{margin:0;padding-left:1.25em}
-ol.steps li{margin:0 0 10px;padding-left:4px}
-ol.steps li::marker{font-weight:800;color:var(--blue)}
-.box{border:1px solid var(--rule);border-radius:14px;padding:18px 20px;margin-bottom:16px}
-.box p{margin:0 0 6px}
-.contact{background:var(--blue);color:#fff}
-.contact h2{color:#fff}
-.contact .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center}
-.contact a.big{color:#fff;font:800 clamp(20px,2.5vw,30px)/1.2 "Hanken Grotesk",sans-serif;overflow-wrap:anywhere}
-.contact p{color:#dbe2ff}
-.contact .tg{margin:14px 0 0;font-size:16px}
-.contact .tg a{color:#fff;font-weight:700;text-underline-offset:3px}
-footer{font-size:14.5px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
-@media(max-width:860px){.hero .wrap,.item,.how,.contact .grid{grid-template-columns:minmax(0,1fr);gap:22px}.hero .wrap{position:relative}.mark{position:absolute;top:4px;right:6px;width:84px;max-width:84px;margin:0}.mark img{transform-origin:50% 50%}.svc{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:360px){h1{font-size:38px}.mark{width:64px;max-width:64px}}
-@media(max-width:600px){nav.top{flex-wrap:nowrap;padding-block:14px}nav.top img{height:24px}nav.top .links .full{display:none}nav.top .links .contact-link{background:var(--orange);color:#fff;border-radius:10px;padding:9px 16px;font-weight:700}.fig{height:330px}.facts{margin-top:28px}.facts div{padding:12px 8px 0 0}.facts b{font-size:27px}.facts span{display:block;font-size:12.5px;line-height:1.3}body{font-size:16.5px}}
+:root{
+  --night:#00073e; --well:#0a1f86; --brass:#d4a548; --ember:#ff7a24; --chalk:#f1f3ff; --haze:#a9b3e3;
+  --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --gut:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{background:var(--night);color:var(--chalk);-webkit-text-size-adjust:100%}
+body{margin:0;font:500 17px/1.6 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:6px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1}
+p{margin:0}
+
+/* header */
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:24px var(--gut)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px/1 var(--sans);letter-spacing:-.015em}
+.brand img{width:28px;height:28px}
+.top nav{display:flex;align-items:center;gap:30px;font-weight:600;font-size:15.5px}
+.top nav a{text-decoration:none;color:var(--chalk);opacity:.82}
+.top nav a:hover{opacity:1}
+
+/* actions */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font:700 16px/1 var(--sans);text-decoration:none;white-space:nowrap}
+.btn.go{background:var(--ember);color:#fff}
+.btn.quiet{box-shadow:inset 0 0 0 1.5px rgba(241,243,255,.34);color:var(--chalk)}
+.btn svg{width:13px;height:13px;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+/* hero: the stamped mark, with the machine inside its ring */
+.hero{position:relative;min-height:max(720px,100vh);display:flex;align-items:flex-end;padding:0 var(--gut) clamp(44px,9vh,96px);overflow:hidden;isolation:isolate}
+.hero-img{--s:min(1080px,80vw,118vh);position:absolute;z-index:-1;left:calc(69% - var(--s) / 2);top:calc(47% - var(--s) / 2);width:var(--s);height:var(--s);margin:0;
+  -webkit-mask:radial-gradient(closest-side,#000 79%,transparent);mask:radial-gradient(closest-side,#000 79%,transparent)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-copy{max-width:40rem}
+.hero h1{font-size:clamp(56px,8.4vw,122px);letter-spacing:-.05em;line-height:.9}
+.hero h1 span{color:var(--ember)}
+.lede{margin-top:28px;font-size:clamp(19px,1.65vw,23px);line-height:1.45;max-width:27em}
+
+/* the machine: one wheel position per screen */
+.machine{padding-top:clamp(90px,15vh,160px)}
+.machine-head{padding:0 var(--gut);max-width:60rem}
+h2{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.04em}
+.machine-head p{margin-top:20px;font-size:clamp(18px,1.5vw,21px);color:var(--haze);max-width:30em}
+.steps{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,88px);min-height:100vh;padding:48px var(--gut)}
+.slot{position:relative;margin:0;justify-self:end;width:min(100%,560px);aspect-ratio:4/5}
+.slot img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask:radial-gradient(ellipse 50% 46% at 50% 43%,#000 66%,transparent);mask:radial-gradient(ellipse 50% 46% at 50% 43%,#000 66%,transparent)}
+.note{position:absolute;left:0;top:4%;font:500 14px/1.45 var(--mono);color:var(--chalk);pointer-events:none}
+.note small{display:block;font-size:12.5px;color:var(--haze)}
+.lead{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lead path{fill:none;stroke:rgba(241,243,255,.75);stroke-width:1}
+.lead circle{fill:var(--chalk)}
+.step-copy{max-width:31rem}
+.wheel{width:58px;height:58px;margin-bottom:30px;overflow:visible}
+.step h3{font-size:clamp(42px,4.8vw,68px);letter-spacing:-.045em}
+.what{margin-top:16px;font:700 clamp(21px,2vw,28px)/1.25 var(--sans);letter-spacing:-.015em}
+.detail{margin-top:16px;color:var(--haze);font-size:18px;max-width:28em}
+.addr{display:inline-block;margin-top:26px;font:500 16px var(--mono);text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:1.5px;text-underline-offset:7px}
+.yours .what{color:var(--chalk)}
+.yours .mailto{display:block;margin-top:22px;font:500 15px var(--mono);color:var(--haze)}
+
+/* the film */
+.film{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:center;padding:clamp(100px,15vh,170px) var(--gut);
+  background:radial-gradient(52% 64% at 74% 50%,rgba(10,31,134,.6),transparent 72%)}
+.film-copy p{margin-top:22px;font-size:clamp(18px,1.5vw,21px);color:var(--haze);max-width:29em}
+.film-copy .spec{font:500 14.5px/1.65 var(--mono);color:var(--chalk);max-width:34em}
+.poster{position:relative;margin:0;justify-self:center;width:min(100%,350px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(212,165,72,.45),0 40px 110px rgba(0,0,0,.5)}
+.poster img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:78px;height:78px;border:0;border-radius:50%;background:var(--ember);color:#fff;cursor:pointer}
+.play svg{width:24px;height:24px;margin-left:4px}
+.poster video{width:100%;height:100%;object-fit:cover;background:#000;display:block}
+
+/* what we build, how we work */
+.build{padding:clamp(90px,13vh,150px) var(--gut) clamp(70px,10vh,120px)}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,56px);margin-top:52px}
+.offer article{border-top:2px solid var(--brass);padding-top:24px}
+.offer h3{font-size:25px;letter-spacing:-.02em;line-height:1.15}
+.offer p{margin-top:12px;color:var(--haze);font-size:16.5px;max-width:24em}
+.offer .when{margin-top:16px;color:var(--chalk);font-weight:700;font-size:15.5px}
+.how{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(80px,12vh,130px)}
+.how h3,.terms h3{font-size:25px;letter-spacing:-.02em;line-height:1.15}
+.how ol{margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:15px 0;border-top:1px solid rgba(169,179,227,.2);color:var(--haze)}
+.how li::before{content:counter(s);font:800 20px/1.4 var(--sans);color:var(--brass)}
+.terms{display:grid;gap:34px;align-content:start}
+.terms p{margin-top:10px;color:var(--haze);font-size:16.5px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(90px,14vh,170px) var(--gut) clamp(70px,10vh,120px);background:linear-gradient(180deg,transparent,rgba(10,31,134,.5))}
+.endcard{justify-self:center;width:min(100%,460px)}
+.contact p{margin-top:20px;font-size:clamp(18px,1.6vw,22px);color:var(--haze)}
+.mail{display:inline-block;margin-top:44px;font:600 clamp(20px,2.4vw,34px)/1.3 var(--mono);color:var(--ember);text-decoration:none;border-bottom:2px solid currentColor;white-space:nowrap}
+.tg{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:12px;font-size:17px;color:var(--haze)}
+.tg a{font:600 17px var(--mono);color:var(--chalk);margin-right:12px;text-underline-offset:5px;text-decoration-color:var(--brass)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding:28px var(--gut) 44px;border-top:1px solid rgba(169,179,227,.16);font-size:14.5px;color:var(--haze)}
+footer nav{display:flex;gap:20px}
+
+@media (max-width:760px){
+  .top{padding:18px var(--gut)}
+  .top nav a:not(.to-contact){display:none}
+  .hero{min-height:100svh;padding-bottom:34px}
+  .hero-img{left:0;top:0;width:100%;height:72svh;
+    -webkit-mask:linear-gradient(transparent,#000 10%,#000 62%,transparent);mask:linear-gradient(transparent,#000 10%,#000 62%,transparent)}
+  .hero-img img{object-position:50% 36%}
+  .lede{margin-top:20px}
+  .actions{margin-top:28px}
+  .btn{min-height:50px;padding:0 20px}
+  .step{grid-template-columns:minmax(0,1fr);min-height:0;gap:4px;padding:24px var(--gut) 72px}
+  .slot{justify-self:stretch;width:auto;margin:0 calc(var(--gut) * -1)}
+  .note{left:var(--gut);top:2.5%;padding:7px 11px;border-radius:9px;background:rgba(0,7,62,.8)}
+  .lead{display:none}
+  .wheel{margin-bottom:22px}
+  .film{grid-template-columns:minmax(0,1fr)}
+  .poster{width:min(80%,300px)}
+  .offer,.how{grid-template-columns:minmax(0,1fr)}
+  .offer{gap:36px}
+  .contact{grid-template-columns:minmax(0,1fr)}
+  .mail{white-space:normal}
+  .endcard{width:auto;margin:8px calc(var(--gut) * -1) 0}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-
-<nav class="top" aria-label="Main">
-  <a href="#" class="logo" aria-label="Eccentric Reach home"><img src="logo.png" alt="eccentric reach" width="944" height="146"></a>
-  <div class="links"><a class="full" href="#work">Work</a><a class="full" href="#services">Services</a><a class="full" href="#how">How we work</a><a class="contact-link" href="#contact">Contact</a></div>
-</nav>
-
-<header class="band hero">
-  <div class="wrap">
-    <div>
-      <h1>Persuasive<br>by nature<span class="o">.</span></h1>
-      <p class="lede">Eccentric Reach is a product studio and development agency. We build software people use, then the landing pages and ad campaigns that bring them users.</p>
-      <p class="from">From the team behind ReachSwap and AllDocs, and the developers of CodelessDev.</p>
-      <div class="cta">
-        <a class="btn o" href="mailto:info.eccentricreach@gmail.com">Start a project</a>
-        <a class="btn w" href="#work">See our work</a>
-      </div>
-      <div class="facts" aria-label="Key figures">
-        <div><b>3</b><span>live products</span></div>
-        <div><b>18</b><span>chains, one token address</span></div>
-        <div><b>650+</b><span>automated contract tests</span></div>
-      </div>
-    </div>
-    <div class="mark" aria-hidden="true"><img src="icon-white.png" alt="" width="251" height="251"></div>
-  </div>
+<header class="top">
+  <a class="brand" href="#top"><img src="img/icon.png" alt=""><span>eccentric reach</span></a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#film">Film</a><a href="#build">Services</a><a class="to-contact" href="#contact">Contact</a></nav>
 </header>
 
-<section class="band plate" aria-label="CodelessDev deterministic factory">
-  <div class="wrap">
-    <div class="fig"><svg id="s" role="img" aria-label="One factory address connected to the 18 EVM chains where CodelessDev deploys tokens."></svg></div>
-    <p class="chainlist">Ethereum · BNB Chain · Base · Arbitrum · Optimism · Polygon · Avalanche · Sonic · Monad · Sei · Plasma · Stable · HyperEVM · Gnosis · Cronos · PulseChain · Linea · Robinhood Chain</p>
-    <div class="figcap"><span>The CodelessDev factory sits at one address on 18 EVM chains, so a token lands at the same address on every one. We built the contracts, the app and the backend around it.</span><a href="https://bscscan.com/address/0x296661BcD6a8D314d9Ba2e1112a0Eb6b37101F2E#code">Verified factory on BscScan</a></div>
-  </div>
-</section>
-
 <main>
-<section class="band" id="work">
-  <div class="wrap">
-    <h2>Work</h2>
-
-    <article class="item">
-      <div>
-        <span class="tag">built for 1000PDF</span>
-        <h3>CodelessDev</h3>
-        <div class="when">No-code, multichain token launchpad · Dec 2025 to now</div>
-        <p>Pick a token type, set taxes or rewards, pay in the chain’s coin or in 1000PDF, and deploy to the same address on many chains in one flow.</p>
-        <div class="links"><a href="https://codelessdev.org">codelessdev.org</a><a href="https://bscscan.com/address/0x1FfC9F13351862B419e2b8Ac1d73E4e3211d2D38#code">Reward factory contract</a></div>
-      </div>
-      <div>
-        <ul>
-          <li>The full contract suite: five token types, five token factories (including a deterministic factory on 18 EVM chains and one paid in 1000PDF through a TWAP price oracle), DEX router adapters and an on-chain ads payment contract.</li>
-          <li>A developer API platform: API keys, usage tiers and rate limits, subscriptions paid on-chain and a developer console.</li>
-          <li>Gasless multichain deploys: pay once on BNB Chain and a relayer deploys on the other chains; 21 chains supported.</li>
-          <li>A token security scanner that simulates a buy and a sell against the live chain, plus a live market terminal, an ads marketplace and a referral program.</li>
-        </ul>
-        <div class="stack">Solidity, Hardhat, OpenZeppelin · React 19, TypeScript · Node.js, PostgreSQL · nginx, systemd</div>
-      </div>
-    </article>
-
-    <article class="item">
-      <div>
-        <span class="tag">our product</span>
-        <h3>ReachSwap</h3>
-        <div class="when">Decentralized exchange on LOOP Network · Aug 2025 to now</div>
-        <p>Swaps, liquidity, live charts and token pages. The first product to come out of Eccentric Reach.</p>
-        <div class="links"><a href="https://reachswap.app">reachswap.app</a></div>
-      </div>
-      <div>
-        <ul>
-          <li>AMM contracts (factory, pair, router), a liquidity locker, a multisender and the RHUNT project payment contracts.</li>
-          <li>An indexer and pricing engine over 190,000+ trades, with live prices and charts over WebSockets.</li>
-          <li>Routing across two DEXs by liquidity, pair pages with charts and trades, and a Telegram buy bot.</li>
-        </ul>
-        <div class="stack">Solidity · Next.js, TypeScript · Node.js, Socket.IO, PostgreSQL</div>
-      </div>
-    </article>
-
-    <article class="item">
-      <div>
-        <span class="tag">our product</span>
-        <h3>AllDocs</h3>
-        <div class="when">Document editor and converter · Jan 2026 to now</div>
-        <p>Edit and convert PDF, Word, Excel and PowerPoint files in the browser. Free, with no sign-up.</p>
-        <div class="links"><a href="https://getalldocs.com">getalldocs.com</a></div>
-      </div>
-      <div>
-        <ul>
-          <li>Edit PDF text in place, read scanned pages with OCR, add signatures, stamps and watermarks.</li>
-          <li>Converts between formats through a shared document model, so edits survive the trip.</li>
-          <li>Uploaded files are deleted automatically after 24 hours.</li>
-        </ul>
-        <div class="stack">Next.js, TypeScript · Python (PyMuPDF, OpenCV, Tesseract) · Rust</div>
-      </div>
-    </article>
-
-    <article class="item">
-      <div>
-        <span class="tag">in development for 1000PDF</span>
-        <h3>1000PDF Wallet</h3>
-        <div class="when">Non-custodial mobile wallet</div>
-        <p>Bitcoin, EVM chains, Solana, TON and TRON in one wallet.</p>
-      </div>
-      <div>
-        <ul>
-          <li>Security first: keys never leave the device, and every transaction is decoded and checked on the device before it is signed.</li>
-          <li>Each milestone is independently reviewed before it ships.</li>
-        </ul>
-        <div class="stack">Rust core · Android and iOS</div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="band" id="services" style="padding-top:0">
-  <div class="wrap">
-    <h2>What we build for you</h2>
-    <div class="svc">
-      <div><h3>Tokens and smart contracts</h3><p>Custom tokens and launch support on EVM chains, factories, lockers, payment contracts, and security reviews before you go live.</p><p class="t">First delivery in 2 to 5 days.</p></div>
-      <div><h3>Web apps and platforms</h3><p>Full-stack products from a spec to a deployed service: dashboards, APIs, indexers, document tools.</p><p class="t">Scoped into weekly milestones.</p></div>
-      <div><h3>Landing pages and Facebook ads</h3><p>Pages built to convert, and ad campaigns that send them the right people.</p><p class="t">Page live in 72 hours.</p></div>
+<section class="hero" id="top">
+  <figure class="hero-img">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/hero-mark-tall.webp">
+      <img src="img/hero-mark.webp" alt="The Eccentric Reach mark stamped in orange, with the product wheel visible through its ring" width="1080" height="1080" fetchpriority="high">
+    </picture>
+  </figure>
+  <div class="hero-copy">
+    <h1>Persuasive by nature<span>.</span></h1>
+    <p class="lede">We build software people use, then the landing pages and ads that bring them users.</p>
+    <div class="actions">
+      <a class="btn go" href="#contact">Tell us what you want built</a>
+      <a class="btn quiet" href="#film" data-play><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>Watch the film</a>
     </div>
   </div>
 </section>
 
-<section class="band" id="how" style="padding-top:0">
-  <div class="wrap how">
+<section class="machine" id="work" aria-labelledby="work-h">
+  <div class="machine-head">
+    <h2 id="work-h">Things that move.</h2>
+    <p>The products we built and run today, and one slot still open.</p>
+  </div>
+  <ol class="steps">
+    <li class="step" data-pos="0">
+      <figure class="slot">
+        <img src="img/step-reachswap.webp" alt="ReachSwap's medallion at the top of the wheel" width="1080" height="1350" loading="lazy">
+        <svg class="lead" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M110 40L122 122"/><circle cx="122" cy="122" r="2.5"/></svg>
+        <figcaption class="note">ReachSwap<small>live since Aug 2025</small></figcaption>
+      </figure>
+      <div class="step-copy">
+        <svg class="wheel" viewBox="0 0 58 58" aria-hidden="true"></svg>
+        <h3>ReachSwap</h3>
+        <p class="what">A crypto exchange.</p>
+        <p class="detail">Swaps, liquidity and token pages on LOOP Network, with live prices and charts.</p>
+        <a class="addr" href="https://reachswap.app">reachswap.app</a>
+      </div>
+    </li>
+    <li class="step" data-pos="1">
+      <figure class="slot">
+        <img src="img/step-alldocs.webp" alt="AllDocs' medallion at the top of the wheel" width="1080" height="1350" loading="lazy">
+        <svg class="lead" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M110 40L122 122"/><circle cx="122" cy="122" r="2.5"/></svg>
+        <figcaption class="note">AllDocs<small>free, no sign-up</small></figcaption>
+      </figure>
+      <div class="step-copy">
+        <svg class="wheel" viewBox="0 0 58 58" aria-hidden="true"></svg>
+        <h3>AllDocs</h3>
+        <p class="what">A free PDF and other document editor.</p>
+        <p class="detail">Edit PDF text in place, sign, and convert between PDF, Word, Excel and PowerPoint in your browser.</p>
+        <a class="addr" href="https://getalldocs.com">getalldocs.com</a>
+      </div>
+    </li>
+    <li class="step" data-pos="2">
+      <figure class="slot">
+        <img src="img/step-codelessdev.webp" alt="CodelessDev's medallion at the top of the wheel" width="1080" height="1350" loading="lazy">
+        <svg class="lead" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M110 40L122 122"/><circle cx="122" cy="122" r="2.5"/></svg>
+        <figcaption class="note">CodelessDev<small>built for 1000PDF</small></figcaption>
+      </figure>
+      <div class="step-copy">
+        <svg class="wheel" viewBox="0 0 58 58" aria-hidden="true"></svg>
+        <h3>CodelessDev</h3>
+        <p class="what">A multichain no-code token launch platform.</p>
+        <p class="detail">One factory address on 18 EVM chains, so a token lands at the same address on every one of them.</p>
+        <a class="addr" href="https://codelessdev.org">codelessdev.org</a>
+      </div>
+    </li>
+    <li class="step yours" data-pos="3">
+      <figure class="slot">
+        <img src="img/step-empty.webp" alt="The empty slot at the top of the wheel" width="1080" height="1350" loading="lazy">
+        <svg class="lead" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M110 40L122 122"/><circle cx="122" cy="122" r="2.5"/></svg>
+        <figcaption class="note">Your product<small>this slot is open</small></figcaption>
+      </figure>
+      <div class="step-copy">
+        <svg class="wheel" viewBox="0 0 58 58" aria-hidden="true"></svg>
+        <h3>That one’s yours.</h3>
+        <p class="what">Tell us what you want built.</p>
+        <p class="detail">We reply with a scope and a price within 24 hours.</p>
+        <div class="actions">
+          <a class="btn go" href="mailto:info.eccentricreach@gmail.com">Email us</a>
+          <a class="btn quiet" href="https://t.me/degensupervisor">Chat on Telegram</a>
+        </div>
+        <span class="mailto">info.eccentricreach@gmail.com</span>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="film" id="film" aria-labelledby="film-h">
+  <div class="film-copy">
+    <h2 id="film-h">Written as code.</h2>
+    <p>Film 4 wasn’t filmed or made in Blender. Every wheel, cam and lever is geometry moving by real mechanics, and every note of the music is synthesized.</p>
+    <p class="spec">1,157 frames from about 2,000 lines of JavaScript and Python. Voices: AI text-to-speech.</p>
+  </div>
+  <figure class="poster">
+    <img src="img/film-poster.webp" alt="Film 4: the press stamps the Eccentric Reach mark" width="720" height="1280" loading="lazy">
+    <button class="play" type="button" aria-label="Play Film 4, 38 seconds" data-play><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></button>
+  </figure>
+</section>
+
+<section class="build" id="build" aria-labelledby="build-h">
+  <h2 id="build-h">What we build.</h2>
+  <div class="offer">
+    <article>
+      <h3>Tokens and smart contracts</h3>
+      <p>Custom tokens and launch support on EVM chains: factories, lockers, payment contracts, and security reviews before you go live.</p>
+      <p class="when">First delivery in 2 to 5 days.</p>
+    </article>
+    <article>
+      <h3>Web apps and platforms</h3>
+      <p>Full-stack products from a spec to a deployed service: dashboards, APIs, indexers and document tools.</p>
+      <p class="when">Scoped into weekly milestones.</p>
+    </article>
+    <article>
+      <h3>Landing pages and Facebook ads</h3>
+      <p>Pages built to convert, and ad campaigns that send them the right people.</p>
+      <p class="when">Page live in 72 hours.</p>
+    </article>
+  </div>
+  <div class="how">
     <div>
-      <h2>How we work</h2>
-      <ol class="steps">
+      <h3>How we work</h3>
+      <ol>
         <li>A short call or message about what you need.</li>
         <li>A fixed scope and price, in writing, within 24 hours.</li>
         <li>50% to start; the first milestone lands in 48 to 72 hours.</li>
         <li>Daily progress updates; the balance when you approve the delivery.</li>
       </ol>
     </div>
-    <div>
-      <div class="box"><h3>Payment</h3><p>Payoneer invoice (card or bank transfer), USDT or USDC, or local bank transfer. Invoices and receipts for every payment.</p></div>
-      <div class="box"><h3>Founder</h3><p><a href="https://d-praiise.github.io">Ekpe Emmanuel Praise</a>, full-stack and smart-contract engineer. B.Sc. Geology, University of Port Harcourt.</p></div>
+    <div class="terms">
+      <div><h3>Payment</h3><p>Payoneer invoice (card or bank transfer), USDT or USDC, or local bank transfer. Invoices and receipts for every payment.</p></div>
+      <div><h3>Founder</h3><p>Ekpe Emmanuel Praise, full-stack and smart-contract engineer. B.Sc. Geology, University of Port Harcourt.</p></div>
     </div>
   </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="contact-copy">
+    <h2 id="contact-h">Tell us what you want built.</h2>
+    <p>We reply with a scope and a price within 24 hours.</p>
+    <a class="mail" href="mailto:info.eccentricreach@gmail.com">info.eccentricreach<wbr>@gmail.com</a>
+    <ul class="tg">
+      <li><a href="https://t.me/degensupervisor">@degensupervisor</a>Chat with the founder on Telegram</li>
+      <li><a href="https://t.me/reachswapjournal">@reachswapjournal</a>Our Telegram channel</li>
+    </ul>
+  </div>
+  <figure class="slot endcard"><img src="img/contact-card.webp" alt="The film's last frame: the empty slot holding the Eccentric Reach card, with the website and email" width="1080" height="1350" loading="lazy"></figure>
 </section>
 </main>
 
-<section class="band contact" id="contact">
-  <div class="wrap grid">
-    <div>
-      <h2>Have a project in mind?</h2>
-      <p>Tell us what you want built and when you need it. We’ll reply with a scope and a price.</p>
-    </div>
-    <div><a class="big" href="mailto:info.eccentricreach@gmail.com">info.eccentricreach@gmail.com</a>
-      <p class="tg">Telegram: <a href="https://t.me/degensupervisor">@degensupervisor</a> to chat · <a href="https://t.me/reachswapjournal">@reachswapjournal</a> channel</p></div>
-  </div>
-</section>
-
-<footer class="band">
-  <div class="wrap"><span>Eccentric Reach · Nigeria, working worldwide (WAT, UTC+1)</span><span><a href="https://reachswap.app">ReachSwap</a> · <a href="https://getalldocs.com">AllDocs</a></span></div>
+<footer>
+  <span>Eccentric Reach, Nigeria. Working worldwide (WAT, UTC+1).</span>
+  <nav aria-label="Products"><a href="https://reachswap.app">ReachSwap</a><a href="https://getalldocs.com">AllDocs</a><a href="https://codelessdev.org">CodelessDev</a></nav>
 </footer>
 
 <script>
-{
-  const chains = ["Ethereum","BNB Chain","Base","Arbitrum","Optimism","Polygon","Avalanche","Sonic","Monad","Sei","Plasma","Stable","HyperEVM","Gnosis","Cronos","PulseChain","Linea","Robinhood Chain"];
-  const short = { "Robinhood Chain": "Robinhood", "BNB Chain": "BNB" };
-  const s = document.getElementById('s');
-  const draw = () => {
-    const W = s.clientWidth, H = s.clientHeight;
-    const narrow = window.innerWidth < 640;
-    const cx = W / 2, cy = H / 2;
-    // One radius on both axes, so the ring stays a true circle at every width. On phones the
-    // names move to a list under the figure, so the ring can use the whole width.
-    const r = narrow ? Math.min(W / 2 - 18, H / 2 - 18) : Math.min(W / 2 - 150, H / 2 - 44);
-    let g = '';
-    chains.forEach((full, i) => {
-      const a = -Math.PI / 2 + i * (2 * Math.PI / chains.length);
-      const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
-      g += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#163bd6" stroke-opacity=".3" stroke-width="1.3"/>`;
-      g += `<circle cx="${x}" cy="${y}" r="${narrow ? 6 : 6}" fill="var(--bg)" stroke="#163bd6" stroke-width="2.2"/>`;
-      if (narrow) return;
-      const anchor = Math.abs(Math.cos(a)) < .2 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
-      const dx = anchor === 'start' ? 10 : anchor === 'end' ? -10 : 0;
-      const dy = Math.abs(Math.cos(a)) < .2 ? (Math.sin(a) < 0 ? -12 : 20) : 5;
-      g += `<text x="${x + dx}" y="${y + dy}" text-anchor="${anchor}" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" fill="var(--ink)" style="paint-order:stroke;stroke:var(--tint);stroke-width:4px">${full}</text>`;
-    });
-    const label = narrow ? '0x2966…1F2E' : '0x296661…37101F2E';
-    const bw = narrow ? 128 : 234, bh = narrow ? 36 : 54;
-    g += `<rect x="${cx - bw / 2}" y="${cy - bh / 2}" width="${bw}" height="${bh}" rx="12" fill="#ff6600"/>`;
-    g += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-weight="600" font-size="${narrow ? 13 : 17}" fill="#fff">${label}</text>`;
-    if (!narrow) g += `<text x="${cx}" y="${cy + bh / 2 + 21}" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="14" fill="var(--muted)" style="paint-order:stroke;stroke:var(--tint);stroke-width:4px">same factory address on every chain</text>`;
-    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    s.innerHTML = g;
-  };
-  const ro = new ResizeObserver(draw);
-  ro.observe(s);
-}
+// the film: nothing is downloaded until someone asks to watch it; then it plays, with sound, in place of the poster
+document.querySelectorAll('[data-play]').forEach((el) => el.addEventListener('click', (e) => {
+  e.preventDefault();
+  const fig = document.querySelector('.poster');
+  let v = fig.querySelector('video');
+  if (!v) {
+    v = document.createElement('video');
+    Object.assign(v, { src: 'film/eccentric-reach-film4.mp4', poster: 'img/film-poster.webp', controls: true, playsInline: true, preload: 'auto' });
+    v.setAttribute('aria-label', 'Film 4: The Eccentric');
+    fig.replaceChildren(v);
+  }
+  document.getElementById('film').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  v.play().catch(() => {});
+}));
+// each step's wheel: four slots, the one in this step at the top; the open slot is drawn dashed
+document.querySelectorAll('.step').forEach((step) => {
+  const pos = +step.dataset.pos, svg = step.querySelector('.wheel');
+  let s = '<circle cx="29" cy="29" r="20" fill="none" stroke="#d4a548" stroke-width="1.5"/>';
+  for (let k = 0; k < 4; k++) {
+    const slot = (pos + k) % 4, a = -Math.PI / 2 + k * Math.PI / 2, x = 29 + 20 * Math.cos(a), y = 29 + 20 * Math.sin(a);
+    const top = k === 0, open = slot === 3;
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${top ? 6.5 : 5}" fill="${top && !open ? '#ff7a24' : '#00073e'}" stroke="${top ? '#ff7a24' : '#d4a548'}" stroke-width="1.5"${open ? ' stroke-dasharray="2.2 2"' : ''}/>`;
+  }
+  svg.innerHTML = s;
+});
 </script>
 </body>
 </html>
