@@ -18,8 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/HankenGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero-mark.webp" as="image" media="(min-width:761px)">
-<link rel="preload" href="img/hero-mark-tall.webp" as="image" media="(max-width:760px)">
+<link rel="preload" href="img/hero-mark-shut.webp" as="image" media="(min-width:761px)">
+<link rel="preload" href="img/hero-mark-tall-shut.webp" as="image" media="(max-width:760px)">
 <link rel="stylesheet" href="fonts/fonts.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -62,6 +62,8 @@ p{margin:0}
 .hero-img{--s:min(1080px,80vw,118vh);position:absolute;z-index:-1;left:calc(69% - var(--s) / 2);top:calc(47% - var(--s) / 2);width:var(--s);height:var(--s);margin:0;
   -webkit-mask:radial-gradient(closest-side,#000 79%,transparent);mask:radial-gradient(closest-side,#000 79%,transparent)}
 .hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-open{position:absolute;inset:0}
+.hero-open img{clip-path:circle(0)}   /* the logo starts shut: the wheel inside shows only once the dive opens it */
 .hero-copy{max-width:40rem}
 .hero h1{font-size:clamp(56px,8.4vw,122px);letter-spacing:-.05em;line-height:.9}
 .hero h1 span{color:var(--ember)}
@@ -348,8 +350,12 @@ footer nav{display:flex;gap:20px}
  <div class="hero-pin">
   <figure class="hero-img">
     <picture>
+      <source media="(max-width:760px)" srcset="img/hero-mark-tall-shut.webp">
+      <img src="img/hero-mark-shut.webp" alt="The Eccentric Reach mark, stamped in orange on blue paper" width="1080" height="1080" fetchpriority="high">
+    </picture>
+    <picture class="hero-open" aria-hidden="true">
       <source media="(max-width:760px)" srcset="img/hero-mark-tall.webp">
-      <img src="img/hero-mark.webp" alt="The Eccentric Reach mark stamped in orange, with the product wheel visible through its ring" width="1080" height="1080" fetchpriority="high">
+      <img src="img/hero-mark.webp" alt="" width="1080" height="1080" fetchpriority="low">
     </picture>
   </figure>
   <div class="hero-copy">
@@ -854,12 +860,20 @@ document.querySelectorAll('.step').forEach((step) => {
   const copy = document.querySelector('.hero-copy'), veil = document.querySelector('.hero-veil'), icon = document.querySelector('.brand img');
   const machine = document.querySelector('.hero-machine');
   const offer = document.querySelector('.offer'), cards = [...offer.children];
+  const openImg = fig.querySelector('.hero-open img');
+  let hole = null, lastOpen = -1;
+  function aperture(o) {   // as in the film's iris: a nine-sided opening on the ring's hole that turns as it grows
+    const r = o * hole.r * 1.22, th = -Math.PI / 2 + o * Math.PI / 3, pts = [];
+    for (let k = 0; k < 9; k++) { const a = th + k * 2 * Math.PI / 9; pts.push(`${(hole.x + r * Math.cos(a)).toFixed(1)}px ${(hole.y + r * Math.sin(a)).toFixed(1)}px`); }
+    return `polygon(${pts.join(',')})`;
+  }
   function origin() {   // the dive zooms about the hole in the logo's ring, wherever the picture puts it on this screen
     const nw = img.naturalWidth, nh = img.naturalHeight; if (!nw) return;
     const bw = img.offsetWidth, bh = img.offsetHeight, tall = nh > nw * 1.2;
     const hx = tall ? 546 / 1080 : .5056, hy = tall ? 658 / 1500 : .4796;   // measured on the renders
     const s = Math.max(bw / nw, bh / nh), dw = nw * s, dh = nh * s, op = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
-    fig.style.transformOrigin = `${(bw - dw) * op[0] + hx * dw}px ${(bh - dh) * op[1] + hy * dh}px`;
+    hole = { x: (bw - dw) * op[0] + hx * dw, y: (bh - dh) * op[1] + hy * dh, r: 186 / 1080 * dw }; lastOpen = -1;   // the ring's hole, on this screen
+    fig.style.transformOrigin = `${hole.x}px ${hole.y}px`;
   }
   if (img.complete) origin(); else img.addEventListener('load', origin);
   addEventListener('resize', origin);
@@ -869,6 +883,10 @@ document.querySelectorAll('.step').forEach((step) => {
     const vh = innerHeight, r = hero.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - vh)), e = p * p * (3 - 2 * p);
     fig.style.transform = e > 0 ? `scale(${(1 + 9 * Math.pow(e, 1.7)).toFixed(4)})` : '';
     copy.style.transform = e > 0 ? `translateY(${(-110 * e).toFixed(1)}px)` : ''; copy.style.opacity = String(1 - Math.min(1, 1.7 * e));
+    if (hole) {   // the first steps of the scroll open the logo onto the wheel inside
+      const a = clamp((p - .02) / .2), o = a * a * (3 - 2 * a);
+      if (o !== lastOpen) { lastOpen = o; openImg.style.clipPath = o > 0 ? aperture(o) : ''; }
+    }
     const m = clamp((p - .36) / .2);   // through the ring: the machine inside takes over, sharp, as the zoom softens
     machine.style.opacity = String(m); machine.style.transform = m > 0 ? `scale(${(1.18 - .18 * clamp((p - .36) / .42)).toFixed(4)})` : '';
     veil.style.opacity = String(clamp((p - .72) / .24));
