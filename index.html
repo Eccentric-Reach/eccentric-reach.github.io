@@ -84,7 +84,7 @@ h2{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.04em}
 .wheel{width:58px;height:58px;margin-bottom:30px;overflow:visible}
 .step h3{font-size:clamp(42px,4.8vw,68px);letter-spacing:-.045em}
 .what{margin-top:14px;font:600 clamp(19px,1.6vw,22px)/1.3 var(--sans);color:#cdd5f5}
-.big{margin-top:20px;font:800 clamp(25px,2.4vw,34px)/1.12 var(--sans);letter-spacing:-.03em;max-width:16em}
+.big{margin-top:20px;font:800 clamp(25px,2.4vw,34px)/1.12 var(--sans);letter-spacing:-.03em;max-width:16em;text-wrap:pretty}
 .facts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;max-width:29em}
 .facts li{position:relative;padding-left:24px;color:var(--haze);font-size:16.5px;line-height:1.5}
 .facts li::before{content:"";position:absolute;left:1px;top:.5em;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.7px var(--brass)}
@@ -110,9 +110,37 @@ h2{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.04em}
 .proof-copy{max-width:50rem}
 .proof-copy p{margin-top:20px;font-size:clamp(18px,1.5vw,21px);color:var(--haze);max-width:32em}
 .snippet{margin:44px 0 0;border-radius:18px;background:#020624;box-shadow:inset 0 0 0 1px rgba(212,165,72,.3),0 30px 80px rgba(0,0,0,.35);overflow:hidden}
-.snippet figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:14px 22px;font:500 13px var(--mono);color:var(--haze);border-bottom:1px solid rgba(169,179,227,.14)}
-.snippet pre{margin:0;padding:22px 22px 26px;overflow-x:auto;font:500 13.5px/1.8 var(--mono);color:#dfe5ff}
+.snippet{--lnw:56px}
+.snippet figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;height:46px;padding:0 22px 0 12px;font:500 13px var(--mono);color:var(--haze);border-bottom:1px solid rgba(169,179,227,.14)}
+.snippet .cap-title{display:none}
+.snippet .tabs{display:flex;gap:4px}
+.snippet .tab{appearance:none;border:0;margin:0;background:transparent;color:var(--haze);font:600 13px var(--mono);padding:6px 10px;border-radius:8px;cursor:pointer}
+.snippet .tab:hover{color:var(--chalk)}
+.snippet .tab[aria-selected=true]{background:rgba(212,165,72,.16);color:var(--chalk)}
+.snippet .file{font:500 12.5px var(--mono);color:#7f8bc0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snippet .panel{position:relative;height:315px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(212,165,72,.45) transparent}
+.snippet .panel[hidden]{display:none}
+.snippet .panel::-webkit-scrollbar{width:10px;height:10px}
+.snippet .panel::-webkit-scrollbar-thumb{background:rgba(212,165,72,.4);border-radius:10px;border:3px solid #020624}
+.snippet .panel::-webkit-scrollbar-corner{background:transparent}
+#panel-film::after{content:"";position:sticky;left:0;bottom:0;display:block;height:44px;margin-top:-44px;background:linear-gradient(rgba(2,6,36,0),#020624);pointer-events:none}
+.snippet pre{margin:0;padding:18px 22px 48px 0;font:500 13.5px/1.8 var(--mono);color:#dfe5ff;width:max-content;min-width:100%}
 .snippet .ln{display:block;white-space:pre}
+.snippet .no{display:inline-block;width:var(--lnw);padding-right:18px;text-align:right;color:#4d5891;user-select:none}
+.snippet .gap .no{color:var(--brass)}
+.playground{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.playground textarea{display:block;width:100%;height:100%;resize:none;border:0;margin:0;padding:16px 22px;background:#020624;color:#dfe5ff;font:500 13px/1.75 var(--mono);caret-color:var(--ember);tab-size:2;white-space:pre;overflow:auto;outline:none;scrollbar-width:thin;scrollbar-color:rgba(212,165,72,.45) transparent}
+.playground textarea:focus-visible{box-shadow:inset 0 0 0 2px rgba(212,165,72,.5)}
+.pg-right{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;border-left:1px solid rgba(169,179,227,.14);background:#020624}
+.pg-stage{position:relative;min-height:0}
+.pg-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.pg-bar{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-top:1px solid rgba(169,179,227,.14);font:500 12px var(--mono);color:var(--haze)}
+.pg-status{flex:1;min-width:0}
+.pg-status.bad{color:#ff8f80}
+.pg-count{color:#7f8bc0;white-space:nowrap}
+.pg-btn{appearance:none;border:0;background:rgba(212,165,72,.16);color:var(--chalk);font:600 12px var(--mono);padding:5px 10px;border-radius:7px;cursor:pointer}
+.pg-btn:hover{background:rgba(212,165,72,.28)}
+@media (max-width:899px),(hover:none) and (pointer:coarse){.snippet .tabs{display:none}.snippet .cap-title{display:block}.snippet .playground{display:none!important}.snippet #panel-film{display:block!important}}
 .snippet .c{color:#8792c8;font-style:italic}.snippet .k{color:var(--ember)}.snippet .n{color:#e3bf6e}
 .poster{position:relative;margin:0;justify-self:center;width:min(100%,350px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;
   box-shadow:0 0 0 1px rgba(212,165,72,.45),0 40px 110px rgba(0,0,0,.5)}
@@ -171,7 +199,11 @@ footer nav{display:flex;gap:20px}
   .endcard{width:auto;margin:8px calc(var(--gut) * -1) 0}
   .layers div{grid-template-columns:74px minmax(0,1fr);gap:12px}
   .poster-col .poster{position:relative;top:auto;margin:6px auto 0}
-  .snippet pre{font-size:12px;padding:16px 16px 20px}
+  .snippet{--lnw:44px}
+  .snippet figcaption{height:auto;flex-wrap:wrap;padding:14px 22px}
+  .snippet pre{font-size:12px;padding:14px 16px 44px 0}
+  .snippet .no{padding-right:12px}
+  .snippet .panel{height:274px}
 }
 
 /* motion: every move is one of the film's mechanisms; none of it runs for visitors who ask for less motion */
@@ -209,10 +241,31 @@ footer nav{display:flex;gap:20px}
   .js [data-in=lift].in{animation:lift 1.1s cubic-bezier(.2,.9,.3,1) both}
   @keyframes lift{from{transform:perspective(900px) rotateX(24deg) translateY(40px);opacity:0}to{transform:none;opacity:1}}
   /* the code types itself out */
-  .js [data-in=type].in .ln{animation:ln .01s linear calc(var(--i) * 90ms + .25s) both}
+  .js [data-in=type].in .ln{animation:ln .01s linear calc(var(--i) * 80ms + .25s) both}
   @keyframes ln{to{opacity:1}}
-  .js [data-in=type].in pre::after{content:"";display:inline-block;width:.55em;height:1.15em;margin-top:4px;background:var(--ember);animation:caret 1s steps(1) 1.35s infinite both}
+  .js [data-in=type].in pre::after{content:"";display:inline-block;width:.55em;height:1.15em;margin:4px 0 0 var(--lnw);background:var(--ember);animation:caret 1s steps(1) 3.4s infinite both}
   @keyframes caret{50%{opacity:0}}
+  /* scrolling back up, everything arrives mirrored: from the other side, the other way round, bottom first */
+  .js [data-in=index].in.up{animation-name:index-up}
+  @keyframes index-up{from{transform:rotate(-26deg);opacity:0}28%{opacity:1}to{transform:none;opacity:1}}
+  .js [data-in=steps].in.up>*{animation-name:geneva-up;animation-delay:0s}
+  .js [data-in=steps].in.up>:nth-last-child(2){animation-delay:.09s}.js [data-in=steps].in.up>:nth-last-child(3){animation-delay:.18s}
+  .js [data-in=steps].in.up>:nth-last-child(4){animation-delay:.27s}.js [data-in=steps].in.up>:nth-last-child(5){animation-delay:.36s}
+  .js [data-in=steps].in.up>:nth-last-child(6){animation-delay:.45s}.js [data-in=steps].in.up>:nth-last-child(7){animation-delay:.54s}
+  @keyframes geneva-up{0%{transform:translateX(-60px);opacity:0}34%{transform:translateX(-28px);opacity:.6}55%{transform:translateX(-28px);opacity:.6}100%{transform:none;opacity:1}}
+  .js [data-in=steps].in.up>.wheel{animation-name:quarter-up}
+  @keyframes quarter-up{from{transform:rotate(-90deg);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+  .js [data-in=lever].in.up{animation-name:lever-up}
+  @keyframes lever-up{from{transform:rotate(-7deg);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+  .js [data-in=lift].in.up{animation-name:lift-up}
+  @keyframes lift-up{from{transform:perspective(900px) rotateX(-24deg) translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+  .js [data-in=stamp].in.up li::before{animation-name:stamp-up;animation-delay:0s}
+  .js [data-in=stamp].in.up li:nth-last-child(2)::before{animation-delay:.2s}.js [data-in=stamp].in.up li:nth-last-child(3)::before{animation-delay:.4s}.js [data-in=stamp].in.up li:nth-last-child(4)::before{animation-delay:.6s}
+  .js .mail[data-in=stamp].in.up{animation-name:stamp2-up}
+  @keyframes stamp2-up{0%{transform:scale(.62);opacity:0}55%{transform:scale(1.04);opacity:1}100%{transform:none;opacity:1}}
+  .js [data-in=type].in.up .ln{animation:none;opacity:1}
+  .js [data-in=type].in.up pre::after{animation-delay:0s}
+  @keyframes stamp-up{0%{transform:scale(2.4) rotate(14deg);opacity:0}55%{transform:scale(.9) rotate(-2deg);opacity:1}78%{transform:scale(1.05) rotate(1deg)}100%{transform:none;opacity:1}}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
@@ -279,8 +332,8 @@ footer nav{display:flex;gap:20px}
       <div class="step-copy" data-in="steps">
         <svg class="wheel" viewBox="0 0 58 58" aria-hidden="true"></svg>
         <h3>AllDocs</h3>
-        <p class="what">A free PDF and other document editor.</p>
-        <p class="big">It edits the words inside your PDF. In place.</p>
+        <p class="what">A free private PDF and other document editor.</p>
+        <p class="big">It edits the contents of your PDF without converting it to any other format.</p>
         <ul class="facts">
           <li>Reads scanned pages with OCR, and adds signatures, stamps and watermarks.</li>
           <li>PDF, Word, Excel and PowerPoint in and out through one document model, so your edits survive the trip.</li>
@@ -358,8 +411,52 @@ footer nav{display:flex;gap:20px}
     <p>A film is software that has to be right thirty times a second. The same hands built the exchange, the editor and the launchpad on this page, and they can build what you need, and the ad that sells it.</p>
   </div>
   <figure class="snippet" data-in="type">
-    <figcaption><span>The code that works the press in the film</span><span>film4v2/index.html</span></figcaption>
-    <pre><code><span class="ln c" style="--i:0">// rod rides the rim top at x = 0; lever left end rests on the rod top; stamp hangs from the right end</span><span class="ln" style="--i:1"><span class="k">function</span> layoutPress(prints) {</span><span class="ln" style="--i:2">  <span class="k">const</span> c = wheelCentre();</span><span class="ln" style="--i:3">  <span class="k">const</span> top = c.y + Math.sqrt(Math.max(<span class="n">0</span>, R_OUT * R_OUT - c.x * c.x));</span><span class="ln" style="--i:4">  roller.position.set(<span class="n">0</span>, top + <span class="n">.09</span>, <span class="n">0</span>);</span><span class="ln" style="--i:5">  rod.position.set(<span class="n">0</span>, top + <span class="n">.09</span> + ROD_L / <span class="n">2</span>, <span class="n">0</span>);</span><span class="ln" style="--i:6">  <span class="k">const</span> rodTop = top + <span class="n">.09</span> + ROD_L;</span><span class="ln" style="--i:7">  <span class="k">const</span> s = clamp((rodTop + BEAM_HALF - PIV.y) / ARM, -<span class="n">1</span>, <span class="n">1</span>), a = Math.asin(s);</span><span class="ln" style="--i:8">  lever.rotation.z = -a;   <span class="c">// a seesaw: the left end rides the rod top, the right end (the stamp's) moves opposite</span></span><span class="ln" style="--i:9">  <span class="k">const</span> yR = PIV.y - ARM * Math.sin(a), xR = PIV.x + ARM * Math.cos(a);</span><span class="ln" style="--i:10">  stampHead.position.set(xR, yR, <span class="n">0</span>);</span></code></pre>
+    <figcaption>
+      <span class="cap-title">The code that works the press in the film</span>
+      <span class="tabs" role="tablist" aria-label="The press in code">
+        <button class="tab" type="button" role="tab" id="tab-film" aria-selected="true" aria-controls="panel-film">The film’s code</button>
+        <button class="tab" type="button" role="tab" id="tab-play" aria-selected="false" aria-controls="panel-play" tabindex="-1">Edit it and run it</button>
+      </span>
+      <span class="file">film4v2/index.html</span>
+    </figcaption>
+    <div class="panel" id="panel-film" role="tabpanel" aria-labelledby="tab-film" tabindex="0"><pre><code><span class="ln" style="--i:0"><span class="no">82</span><span class="c">// wheel angle: 0.48 rev/s through shots 1-2, ramps to 1.25 rev/s for the press, brakes after the CLACK</span></span><span class="ln" style="--i:1"><span class="no">83</span><span class="k">const</span> W1 = <span class="n">2</span> * Math.PI / <span class="n">2.1</span>, W2 = <span class="n">2</span> * Math.PI / <span class="n">.8</span>;</span><span class="ln" style="--i:2"><span class="no">84</span><span class="k">function</span> running(t) {</span><span class="ln" style="--i:3"><span class="no">85</span>  <span class="k">const</span> ra = SHOT3, rb = SHOT3 + <span class="n">.45</span>;</span><span class="ln" style="--i:4"><span class="no">86</span>  <span class="k">if</span> (t &lt;= ra) <span class="k">return</span> W1 * t;</span><span class="ln" style="--i:5"><span class="no">87</span>  <span class="k">if</span> (t &lt;= rb) { <span class="k">const</span> d = t - ra; <span class="k">return</span> W1 * ra + W1 * d + (W2 - W1) * d * d / (<span class="n">2</span> * (rb - ra)); }</span><span class="ln" style="--i:6"><span class="no">88</span>  <span class="k">return</span> W1 * ra + W1 * (rb - ra) + (W2 - W1) * (rb - ra) / <span class="n">2</span> + W2 * (t - rb);</span><span class="ln" style="--i:7"><span class="no">89</span>}</span><span class="ln" style="--i:8"><span class="no">90</span><span class="k">function</span> angle(t) {</span><span class="ln" style="--i:9"><span class="no">91</span>  <span class="k">if</span> (t &lt;= CLACK_AT) <span class="k">return</span> running(t);</span><span class="ln" style="--i:10"><span class="no">92</span>  <span class="k">const</span> d = Math.min(t - CLACK_AT, SPIN_DOWN);</span><span class="ln" style="--i:11"><span class="no">93</span>  <span class="k">return</span> running(CLACK_AT) + W2 * d - (W2 / SPIN_DOWN) * d * d / <span class="n">2</span>;</span><span class="ln" style="--i:12"><span class="no">94</span>}</span><span class="ln gap" style="--i:13"><span class="no">⋮</span></span><span class="ln" style="--i:14"><span class="no">264</span><span class="c">// platen height from the geometry: at the cam's highest point the stamp pad lands exactly on the sheet</span></span><span class="ln" style="--i:15"><span class="no">265</span><span class="k">const</span> PLATEN_TOP = <span class="n">2</span> * PIV.y - (R_OUT + <span class="n">.34</span> + <span class="n">.09</span> + ROD_L) - BEAM_HALF - <span class="n">.725</span> - <span class="n">.012</span>;</span><span class="ln gap" style="--i:16"><span class="no">⋮</span></span><span class="ln" style="--i:17"><span class="no">275</span><span class="c">// rod rides the rim top at x = 0; lever left end rests on the rod top; stamp hangs from the right end</span></span><span class="ln" style="--i:18"><span class="no">276</span><span class="k">function</span> layoutPress(prints) {</span><span class="ln" style="--i:19"><span class="no">277</span>  <span class="k">const</span> c = wheelCentre();</span><span class="ln" style="--i:20"><span class="no">278</span>  <span class="k">const</span> top = c.y + Math.sqrt(Math.max(<span class="n">0</span>, R_OUT * R_OUT - c.x * c.x));</span><span class="ln" style="--i:21"><span class="no">279</span>  roller.position.set(<span class="n">0</span>, top + <span class="n">.09</span>, <span class="n">0</span>);</span><span class="ln" style="--i:22"><span class="no">280</span>  rod.position.set(<span class="n">0</span>, top + <span class="n">.09</span> + ROD_L / <span class="n">2</span>, <span class="n">0</span>);</span><span class="ln" style="--i:23"><span class="no">281</span>  <span class="k">const</span> rodTop = top + <span class="n">.09</span> + ROD_L;</span><span class="ln" style="--i:24"><span class="no">282</span>  <span class="k">const</span> s = clamp((rodTop + BEAM_HALF - PIV.y) / ARM, -<span class="n">1</span>, <span class="n">1</span>), a = Math.asin(s);</span><span class="ln" style="--i:25"><span class="no">283</span>  lever.rotation.z = -a;   <span class="c">// a seesaw: the left end rides the rod top, the right end (the stamp's) moves opposite</span></span><span class="ln" style="--i:26"><span class="no">284</span>  <span class="k">const</span> yR = PIV.y - ARM * Math.sin(a), xR = PIV.x + ARM * Math.cos(a);</span><span class="ln" style="--i:27"><span class="no">285</span>  stampHead.position.set(xR, yR, <span class="n">0</span>);</span><span class="ln" style="--i:28"><span class="no">286</span>  printMat.opacity = prints;</span><span class="ln" style="--i:29"><span class="no">287</span>  <span class="k">const</span> gap = (yR - <span class="n">.725</span>) - (PLATEN_TOP + <span class="n">.012</span>);</span><span class="ln" style="--i:30"><span class="no">288</span>  <span class="k">return</span> { rodTop, gap, hit: clamp(<span class="n">1</span> - gap / <span class="n">.05</span>) };</span><span class="ln" style="--i:31"><span class="no">289</span>}</span><span class="ln" style="--i:32"><span class="no">290</span><span class="c">// wheel phase: choose the offset that puts the cam's highest point exactly at CLACK_AT</span></span><span class="ln" style="--i:33"><span class="no">291</span><span class="k">let</span> PHASE = <span class="n">0</span>;</span><span class="ln" style="--i:34"><span class="no">292</span>{</span><span class="ln" style="--i:35"><span class="no">293</span>  <span class="k">const</span> h = <span class="n">.34</span>, top = (th) =&gt; { <span class="k">const</span> cy = -h * Math.sin(-th); <span class="k">const</span> cx = -h * Math.cos(-th); <span class="k">return</span> cy + Math.sqrt(R_OUT * R_OUT - cx * cx); };</span><span class="ln" style="--i:36"><span class="no">294</span>  <span class="k">let</span> best = -1e9;</span><span class="ln" style="--i:37"><span class="no">295</span>  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">720</span>; i++) { <span class="k">const</span> d = i / <span class="n">720</span> * <span class="n">2</span> * Math.PI, v = top(angle(CLACK_AT) + d); <span class="k">if</span> (v &gt; best) { best = v; PHASE = d; } }</span><span class="ln" style="--i:38"><span class="no">296</span>}</span></code></pre></div>
+    <div class="panel playground" id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+      <textarea spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="The press in 2D, as code: edit it and the drawing runs it">// The press from the film, in 2D: the same mechanism, the same sizes.
+// Change any number and the drawing runs your version as you type.
+// Nothing is saved: refresh the page and it all comes back.
+
+const OFFSET = 0.34; // how far the axle sits from the wheel's centre:
+                     // the eccentric. Try 0, then try 0.5
+const SPEED = 0.8;   // turns a second
+const RIM = 1.0;     // the wheel's radius
+const ROD = 1.3;     // the rod that rides on the rim
+const ARM = 1.15;    // each side of the seesaw lever
+const PIVOT = { x: 1.15, y: 2.62 };
+const PAPER = 1.705; // the top of the sheet on the anvil
+
+function press(t) {
+  const turn = 2 * Math.PI * SPEED * t;
+  // the wheel's centre goes round the axle, OFFSET away from it
+  const wheel = { x: -OFFSET * Math.cos(turn), y: OFFSET * Math.sin(turn) };
+  // the rod's roller rides the top of the rim, straight above the axle
+  const rimTop = wheel.y + Math.sqrt(RIM * RIM - wheel.x * wheel.x);
+  const rodTop = rimTop + 0.09 + ROD;           // 0.09: the roller
+  // a seesaw: the rod lifts the left end, so the stamp's end comes down
+  const lift = (rodTop + 0.08 - PIVOT.y) / ARM; // 0.08: half the lever
+  const tilt = Math.asin(Math.max(-1, Math.min(1, lift)));
+  const stamp = {
+    x: PIVOT.x + ARM * Math.cos(tilt),
+    y: PIVOT.y - ARM * Math.sin(tilt) - 0.725,  // the bottom of the pad
+  };
+  return { turn, wheel, rim: RIM, rimTop, rodTop, tilt, stamp,
+           pivot: PIVOT, arm: ARM, paper: PAPER };
+}
+</textarea>
+      <div class="pg-right">
+        <div class="pg-stage"><canvas role="img" aria-label="The press, drawn by the code"></canvas></div>
+        <div class="pg-bar"><span class="pg-status" aria-live="polite">Starting</span><span class="pg-count" aria-hidden="true"></span><button class="pg-btn pg-pause" type="button" aria-pressed="false">Pause</button><button class="pg-btn pg-reset" type="button">Reset</button></div>
+      </div>
+    </div>
   </figure>
 </section>
 
@@ -449,10 +546,161 @@ document.querySelectorAll('.step').forEach((step) => {
   }
   svg.innerHTML = s;
 });
+// the playground (desktop): the visitor's code runs on a thread of its own, so a typo or a loop that never ends
+// can't freeze the page, and the drawing runs it again as they type. Nothing is kept: a refresh brings it all back.
+(() => {
+  const fig = document.querySelector('.snippet'), cv = fig && fig.querySelector('.playground canvas');
+  if (!cv || !window.Worker || !window.Blob) return;
+  const tabs = [...fig.querySelectorAll('.tab')], panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  const ta = fig.querySelector('.playground textarea'), file = fig.querySelector('.file'), g = cv.getContext('2d');
+  const status = fig.querySelector('.pg-status'), count = fig.querySelector('.pg-count');
+  const pauseBtn = fig.querySelector('.pg-pause'), resetBtn = fig.querySelector('.pg-reset'), ORIGINAL = ta.value;
+  // added after the visitor's code, inside the worker: it answers "where is everything at time t?"
+  const TAIL = `
+;(() => {
+  const n = (v) => (typeof v === 'number' ? v : NaN);
+  if (typeof press !== 'function') { postMessage({ err: 'there is no press(t) for the drawing to run' }); return; }
+  onmessage = (e) => {
+    let s;
+    try { s = press(e.data); } catch (err) {
+      const at = String(err && err.stack || '').split('\\n').find((l) => l.includes('blob:')) || '', m = /:(\\d+):\\d+\\)?\\s*$/.exec(at);
+      postMessage({ err: String(err && err.message || err), line: m ? +m[1] : 0 }); return;
+    }
+    s = s || {};
+    postMessage({ s: { turn: n(s.turn), wx: n(s.wheel && s.wheel.x), wy: n(s.wheel && s.wheel.y), rim: s.rim === undefined ? 1 : n(s.rim),
+      rimTop: n(s.rimTop), rodTop: n(s.rodTop), tilt: n(s.tilt), sx: n(s.stamp && s.stamp.x), sy: n(s.stamp && s.stamp.y),
+      px: n(s.pivot && s.pivot.x), py: n(s.pivot && s.pivot.y), arm: n(s.arm), paper: n(s.paper) } });
+  };
+  postMessage({ ready: true });
+})();
+`;
+  const KEYS = ['turn', 'wx', 'wy', 'rim', 'rimTop', 'rodTop', 'tilt', 'sx', 'sy', 'px', 'py', 'arm', 'paper'];
+  let worker = null, url = '', ready = false, asked = 0, bootTimer = 0, answerTimer = 0, typing = 0, raf = 0;
+  let state = null, failed = false, paused = false, pausedAt = 0, t0 = 0, visible = false, started = false;
+  let strikes = 0, y1 = NaN, y2 = NaN, stillSince = 0, ringAt = -1e9;
+  const say = (text, bad) => { if (status.textContent !== text) status.textContent = text; status.title = text; status.classList.toggle('bad', !!bad); };
+  function stop() {
+    clearTimeout(bootTimer); clearTimeout(answerTimer);
+    if (worker) { worker.terminate(); worker = null; }
+    if (url) { URL.revokeObjectURL(url); url = ''; }
+    ready = false; asked = 0;
+  }
+  function fail(text) { stop(); failed = true; say(text, true); draw(); }
+  function run() {
+    stop(); failed = false; state = null; strikes = 0; y1 = y2 = NaN; ringAt = -1e9; count.textContent = '';
+    t0 = stillSince = performance.now(); if (paused) pausedAt = t0;
+    url = URL.createObjectURL(new Blob([ta.value + '\n' + TAIL], { type: 'text/javascript' }));
+    try { worker = new Worker(url); } catch (err) { fail('This browser won’t run it here'); return; }
+    worker.onmessage = (e) => {
+      const d = e.data || {};
+      if (d.ready) { ready = true; clearTimeout(bootTimer); URL.revokeObjectURL(url); url = ''; say(paused ? 'Paused' : 'Running'); loop(); }
+      else if (d.err) fail(`Error${d.line ? ' on line ' + d.line : ''}: ${d.err}`);
+      else if (d.s) { asked = 0; clearTimeout(answerTimer); take(d.s); if (paused) draw(); }
+    };
+    worker.onerror = (e) => { e.preventDefault(); fail(`Error${e.lineno ? ' on line ' + e.lineno : ''}: ${String(e.message || 'it would not run').replace(/^Uncaught /, '').replace(/^\w*Error: /, '')}`); };
+    bootTimer = setTimeout(() => { if (!ready) fail('It didn’t start: is there a loop that never ends?'); }, 1500);
+    say('Starting');
+  }
+  function take(s) {   // a new position: draw it, and read the stamp's lowest points as strikes
+    if (!KEYS.every((k) => Number.isFinite(s[k]))) { fail('press(t) gave back NaN: keep OFFSET smaller than RIM'); return; }
+    state = s;
+    const now = performance.now();
+    if (s.sy > y1 && y1 <= y2) {   // the stamp just turned back up: how close did it come?
+      const gap = y1 - s.paper;
+      if (gap < -.02) { strikes++; ringAt = now; say('Too far: the stamp would crash into the anvil', true); }
+      else if (gap <= .02) { strikes++; ringAt = now; say('Running'); }
+      else say('The stamp isn’t reaching the paper');
+      count.textContent = strikes ? `Strikes ${strikes}` : '';
+    }
+    if (!(Math.abs(s.sy - y1) < 1e-7)) stillSince = now; else if (now - stillSince > 2000) say('The stamp isn’t moving');
+    y2 = y1; y1 = s.sy;
+  }
+  const V = { x0: -1.55, x1: 2.9, y0: -1.98, y1: 3.02 };   // the part of the stage the drawing shows
+  function draw() {
+    const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+    if (!w || !h) return;
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    g.clearRect(0, 0, w, h);
+    const s = state; if (!s) return;
+    const k = Math.min(w / (V.x1 - V.x0), h / (V.y1 - V.y0)) * .94, ox = w / 2 - k * (V.x0 + V.x1) / 2, oy = h / 2 + k * (V.y0 + V.y1) / 2;
+    const X = (x) => ox + k * x, Y = (y) => oy - k * y, FLOOR = -1.86, c = Math.cos(s.tilt), sn = Math.sin(s.tilt), yR = s.py - s.arm * sn;
+    const disc = (x, y, r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(X(x), Y(y), Math.max(0, k * r), 0, 2 * Math.PI); g.fill(); };
+    const line = (xa, ya, xb, yb, wd, col) => { g.strokeStyle = col; g.lineWidth = Math.max(1, k * wd); g.beginPath(); g.moveTo(X(xa), Y(ya)); g.lineTo(X(xb), Y(yb)); g.stroke(); };
+    g.globalAlpha = failed ? .35 : 1; g.lineCap = 'round'; g.lineJoin = 'round';
+    line(V.x0, FLOOR, V.x1, FLOOR, .02, '#1a2668');                                                  // the floor
+    const ax = s.px + s.arm;                                                                        // the anvil, under the stamp's end
+    g.fillStyle = '#16205a'; g.fillRect(X(ax - .45), Y(s.paper - .012), k * .9, Y(FLOOR) - Y(s.paper - .012));
+    g.fillStyle = '#f4f1ea'; g.fillRect(X(ax - .33), Y(s.paper), k * .66, Math.max(2, k * .012));    // the sheet
+    g.fillStyle = '#16205a'; g.fillRect(X(s.px - .08), Y(s.py), k * .16, Y(FLOOR) - Y(s.py));         // the lever's post
+    g.fillRect(X(-.16), Y(0), k * .32, Y(FLOOR) - Y(0));                                               // the axle's stand
+    const off = Math.hypot(s.wx, s.wy);                                                                // the circle the wheel's centre runs on
+    if (off > .005) { g.setLineDash([3 * dpr, 4 * dpr]); g.strokeStyle = 'rgba(212,165,72,.7)'; g.lineWidth = dpr; g.beginPath(); g.arc(X(0), Y(0), k * off, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]); }
+    for (let i = 0; i < 6; i++) { const a = -s.turn + i * Math.PI / 3; line(0, 0, s.wx + (s.rim - .1) * Math.cos(a), s.wy + (s.rim - .1) * Math.sin(a), .05, '#ff7a24'); }
+    g.strokeStyle = '#ff7a24'; g.lineWidth = k * .12; g.beginPath(); g.arc(X(s.wx), Y(s.wy), Math.max(0, k * (s.rim - .06)), 0, 2 * Math.PI); g.stroke();   // the rim
+    disc(0, 0, .1, '#dfe4ec'); disc(s.wx, s.wy, .045, '#d4a548');                                     // the axle, and the wheel's true centre
+    line(0, s.rimTop + .09, 0, s.rodTop, .07, '#dfe4ec'); disc(0, s.rimTop + .09, .09, '#dfe4ec');    // the rod and its roller
+    line(s.px - s.arm * c, s.py + s.arm * sn, s.px + s.arm * c, yR, .16, '#ff7a24'); disc(s.px, s.py, .06, '#d4a548');   // the lever
+    const low = Math.max(s.sy, s.paper);                                                               // the stamp: it can't go through the sheet
+    line(s.sx, yR, s.sx, low + .2, .06, '#dfe4ec');
+    g.fillStyle = '#2a3878'; g.fillRect(X(s.sx - .25), Y(low + .2), k * .5, k * .15);
+    g.fillStyle = '#0b1030'; g.fillRect(X(s.sx - .22), Y(low + .05), k * .44, k * .05);
+    const u = (performance.now() - ringAt) / 320;                                                      // a strike's shock rings
+    if (u >= 0 && u < 1) for (let r = 0; r < 2; r++) {
+      const R = (.25 + .55 * u) * (r ? .6 : 1);
+      g.strokeStyle = `rgba(255,122,36,${((1 - u) ** 1.6 * (r ? .55 : .9)).toFixed(3)})`; g.lineWidth = 1.5 * dpr;
+      g.beginPath(); g.ellipse(X(s.sx), Y(s.paper), k * R, k * R * .22, 0, 0, 2 * Math.PI); g.stroke();
+    }
+    g.globalAlpha = 1;
+  }
+  function tick(now) {
+    raf = 0;
+    if (!visible || panels[1].hidden || !cv.clientWidth) return;   // nobody can see it: rest
+    if (worker && ready && !asked && (!paused || !state)) {   // paused: one look, at the moment it stopped
+      asked = now; worker.postMessage(((paused ? pausedAt : now) - t0) / 1000);
+      clearTimeout(answerTimer); answerTimer = setTimeout(() => fail('It stopped answering: is there a loop that never ends?'), 1000);
+    }
+    draw();
+    if (worker && !paused) raf = requestAnimationFrame(tick);
+  }
+  function loop() { if (!raf) raf = requestAnimationFrame(tick); }
+  function select(k) {
+    tabs.forEach((x, j) => { x.setAttribute('aria-selected', String(j === k)); x.tabIndex = j === k ? 0 : -1; panels[j].hidden = j !== k; });
+    file.textContent = k ? 'Runs in your browser. Nothing is saved' : 'film4v2/index.html';
+    if (k === 1) { if (!started) { started = true; run(); } loop(); }
+  }
+  tabs.forEach((tb, k) => tb.addEventListener('click', () => select(k)));
+  fig.querySelector('.tabs').addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement), n = tabs.length, j = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+    if (i < 0 || j === undefined) return;
+    e.preventDefault(); select(j); tabs[j].focus();
+  });
+  ta.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(run, 350); });
+  resetBtn.addEventListener('click', () => { ta.value = ORIGINAL; run(); });
+  pauseBtn.addEventListener('click', () => {
+    const now = performance.now();
+    paused = !paused; pauseBtn.textContent = paused ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-pressed', String(paused));
+    if (paused) pausedAt = now; else { t0 += now - pausedAt; stillSince = now; loop(); }
+    if (!failed && ready) say(paused ? 'Paused' : 'Running');
+  });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }).observe(fig);
+  addEventListener('resize', () => { draw(); loop(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loop(); });
+})();
+
 // motion: the dive into the logo, the header's eccentric, the services' camshaft, and each part's entrance
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { document.querySelectorAll('[data-in]').forEach((el) => el.classList.add('in')); return; }
-  const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .22, rootMargin: '0px 0px -6% 0px' });
+  // each part arrives whenever it comes into view, and resets once it has left the screen, so it moves again
+  // next time. Scrolling back up, it arrives mirrored: from the other side, turning the other way, bottom first.
+  // (The code isn't typed backwards: scrolling down it types itself out again; scrolling up it's simply there.)
+  let lastY = scrollY, goingUp = false;
+  addEventListener('scroll', () => { const y = scrollY; if (y !== lastY) goingUp = y < lastY; lastY = y; }, { passive: true });
+  const io = new IntersectionObserver((list) => list.forEach((e) => {
+    const el = e.target;
+    if (e.intersectionRatio >= .2) {
+      if (!el.classList.contains('in')) { el.classList.toggle('up', goingUp); el.classList.add('in'); }
+    } else if (!e.isIntersecting) el.classList.remove('in', 'up');
+  }), { threshold: [0, .2] });
   document.querySelectorAll('[data-in]').forEach((el) => io.observe(el));
   const clamp = (x) => Math.max(0, Math.min(1, x));
   const hero = document.querySelector('.hero'), fig = document.querySelector('.hero-img'), img = fig.querySelector('img');
