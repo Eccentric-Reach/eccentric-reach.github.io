@@ -21,6 +21,7 @@
 <link rel="preload" href="img/hero-mark.webp" as="image" media="(min-width:761px)">
 <link rel="preload" href="img/hero-mark-tall.webp" as="image" media="(max-width:760px)">
 <link rel="stylesheet" href="fonts/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   --night:#00073e; --well:#0a1f86; --brass:#d4a548; --ember:#ff7a24; --chalk:#f1f3ff; --haze:#a9b3e3;
@@ -52,7 +53,10 @@ p{margin:0}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 
 /* hero: the stamped mark, with the machine inside its ring */
-.hero{position:relative;min-height:max(720px,100vh);display:flex;align-items:flex-end;padding:0 var(--gut) clamp(44px,9vh,96px);overflow:hidden;isolation:isolate}
+.hero{position:relative}
+.hero-pin{position:relative;min-height:max(720px,100vh);display:flex;align-items:flex-end;padding:0 var(--gut) clamp(44px,9vh,96px);overflow:hidden;isolation:isolate}
+.hero-veil{position:absolute;inset:0;z-index:2;background:var(--night);opacity:0;pointer-events:none}
+.hero-machine{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:#00073e url(img/machine-wide.webp) center/cover no-repeat}
 .hero-img{--s:min(1080px,80vw,118vh);position:absolute;z-index:-1;left:calc(69% - var(--s) / 2);top:calc(47% - var(--s) / 2);width:var(--s);height:var(--s);margin:0;
   -webkit-mask:radial-gradient(closest-side,#000 79%,transparent);mask:radial-gradient(closest-side,#000 79%,transparent)}
 .hero-img img{width:100%;height:100%;object-fit:cover}
@@ -79,17 +83,37 @@ h2{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.04em}
 .step-copy{max-width:31rem}
 .wheel{width:58px;height:58px;margin-bottom:30px;overflow:visible}
 .step h3{font-size:clamp(42px,4.8vw,68px);letter-spacing:-.045em}
-.what{margin-top:16px;font:700 clamp(21px,2vw,28px)/1.25 var(--sans);letter-spacing:-.015em}
+.what{margin-top:14px;font:600 clamp(19px,1.6vw,22px)/1.3 var(--sans);color:#cdd5f5}
+.big{margin-top:20px;font:800 clamp(25px,2.4vw,34px)/1.12 var(--sans);letter-spacing:-.03em;max-width:16em}
+.facts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;max-width:29em}
+.facts li{position:relative;padding-left:24px;color:var(--haze);font-size:16.5px;line-height:1.5}
+.facts li::before{content:"";position:absolute;left:1px;top:.5em;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.7px var(--brass)}
 .detail{margin-top:16px;color:var(--haze);font-size:18px;max-width:28em}
 .addr{display:inline-block;margin-top:26px;font:500 16px var(--mono);text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:1.5px;text-underline-offset:7px}
 .yours .what{color:var(--chalk)}
 .yours .mailto{display:block;margin-top:22px;font:500 15px var(--mono);color:var(--haze)}
 
 /* the film */
-.film{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:center;padding:clamp(100px,15vh,170px) var(--gut);
+.film{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:start;padding:clamp(100px,15vh,170px) var(--gut) clamp(50px,7vh,80px);
   background:radial-gradient(52% 64% at 74% 50%,rgba(10,31,134,.6),transparent 72%)}
 .film-copy p{margin-top:22px;font-size:clamp(18px,1.5vw,21px);color:var(--haze);max-width:29em}
 .film-copy .spec{font:500 14.5px/1.65 var(--mono);color:var(--chalk);max-width:34em}
+.layers{margin:30px 0 0;max-width:35em}
+.layers div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid rgba(169,179,227,.18)}
+.layers dt{font:600 14px/1.55 var(--mono);color:var(--brass);padding-top:1px}
+.layers dd{margin:0;color:var(--haze);font-size:16.5px;line-height:1.55}
+.poster-col{align-self:stretch}
+.poster-col .poster{position:sticky;top:11vh}
+
+/* proof: the code itself */
+.proof{padding:clamp(40px,6vh,70px) var(--gut) clamp(90px,13vh,150px)}
+.proof-copy{max-width:50rem}
+.proof-copy p{margin-top:20px;font-size:clamp(18px,1.5vw,21px);color:var(--haze);max-width:32em}
+.snippet{margin:44px 0 0;border-radius:18px;background:#020624;box-shadow:inset 0 0 0 1px rgba(212,165,72,.3),0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.snippet figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:14px 22px;font:500 13px var(--mono);color:var(--haze);border-bottom:1px solid rgba(169,179,227,.14)}
+.snippet pre{margin:0;padding:22px 22px 26px;overflow-x:auto;font:500 13.5px/1.8 var(--mono);color:#dfe5ff}
+.snippet .ln{display:block;white-space:pre}
+.snippet .c{color:#8792c8;font-style:italic}.snippet .k{color:var(--ember)}.snippet .n{color:#e3bf6e}
 .poster{position:relative;margin:0;justify-self:center;width:min(100%,350px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;
   box-shadow:0 0 0 1px rgba(212,165,72,.45),0 40px 110px rgba(0,0,0,.5)}
 .poster img{width:100%;height:100%;object-fit:cover}
@@ -99,10 +123,10 @@ h2{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.04em}
 
 /* what we build, how we work */
 .build{padding:clamp(90px,13vh,150px) var(--gut) clamp(70px,10vh,120px)}
-.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,56px);margin-top:52px}
+.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,3.6vw,56px) clamp(24px,4vw,72px);margin-top:52px}
 .offer article{border-top:2px solid var(--brass);padding-top:24px}
 .offer h3{font-size:25px;letter-spacing:-.02em;line-height:1.15}
-.offer p{margin-top:12px;color:var(--haze);font-size:16.5px;max-width:24em}
+.offer p{margin-top:12px;color:var(--haze);font-size:16.5px;max-width:30em}
 .offer .when{margin-top:16px;color:var(--chalk);font-weight:700;font-size:15.5px}
 .how{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(80px,12vh,130px)}
 .how h3,.terms h3{font-size:25px;letter-spacing:-.02em;line-height:1.15}
@@ -125,10 +149,11 @@ footer nav{display:flex;gap:20px}
 @media (max-width:760px){
   .top{padding:18px var(--gut)}
   .top nav a:not(.to-contact){display:none}
-  .hero{min-height:100svh;padding-bottom:34px}
+  .hero-pin{min-height:100svh;padding-bottom:34px}
   .hero-img{left:0;top:0;width:100%;height:72svh;
     -webkit-mask:linear-gradient(transparent,#000 10%,#000 62%,transparent);mask:linear-gradient(transparent,#000 10%,#000 62%,transparent)}
   .hero-img img{object-position:50% 36%}
+  .hero-machine{background-image:url(img/machine-tall.webp)}
   .lede{margin-top:20px}
   .actions{margin-top:28px}
   .btn{min-height:50px;padding:0 20px}
@@ -144,6 +169,50 @@ footer nav{display:flex;gap:20px}
   .contact{grid-template-columns:minmax(0,1fr)}
   .mail{white-space:normal}
   .endcard{width:auto;margin:8px calc(var(--gut) * -1) 0}
+  .layers div{grid-template-columns:74px minmax(0,1fr);gap:12px}
+  .poster-col .poster{position:relative;top:auto;margin:6px auto 0}
+  .snippet pre{font-size:12px;padding:16px 16px 20px}
+}
+
+/* motion: every move is one of the film's mechanisms; none of it runs for visitors who ask for less motion */
+@media (prefers-reduced-motion:no-preference){
+  .js .hero{height:175vh;height:175svh}
+  .js .hero-pin{position:sticky;top:0;height:100vh;height:100svh;min-height:600px}
+  .js .hero-img{will-change:transform}
+  .js .brand img{will-change:transform;transform-origin:34% 64%}
+  .js .offer article{will-change:transform}
+  .js [data-in=index],.js [data-in=lever],.js [data-in=lift],.js .mail[data-in=stamp]{opacity:0}
+  .js [data-in=steps]>*,.js [data-in=stamp] li::before,.js [data-in=type] .ln{opacity:0}
+  /* a product indexes into place: the picture turns about the product wheel's own axle, below the frame */
+  .js [data-in=index].in{transform-origin:50% 111%;animation:index 1.05s cubic-bezier(.55,0,.25,1) both}
+  @keyframes index{from{transform:rotate(26deg);opacity:0}28%{opacity:1}to{transform:none;opacity:1}}
+  /* its words arrive like a Geneva drive: a step, a pause, a step */
+  .js [data-in=steps].in>*{animation:geneva .95s cubic-bezier(.5,0,.3,1) both}
+  .js [data-in=steps].in>:nth-child(2){animation-delay:.09s}.js [data-in=steps].in>:nth-child(3){animation-delay:.18s}
+  .js [data-in=steps].in>:nth-child(4){animation-delay:.27s}.js [data-in=steps].in>:nth-child(5){animation-delay:.36s}
+  .js [data-in=steps].in>:nth-child(6){animation-delay:.45s}.js [data-in=steps].in>:nth-child(7){animation-delay:.54s}
+  @keyframes geneva{0%{transform:translateX(60px);opacity:0}34%{transform:translateX(28px);opacity:.6}55%{transform:translateX(28px);opacity:.6}100%{transform:none;opacity:1}}
+  /* the step's little wheel turns a quarter, bringing this slot to the top */
+  .js [data-in=steps].in>.wheel{animation:quarter .9s cubic-bezier(.6,0,.35,1) both}
+  @keyframes quarter{from{transform:rotate(90deg);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+  /* headlines swing up like a lever on an off-centre pivot, and bounce on their stop */
+  .js [data-in=lever]{transform-origin:-30% 170%}
+  .js [data-in=lever].in{animation:lever 1.05s cubic-bezier(.25,1.4,.45,1) both}
+  @keyframes lever{from{transform:rotate(7deg);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+  /* the numbers and the address are stamped in, like the mark */
+  .js [data-in=stamp].in li::before{animation:stamp .5s cubic-bezier(.3,0,.2,1) both}
+  .js [data-in=stamp].in li:nth-child(2)::before{animation-delay:.2s}.js [data-in=stamp].in li:nth-child(3)::before{animation-delay:.4s}.js [data-in=stamp].in li:nth-child(4)::before{animation-delay:.6s}
+  .js .mail[data-in=stamp].in{animation:stamp2 .55s cubic-bezier(.3,0,.2,1) .15s both}
+  @keyframes stamp{0%{transform:scale(2.4) rotate(-14deg);opacity:0}55%{transform:scale(.9) rotate(2deg);opacity:1}78%{transform:scale(1.05) rotate(-1deg)}100%{transform:none;opacity:1}}
+  @keyframes stamp2{0%{transform:scale(1.35);opacity:0}55%{transform:scale(.97);opacity:1}100%{transform:none;opacity:1}}
+  /* the phone lifts to face you */
+  .js [data-in=lift].in{animation:lift 1.1s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes lift{from{transform:perspective(900px) rotateX(24deg) translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  /* the code types itself out */
+  .js [data-in=type].in .ln{animation:ln .01s linear calc(var(--i) * 90ms + .25s) both}
+  @keyframes ln{to{opacity:1}}
+  .js [data-in=type].in pre::after{content:"";display:inline-block;width:.55em;height:1.15em;margin-top:4px;background:var(--ember);animation:caret 1s steps(1) 1.35s infinite both}
+  @keyframes caret{50%{opacity:0}}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
@@ -156,6 +225,7 @@ footer nav{display:flex;gap:20px}
 
 <main>
 <section class="hero" id="top">
+ <div class="hero-pin">
   <figure class="hero-img">
     <picture>
       <source media="(max-width:760px)" srcset="img/hero-mark-tall.webp">
@@ -170,63 +240,81 @@ footer nav{display:flex;gap:20px}
       <a class="btn quiet" href="#film" data-play><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>Watch the film</a>
     </div>
   </div>
+  <div class="hero-machine" aria-hidden="true"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+ </div>
 </section>
 
 <section class="machine" id="work" aria-labelledby="work-h">
   <div class="machine-head">
-    <h2 id="work-h">Things that move.</h2>
+    <h2 id="work-h" data-in="lever">Things that move.</h2>
     <p>The products we built and run today, and one slot still open.</p>
   </div>
   <ol class="steps">
     <li class="step" data-pos="0">
-      <figure class="slot">
+      <figure class="slot" data-in="index">
         <img src="img/step-reachswap.webp" alt="ReachSwap's medallion at the top of the wheel" width="1080" height="1350" loading="lazy">
         <svg class="lead" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M110 40L122 122"/><circle cx="122" cy="122" r="2.5"/></svg>
         <figcaption class="note">ReachSwap<small>live since Aug 2025</small></figcaption>
       </figure>
-      <div class="step-copy">
+      <div class="step-copy" data-in="steps">
         <svg class="wheel" viewBox="0 0 58 58" aria-hidden="true"></svg>
         <h3>ReachSwap</h3>
         <p class="what">A crypto exchange.</p>
-        <p class="detail">Swaps, liquidity and token pages on LOOP Network, with live prices and charts.</p>
+        <p class="big">190,000+ trades, indexed and priced live.</p>
+        <ul class="facts">
+          <li>Every swap routed across two DEXs, by liquidity.</li>
+          <li>Live charts and token pages, streamed over WebSockets.</li>
+          <li>Its own AMM contracts, a liquidity locker and a Telegram buy bot.</li>
+        </ul>
         <a class="addr" href="https://reachswap.app">reachswap.app</a>
       </div>
     </li>
     <li class="step" data-pos="1">
-      <figure class="slot">
+      <figure class="slot" data-in="index">
         <img src="img/step-alldocs.webp" alt="AllDocs' medallion at the top of the wheel" width="1080" height="1350" loading="lazy">
         <svg class="lead" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M110 40L122 122"/><circle cx="122" cy="122" r="2.5"/></svg>
         <figcaption class="note">AllDocs<small>free, no sign-up</small></figcaption>
       </figure>
-      <div class="step-copy">
+      <div class="step-copy" data-in="steps">
         <svg class="wheel" viewBox="0 0 58 58" aria-hidden="true"></svg>
         <h3>AllDocs</h3>
         <p class="what">A free PDF and other document editor.</p>
-        <p class="detail">Edit PDF text in place, sign, and convert between PDF, Word, Excel and PowerPoint in your browser.</p>
+        <p class="big">It edits the words inside your PDF. In place.</p>
+        <ul class="facts">
+          <li>Reads scanned pages with OCR, and adds signatures, stamps and watermarks.</li>
+          <li>PDF, Word, Excel and PowerPoint in and out through one document model, so your edits survive the trip.</li>
+          <li>Free, no sign-up, and uploads are deleted after 24 hours.</li>
+        </ul>
         <a class="addr" href="https://getalldocs.com">getalldocs.com</a>
       </div>
     </li>
     <li class="step" data-pos="2">
-      <figure class="slot">
+      <figure class="slot" data-in="index">
         <img src="img/step-codelessdev.webp" alt="CodelessDev's medallion at the top of the wheel" width="1080" height="1350" loading="lazy">
         <svg class="lead" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M110 40L122 122"/><circle cx="122" cy="122" r="2.5"/></svg>
         <figcaption class="note">CodelessDev<small>built for 1000PDF</small></figcaption>
       </figure>
-      <div class="step-copy">
+      <div class="step-copy" data-in="steps">
         <svg class="wheel" viewBox="0 0 58 58" aria-hidden="true"></svg>
         <h3>CodelessDev</h3>
         <p class="what">A multichain no-code token launch platform.</p>
-        <p class="detail">One factory address on 18 EVM chains, so a token lands at the same address on every one of them.</p>
+        <p class="big">One token. One address. 18 chains.</p>
+        <ul class="facts">
+          <li>Pay once on BNB Chain, and a relayer deploys it on the other chains.</li>
+          <li>A scanner that simulates a buy and a sell on the live chain, so you know if a token can’t be sold.</li>
+          <li>Five token types, a live markets terminal, an ads marketplace and a developer API. Built for 1000PDF.</li>
+        </ul>
         <a class="addr" href="https://codelessdev.org">codelessdev.org</a>
       </div>
     </li>
     <li class="step yours" data-pos="3">
-      <figure class="slot">
+      <figure class="slot" data-in="index">
         <img src="img/step-empty.webp" alt="The empty slot at the top of the wheel" width="1080" height="1350" loading="lazy">
         <svg class="lead" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M110 40L122 122"/><circle cx="122" cy="122" r="2.5"/></svg>
         <figcaption class="note">Your product<small>this slot is open</small></figcaption>
       </figure>
-      <div class="step-copy">
+      <div class="step-copy" data-in="steps">
         <svg class="wheel" viewBox="0 0 58 58" aria-hidden="true"></svg>
         <h3>That one’s yours.</h3>
         <p class="what">Tell us what you want built.</p>
@@ -243,18 +331,40 @@ footer nav{display:flex;gap:20px}
 
 <section class="film" id="film" aria-labelledby="film-h">
   <div class="film-copy">
-    <h2 id="film-h">Written as code.</h2>
-    <p>Film 4 wasn’t filmed or made in Blender. Every wheel, cam and lever is geometry moving by real mechanics, and every note of the music is synthesized.</p>
-    <p class="spec">1,157 frames from about 2,000 lines of JavaScript and Python. Voices: AI text-to-speech.</p>
+    <h2 id="film-h" data-in="lever">Written as code.</h2>
+    <p>Film 4 wasn’t filmed, and it wasn’t made in Blender. We wrote it: the script, the machine, the music, the direction of every voice, and the program that drew every frame.</p>
+    <dl class="layers" data-in="steps">
+      <div><dt>Picture</dt><dd>Every wheel, cam and lever is geometry in Three.js. One axle’s angle drives the cam, the rod, the lever and the stamp, by real mechanics.</dd></div>
+      <div><dt>Sound</dt><dd>Every note is synthesized in Python. No samples, no loops: the music lands on the press’s real strikes.</dd></div>
+      <div><dt>Voices</dt><dd>AI text-to-speech, directed in code: which syllable takes the stress, where a question rises, where the breath goes.</dd></div>
+      <div><dt>Frames</dt><dd>1,157 of them, each drawn by a script in a headless browser, then cut together with the sound. About 2,000 lines of JavaScript and Python in all.</dd></div>
+    </dl>
+    <div class="actions">
+      <a class="btn go" href="#contact">Get a film for your product</a>
+      <a class="btn quiet" href="#film" data-play><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>Play the film</a>
+    </div>
   </div>
-  <figure class="poster">
-    <img src="img/film-poster.webp" alt="Film 4: the press stamps the Eccentric Reach mark" width="720" height="1280" loading="lazy">
-    <button class="play" type="button" aria-label="Play Film 4, 38 seconds" data-play><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></button>
+  <div class="poster-col">
+    <figure class="poster" data-in="lift">
+      <img src="img/film-poster.webp" alt="Film 4: the press stamps the Eccentric Reach mark" width="720" height="1280" loading="lazy">
+      <button class="play" type="button" aria-label="Play Film 4, 38 seconds" data-play><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></button>
+    </figure>
+  </div>
+</section>
+
+<section class="proof" aria-labelledby="proof-h">
+  <div class="proof-copy">
+    <h2 id="proof-h" data-in="lever">If we can write a film, we can write your product.</h2>
+    <p>A film is software that has to be right thirty times a second. The same hands built the exchange, the editor and the launchpad on this page, and they can build what you need, and the ad that sells it.</p>
+  </div>
+  <figure class="snippet" data-in="type">
+    <figcaption><span>The code that works the press in the film</span><span>film4v2/index.html</span></figcaption>
+    <pre><code><span class="ln c" style="--i:0">// rod rides the rim top at x = 0; lever left end rests on the rod top; stamp hangs from the right end</span><span class="ln" style="--i:1"><span class="k">function</span> layoutPress(prints) {</span><span class="ln" style="--i:2">  <span class="k">const</span> c = wheelCentre();</span><span class="ln" style="--i:3">  <span class="k">const</span> top = c.y + Math.sqrt(Math.max(<span class="n">0</span>, R_OUT * R_OUT - c.x * c.x));</span><span class="ln" style="--i:4">  roller.position.set(<span class="n">0</span>, top + <span class="n">.09</span>, <span class="n">0</span>);</span><span class="ln" style="--i:5">  rod.position.set(<span class="n">0</span>, top + <span class="n">.09</span> + ROD_L / <span class="n">2</span>, <span class="n">0</span>);</span><span class="ln" style="--i:6">  <span class="k">const</span> rodTop = top + <span class="n">.09</span> + ROD_L;</span><span class="ln" style="--i:7">  <span class="k">const</span> s = clamp((rodTop + BEAM_HALF - PIV.y) / ARM, -<span class="n">1</span>, <span class="n">1</span>), a = Math.asin(s);</span><span class="ln" style="--i:8">  lever.rotation.z = -a;   <span class="c">// a seesaw: the left end rides the rod top, the right end (the stamp's) moves opposite</span></span><span class="ln" style="--i:9">  <span class="k">const</span> yR = PIV.y - ARM * Math.sin(a), xR = PIV.x + ARM * Math.cos(a);</span><span class="ln" style="--i:10">  stampHead.position.set(xR, yR, <span class="n">0</span>);</span></code></pre>
   </figure>
 </section>
 
 <section class="build" id="build" aria-labelledby="build-h">
-  <h2 id="build-h">What we build.</h2>
+  <h2 id="build-h" data-in="lever">What we build.</h2>
   <div class="offer">
     <article>
       <h3>Tokens and smart contracts</h3>
@@ -271,11 +381,16 @@ footer nav{display:flex;gap:20px}
       <p>Pages built to convert, and ad campaigns that send them the right people.</p>
       <p class="when">Page live in 72 hours.</p>
     </article>
+    <article>
+      <h3>Films and ads, written in code</h3>
+      <p>3D product films and ad creatives made the way we made ours: script, machinery, music and voice direction, all in code. Vertical for Stories and Reels, wide for LinkedIn and YouTube.</p>
+      <p class="when">Style frames first, so you approve the look before anything moves.</p>
+    </article>
   </div>
   <div class="how">
     <div>
       <h3>How we work</h3>
-      <ol>
+      <ol data-in="stamp">
         <li>A short call or message about what you need.</li>
         <li>A fixed scope and price, in writing, within 24 hours.</li>
         <li>50% to start; the first milestone lands in 48 to 72 hours.</li>
@@ -291,15 +406,15 @@ footer nav{display:flex;gap:20px}
 
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="contact-copy">
-    <h2 id="contact-h">Tell us what you want built.</h2>
+    <h2 id="contact-h" data-in="lever">Tell us what you want built.</h2>
     <p>We reply with a scope and a price within 24 hours.</p>
-    <a class="mail" href="mailto:info.eccentricreach@gmail.com">info.eccentricreach<wbr>@gmail.com</a>
+    <a class="mail" data-in="stamp" href="mailto:info.eccentricreach@gmail.com">info.eccentricreach<wbr>@gmail.com</a>
     <ul class="tg">
       <li><a href="https://t.me/degensupervisor">@degensupervisor</a>Chat with the founder on Telegram</li>
       <li><a href="https://t.me/reachswapjournal">@reachswapjournal</a>Our Telegram channel</li>
     </ul>
   </div>
-  <figure class="slot endcard"><img src="img/contact-card.webp" alt="The film's last frame: the empty slot holding the Eccentric Reach card, with the website and email" width="1080" height="1350" loading="lazy"></figure>
+  <figure class="slot endcard" data-in="index"><img src="img/contact-card.webp" alt="The film's last frame: the empty slot holding the Eccentric Reach card, with the website and email" width="1080" height="1350" loading="lazy"></figure>
 </section>
 </main>
 
@@ -334,6 +449,41 @@ document.querySelectorAll('.step').forEach((step) => {
   }
   svg.innerHTML = s;
 });
+// motion: the dive into the logo, the header's eccentric, the services' camshaft, and each part's entrance
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { document.querySelectorAll('[data-in]').forEach((el) => el.classList.add('in')); return; }
+  const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .22, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('[data-in]').forEach((el) => io.observe(el));
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const hero = document.querySelector('.hero'), fig = document.querySelector('.hero-img'), img = fig.querySelector('img');
+  const copy = document.querySelector('.hero-copy'), veil = document.querySelector('.hero-veil'), icon = document.querySelector('.brand img');
+  const machine = document.querySelector('.hero-machine');
+  const offer = document.querySelector('.offer'), cards = [...offer.children];
+  function origin() {   // the dive zooms about the hole in the logo's ring, wherever the picture puts it on this screen
+    const nw = img.naturalWidth, nh = img.naturalHeight; if (!nw) return;
+    const bw = img.offsetWidth, bh = img.offsetHeight, tall = nh > nw * 1.2;
+    const hx = tall ? 546 / 1080 : .5056, hy = tall ? 658 / 1500 : .4796;   // measured on the renders
+    const s = Math.max(bw / nw, bh / nh), dw = nw * s, dh = nh * s, op = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+    fig.style.transformOrigin = `${(bw - dw) * op[0] + hx * dw}px ${(bh - dh) * op[1] + hy * dh}px`;
+  }
+  if (img.complete) origin(); else img.addEventListener('load', origin);
+  addEventListener('resize', origin);
+  let queued = false;
+  function frame() {
+    queued = false;
+    const vh = innerHeight, r = hero.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - vh)), e = p * p * (3 - 2 * p);
+    fig.style.transform = e > 0 ? `scale(${(1 + 9 * Math.pow(e, 1.7)).toFixed(4)})` : '';
+    copy.style.transform = e > 0 ? `translateY(${(-110 * e).toFixed(1)}px)` : ''; copy.style.opacity = String(1 - Math.min(1, 1.7 * e));
+    const m = clamp((p - .36) / .2);   // through the ring: the machine inside takes over, sharp, as the zoom softens
+    machine.style.opacity = String(m); machine.style.transform = m > 0 ? `scale(${(1.18 - .18 * clamp((p - .36) / .42)).toFixed(4)})` : '';
+    veil.style.opacity = String(clamp((p - .72) / .24));
+    icon.style.transform = `rotate(${(scrollY * .22 % 360).toFixed(1)}deg)`;   // an eccentric: it turns about a point off its centre
+    const o = offer.getBoundingClientRect(), q = clamp((vh - o.top) / (vh + o.height));   // a camshaft: each card rides its lobe in turn
+    cards.forEach((c, k) => { const x = (q - .1) / .4 * cards.length - k; c.style.transform = x > 0 && x < 1 ? `translateY(${(-16 * Math.sin(Math.PI * x)).toFixed(1)}px)` : ''; });
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
+})();
 </script>
 </body>
 </html>
