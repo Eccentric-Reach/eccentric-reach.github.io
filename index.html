@@ -99,6 +99,7 @@ h2{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.04em}
 .film-copy p{margin-top:22px;font-size:clamp(18px,1.5vw,21px);color:var(--haze);max-width:29em}
 .film-copy .spec{font:500 14.5px/1.65 var(--mono);color:var(--chalk);max-width:34em}
 .layers{margin:30px 0 0;max-width:35em}
+.deck-nav{display:none}
 .layers div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid rgba(169,179,227,.18)}
 .layers dt{font:600 14px/1.55 var(--mono);color:var(--brass);padding-top:1px}
 .layers dd{margin:0;color:var(--haze);font-size:16.5px;line-height:1.55}
@@ -107,12 +108,11 @@ h2{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.04em}
 
 /* proof: the code itself */
 .proof{padding:clamp(40px,6vh,70px) var(--gut) clamp(90px,13vh,150px)}
-.proof-copy{max-width:50rem}
+.proof-copy{max-width:none}
 .proof-copy p{margin-top:20px;font-size:clamp(18px,1.5vw,21px);color:var(--haze);max-width:32em}
 .snippet{margin:44px 0 0;border-radius:18px;background:#020624;box-shadow:inset 0 0 0 1px rgba(212,165,72,.3),0 30px 80px rgba(0,0,0,.35);overflow:hidden}
 .snippet{--lnw:56px}
 .snippet figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;height:46px;padding:0 22px 0 12px;font:500 13px var(--mono);color:var(--haze);border-bottom:1px solid rgba(169,179,227,.14)}
-.snippet .cap-title{display:none}
 .snippet .tabs{display:flex;gap:4px}
 .snippet .tab{appearance:none;border:0;margin:0;background:transparent;color:var(--haze);font:600 13px var(--mono);padding:6px 10px;border-radius:8px;cursor:pointer}
 .snippet .tab:hover{color:var(--chalk)}
@@ -140,7 +140,48 @@ h2{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.04em}
 .pg-count{color:#7f8bc0;white-space:nowrap}
 .pg-btn{appearance:none;border:0;background:rgba(212,165,72,.16);color:var(--chalk);font:600 12px var(--mono);padding:5px 10px;border-radius:7px;cursor:pointer}
 .pg-btn:hover{background:rgba(212,165,72,.28)}
-@media (max-width:899px),(hover:none) and (pointer:coarse){.snippet .tabs{display:none}.snippet .cap-title{display:block}.snippet .playground{display:none!important}.snippet #panel-film{display:block!important}}
+.pg-dials,.snippet .lab-m,.snippet .cap-title,.pg-open,.pg-back{display:none}
+.snippet{position:relative}
+.pg-open{position:absolute;right:14px;bottom:14px;z-index:3;align-items:center;gap:8px;border:0;margin:0;cursor:pointer;background:var(--ember);color:#fff;font:700 14px var(--sans);padding:10px 16px 10px 14px;border-radius:999px;box-shadow:0 10px 28px rgba(255,122,36,.38)}
+.pg-open svg{width:10px;height:12px}
+.pg-back{position:absolute;top:10px;left:10px;z-index:2;align-items:center;gap:7px;border:0;margin:0;cursor:pointer;background:rgba(2,6,36,.78);color:var(--chalk);font:600 12px var(--mono);padding:7px 11px 7px 9px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(169,179,227,.25)}
+.pg-back svg{width:8px;height:12px}
+.dial{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;min-height:40px}
+.dial code{font:500 12.5px var(--mono);color:#dfe5ff;white-space:pre}
+.dial input{-webkit-appearance:none;appearance:none;width:100%;height:40px;margin:0;background:transparent;cursor:pointer}
+.dial input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ember) var(--fill,50%),rgba(212,165,72,.28) var(--fill,50%))}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border:0;border-radius:50%;background:var(--ember);box-shadow:0 0 0 6px rgba(255,122,36,.2)}
+.dial input::-moz-range-track{height:4px;border-radius:4px;background:rgba(212,165,72,.28)}
+.dial input::-moz-range-progress{height:4px;border-radius:4px;background:var(--ember)}
+.dial input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--ember);box-shadow:0 0 0 6px rgba(255,122,36,.2)}
+.dial input:focus-visible{outline:none}
+.dial input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #020624,0 0 0 5px var(--brass)}
+.dial input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #020624,0 0 0 5px var(--brass)}
+/* phones and tablets: no keyboard, so the playground is the drawing and two sliders that rewrite the code */
+@media (max-width:899px),(hover:none) and (pointer:coarse){
+  .snippet .lab-d,.playground textarea{display:none}
+  .snippet .lab-m{display:inline}
+  .playground{grid-template-columns:minmax(0,1fr)}
+  .pg-right{grid-template-rows:minmax(0,1fr) auto auto;border-left:0}
+  .pg-dials{display:grid;padding:2px 16px 4px;border-top:1px solid rgba(169,179,227,.14)}
+}
+/* narrow screens: the caption is the title, with the file at the right end of its last line; an ember button opens the game */
+@media (max-width:899px){
+  .snippet figcaption{display:flow-root;height:auto;padding:12px 18px;line-height:1.5}
+  .snippet .tabs{display:none}
+  .snippet .cap-title{display:inline}
+  .snippet .file{float:right;margin-left:14px}
+  .pg-open,.pg-back{display:inline-flex}
+  .snippet.playing .pg-open{display:none}
+  .dial{min-height:36px}.dial input{height:36px}
+  .pg-bar{padding:4px 8px 4px 14px}
+}
+@media (min-width:900px) and (hover:none) and (pointer:coarse){
+  .pg-right{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto}
+  .pg-dials{grid-column:1;grid-row:1;align-content:center;border-top:0;border-right:1px solid rgba(169,179,227,.14);padding:16px 22px}
+  .pg-stage{grid-column:2;grid-row:1}
+  .pg-bar{grid-column:1/-1}
+}
 .snippet .c{color:#8792c8;font-style:italic}.snippet .k{color:var(--ember)}.snippet .n{color:#e3bf6e}
 .poster{position:relative;margin:0;justify-self:center;width:min(100%,350px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;
   box-shadow:0 0 0 1px rgba(212,165,72,.45),0 40px 110px rgba(0,0,0,.5)}
@@ -189,21 +230,33 @@ footer nav{display:flex;gap:20px}
   .slot{justify-self:stretch;width:auto;margin:0 calc(var(--gut) * -1)}
   .note{left:var(--gut);top:2.5%;padding:7px 11px;border-radius:9px;background:rgba(0,7,62,.8)}
   .lead{display:none}
-  .wheel{margin-bottom:22px}
-  .film{grid-template-columns:minmax(0,1fr)}
-  .poster{width:min(80%,300px)}
+  .step-copy{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px}
+  .step-copy>*{grid-column:1/-1}
+  .step-copy>.wheel{grid-column:1;width:46px;height:46px;margin:0}
+  .step-copy>h3{grid-column:2}
+  .film{grid-template-columns:minmax(0,1fr);row-gap:0}
+  .film-copy{display:contents}
+  .film-copy>h2{order:1}.film-copy>p{order:2}.poster-col{order:3;margin-top:32px}.layers{order:4}.deck-nav{order:5}.film .actions{order:6}
+  .film .actions .btn.quiet{display:none}
+  .poster{width:min(72%,270px)}
   .offer,.how{grid-template-columns:minmax(0,1fr)}
   .offer{gap:36px}
   .contact{grid-template-columns:minmax(0,1fr)}
   .mail{white-space:normal}
   .endcard{width:auto;margin:8px calc(var(--gut) * -1) 0}
-  .layers div{grid-template-columns:74px minmax(0,1fr);gap:12px}
-  .poster-col .poster{position:relative;top:auto;margin:6px auto 0}
+  .layers{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);scrollbar-width:none;margin:34px calc(var(--gut) * -1) 0;padding:0 var(--gut) 2px;max-width:none}
+  .layers::-webkit-scrollbar{display:none}
+  .layers div{display:block;scroll-snap-align:start;padding:20px 20px 22px;border-top:0;border-radius:18px;background:linear-gradient(165deg,rgba(10,31,134,.6),rgba(2,6,36,.55));box-shadow:inset 0 0 0 1px rgba(212,165,72,.28)}
+  .layers dt{font-size:13px;margin-bottom:10px}
+  .layers dd{font-size:16px}
+  .deck-nav{display:flex;align-items:center;gap:10px;margin-top:16px;font:500 12.5px var(--mono);color:var(--haze)}
+  .deck-ring{width:30px;height:30px;overflow:visible}
+  .poster-col .poster{position:relative;top:auto;margin:0 auto}
+  .proof-copy h2{font-size:min(34px,calc((100vw - 2 * var(--gut)) / 11.6))}
   .snippet{--lnw:44px}
-  .snippet figcaption{height:auto;flex-wrap:wrap;padding:14px 22px}
   .snippet pre{font-size:12px;padding:14px 16px 44px 0}
   .snippet .no{padding-right:12px}
-  .snippet .panel{height:274px}
+  .snippet .panel{height:296px}
 }
 
 /* motion: every move is one of the film's mechanisms; none of it runs for visitors who ask for less motion */
@@ -266,6 +319,13 @@ footer nav{display:flex;gap:20px}
   .js [data-in=type].in.up .ln{animation:none;opacity:1}
   .js [data-in=type].in.up pre::after{animation-delay:0s}
   @keyframes stamp-up{0%{transform:scale(2.4) rotate(14deg);opacity:0}55%{transform:scale(.9) rotate(-2deg);opacity:1}78%{transform:scale(1.05) rotate(1deg)}100%{transform:none;opacity:1}}
+}
+/* phones: the layer cards scroll sideways, so they arrive as one row and the points they snap to never move */
+@media (prefers-reduced-motion:no-preference) and (max-width:760px){
+  .js .layers[data-in=steps]>*{opacity:1;animation:none!important}
+  .js .layers[data-in=steps]{opacity:0}
+  .js .layers[data-in=steps].in{animation:geneva .95s cubic-bezier(.5,0,.3,1) both}
+  .js .layers[data-in=steps].in.up{animation-name:geneva-up}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
@@ -392,6 +452,7 @@ footer nav{display:flex;gap:20px}
       <div><dt>Voices</dt><dd>AI text-to-speech, directed in code: which syllable takes the stress, where a question rises, where the breath goes.</dd></div>
       <div><dt>Frames</dt><dd>1,157 of them, each drawn by a script in a headless browser, then cut together with the sound. About 2,000 lines of JavaScript and Python in all.</dd></div>
     </dl>
+    <div class="deck-nav" aria-hidden="true"><svg class="deck-ring" viewBox="0 0 58 58"></svg><span class="deck-num">1 / 4</span></div>
     <div class="actions">
       <a class="btn go" href="#contact">Get a film for your product</a>
       <a class="btn quiet" href="#film" data-play><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>Play the film</a>
@@ -407,16 +468,16 @@ footer nav{display:flex;gap:20px}
 
 <section class="proof" aria-labelledby="proof-h">
   <div class="proof-copy">
-    <h2 id="proof-h" data-in="lever">If we can write a film, we can write your product.</h2>
+    <h2 id="proof-h" data-in="lever">If we can write a film,<br> we can write your product.</h2>
     <p>A film is software that has to be right thirty times a second. The same hands built the exchange, the editor and the launchpad on this page, and they can build what you need, and the ad that sells it.</p>
   </div>
   <figure class="snippet" data-in="type">
     <figcaption>
-      <span class="cap-title">The code that works the press in the film</span>
       <span class="tabs" role="tablist" aria-label="The press in code">
         <button class="tab" type="button" role="tab" id="tab-film" aria-selected="true" aria-controls="panel-film">The film’s code</button>
-        <button class="tab" type="button" role="tab" id="tab-play" aria-selected="false" aria-controls="panel-play" tabindex="-1">Edit it and run it</button>
+        <button class="tab" type="button" role="tab" id="tab-play" aria-selected="false" aria-controls="panel-play" tabindex="-1"><span class="lab-d">Edit it and run it</span><span class="lab-m">Play with it</span></button>
       </span>
+      <span class="cap-title">The code that works the press in the film</span>
       <span class="file">film4v2/index.html</span>
     </figcaption>
     <div class="panel" id="panel-film" role="tabpanel" aria-labelledby="tab-film" tabindex="0"><pre><code><span class="ln" style="--i:0"><span class="no">82</span><span class="c">// wheel angle: 0.48 rev/s through shots 1-2, ramps to 1.25 rev/s for the press, brakes after the CLACK</span></span><span class="ln" style="--i:1"><span class="no">83</span><span class="k">const</span> W1 = <span class="n">2</span> * Math.PI / <span class="n">2.1</span>, W2 = <span class="n">2</span> * Math.PI / <span class="n">.8</span>;</span><span class="ln" style="--i:2"><span class="no">84</span><span class="k">function</span> running(t) {</span><span class="ln" style="--i:3"><span class="no">85</span>  <span class="k">const</span> ra = SHOT3, rb = SHOT3 + <span class="n">.45</span>;</span><span class="ln" style="--i:4"><span class="no">86</span>  <span class="k">if</span> (t &lt;= ra) <span class="k">return</span> W1 * t;</span><span class="ln" style="--i:5"><span class="no">87</span>  <span class="k">if</span> (t &lt;= rb) { <span class="k">const</span> d = t - ra; <span class="k">return</span> W1 * ra + W1 * d + (W2 - W1) * d * d / (<span class="n">2</span> * (rb - ra)); }</span><span class="ln" style="--i:6"><span class="no">88</span>  <span class="k">return</span> W1 * ra + W1 * (rb - ra) + (W2 - W1) * (rb - ra) / <span class="n">2</span> + W2 * (t - rb);</span><span class="ln" style="--i:7"><span class="no">89</span>}</span><span class="ln" style="--i:8"><span class="no">90</span><span class="k">function</span> angle(t) {</span><span class="ln" style="--i:9"><span class="no">91</span>  <span class="k">if</span> (t &lt;= CLACK_AT) <span class="k">return</span> running(t);</span><span class="ln" style="--i:10"><span class="no">92</span>  <span class="k">const</span> d = Math.min(t - CLACK_AT, SPIN_DOWN);</span><span class="ln" style="--i:11"><span class="no">93</span>  <span class="k">return</span> running(CLACK_AT) + W2 * d - (W2 / SPIN_DOWN) * d * d / <span class="n">2</span>;</span><span class="ln" style="--i:12"><span class="no">94</span>}</span><span class="ln gap" style="--i:13"><span class="no">⋮</span></span><span class="ln" style="--i:14"><span class="no">264</span><span class="c">// platen height from the geometry: at the cam's highest point the stamp pad lands exactly on the sheet</span></span><span class="ln" style="--i:15"><span class="no">265</span><span class="k">const</span> PLATEN_TOP = <span class="n">2</span> * PIV.y - (R_OUT + <span class="n">.34</span> + <span class="n">.09</span> + ROD_L) - BEAM_HALF - <span class="n">.725</span> - <span class="n">.012</span>;</span><span class="ln gap" style="--i:16"><span class="no">⋮</span></span><span class="ln" style="--i:17"><span class="no">275</span><span class="c">// rod rides the rim top at x = 0; lever left end rests on the rod top; stamp hangs from the right end</span></span><span class="ln" style="--i:18"><span class="no">276</span><span class="k">function</span> layoutPress(prints) {</span><span class="ln" style="--i:19"><span class="no">277</span>  <span class="k">const</span> c = wheelCentre();</span><span class="ln" style="--i:20"><span class="no">278</span>  <span class="k">const</span> top = c.y + Math.sqrt(Math.max(<span class="n">0</span>, R_OUT * R_OUT - c.x * c.x));</span><span class="ln" style="--i:21"><span class="no">279</span>  roller.position.set(<span class="n">0</span>, top + <span class="n">.09</span>, <span class="n">0</span>);</span><span class="ln" style="--i:22"><span class="no">280</span>  rod.position.set(<span class="n">0</span>, top + <span class="n">.09</span> + ROD_L / <span class="n">2</span>, <span class="n">0</span>);</span><span class="ln" style="--i:23"><span class="no">281</span>  <span class="k">const</span> rodTop = top + <span class="n">.09</span> + ROD_L;</span><span class="ln" style="--i:24"><span class="no">282</span>  <span class="k">const</span> s = clamp((rodTop + BEAM_HALF - PIV.y) / ARM, -<span class="n">1</span>, <span class="n">1</span>), a = Math.asin(s);</span><span class="ln" style="--i:25"><span class="no">283</span>  lever.rotation.z = -a;   <span class="c">// a seesaw: the left end rides the rod top, the right end (the stamp's) moves opposite</span></span><span class="ln" style="--i:26"><span class="no">284</span>  <span class="k">const</span> yR = PIV.y - ARM * Math.sin(a), xR = PIV.x + ARM * Math.cos(a);</span><span class="ln" style="--i:27"><span class="no">285</span>  stampHead.position.set(xR, yR, <span class="n">0</span>);</span><span class="ln" style="--i:28"><span class="no">286</span>  printMat.opacity = prints;</span><span class="ln" style="--i:29"><span class="no">287</span>  <span class="k">const</span> gap = (yR - <span class="n">.725</span>) - (PLATEN_TOP + <span class="n">.012</span>);</span><span class="ln" style="--i:30"><span class="no">288</span>  <span class="k">return</span> { rodTop, gap, hit: clamp(<span class="n">1</span> - gap / <span class="n">.05</span>) };</span><span class="ln" style="--i:31"><span class="no">289</span>}</span><span class="ln" style="--i:32"><span class="no">290</span><span class="c">// wheel phase: choose the offset that puts the cam's highest point exactly at CLACK_AT</span></span><span class="ln" style="--i:33"><span class="no">291</span><span class="k">let</span> PHASE = <span class="n">0</span>;</span><span class="ln" style="--i:34"><span class="no">292</span>{</span><span class="ln" style="--i:35"><span class="no">293</span>  <span class="k">const</span> h = <span class="n">.34</span>, top = (th) =&gt; { <span class="k">const</span> cy = -h * Math.sin(-th); <span class="k">const</span> cx = -h * Math.cos(-th); <span class="k">return</span> cy + Math.sqrt(R_OUT * R_OUT - cx * cx); };</span><span class="ln" style="--i:36"><span class="no">294</span>  <span class="k">let</span> best = -1e9;</span><span class="ln" style="--i:37"><span class="no">295</span>  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">720</span>; i++) { <span class="k">const</span> d = i / <span class="n">720</span> * <span class="n">2</span> * Math.PI, v = top(angle(CLACK_AT) + d); <span class="k">if</span> (v &gt; best) { best = v; PHASE = d; } }</span><span class="ln" style="--i:38"><span class="no">296</span>}</span></code></pre></div>
@@ -453,10 +514,15 @@ function press(t) {
 }
 </textarea>
       <div class="pg-right">
-        <div class="pg-stage"><canvas role="img" aria-label="The press, drawn by the code"></canvas></div>
+        <div class="pg-stage"><canvas role="img" aria-label="The press, drawn by the code"></canvas><button class="pg-back" type="button" aria-controls="panel-film" aria-label="Back to the code"><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M6.5 1.5L2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Code</button></div>
+        <div class="pg-dials">
+          <label class="dial"><code><span class="k">const</span> OFFSET = <b class="n">0.34</b>;</code><input type="range" min="0" max="0.6" step="0.01" value="0.34" data-p="OFFSET" aria-label="OFFSET: how far the axle sits from the wheel’s centre"></label>
+          <label class="dial"><code><span class="k">const</span> SPEED  = <b class="n">0.80</b>;</code><input type="range" min="0" max="2" step="0.05" value="0.8" data-p="SPEED" aria-label="SPEED: turns a second"></label>
+        </div>
         <div class="pg-bar"><span class="pg-status" aria-live="polite">Starting</span><span class="pg-count" aria-hidden="true"></span><button class="pg-btn pg-pause" type="button" aria-pressed="false">Pause</button><button class="pg-btn pg-reset" type="button">Reset</button></div>
       </div>
     </div>
+    <button class="pg-open" type="button" aria-controls="panel-play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>Play with it</button>
   </figure>
 </section>
 
@@ -550,7 +616,7 @@ document.querySelectorAll('.step').forEach((step) => {
 // can't freeze the page, and the drawing runs it again as they type. Nothing is kept: a refresh brings it all back.
 (() => {
   const fig = document.querySelector('.snippet'), cv = fig && fig.querySelector('.playground canvas');
-  if (!cv || !window.Worker || !window.Blob) return;
+  if (!cv) return;
   const tabs = [...fig.querySelectorAll('.tab')], panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
   const ta = fig.querySelector('.playground textarea'), file = fig.querySelector('.file'), g = cv.getContext('2d');
   const status = fig.querySelector('.pg-status'), count = fig.querySelector('.pg-count');
@@ -578,6 +644,31 @@ document.querySelectorAll('.step').forEach((step) => {
   let worker = null, url = '', ready = false, asked = 0, bootTimer = 0, answerTimer = 0, typing = 0, raf = 0;
   let state = null, failed = false, paused = false, pausedAt = 0, t0 = 0, visible = false, started = false;
   let strikes = 0, y1 = NaN, y2 = NaN, stillSince = 0, ringAt = -1e9;
+  // phones and tablets have no keyboard: two sliders rewrite the program's key numbers instead, and the page runs
+  // that same program itself (nothing is typed, so there is nothing to keep on a thread of its own)
+  const touchUI = matchMedia('(max-width:899px), (hover:none) and (pointer:coarse)'), DEF = { OFFSET: .34, SPEED: .8 }, P = { ...DEF };
+  const dials = [...fig.querySelectorAll('.dial input')];
+  let dialMode = touchUI.matches, touched = false, turn = 0, lastNow = 0;
+  const okText = () => (dialMode && !touched ? 'Drag a slider' : 'Running');
+  function local(now) {   // the playground's program, with the sliders' numbers
+    const dt = lastNow ? Math.max(0, Math.min(.1, (now - lastNow) / 1000)) : 0; lastNow = now;
+    if (!paused) turn += 2 * Math.PI * P.SPEED * dt;
+    const wx = -P.OFFSET * Math.cos(turn), wy = P.OFFSET * Math.sin(turn), rimTop = wy + Math.sqrt(1 - wx * wx), rodTop = rimTop + .09 + 1.3;
+    const tilt = Math.asin(Math.max(-1, Math.min(1, (rodTop + .08 - 2.62) / 1.15)));
+    return { turn, wx, wy, rim: 1, rimTop, rodTop, tilt, sx: 1.15 + 1.15 * Math.cos(tilt), sy: 2.62 - 1.15 * Math.sin(tilt) - .725, px: 1.15, py: 2.62, arm: 1.15, paper: 1.705 };
+  }
+  function showDial(inp) {   // the number in the line of code, and how far along the slider is
+    inp.closest('.dial').querySelector('b').textContent = (+inp.value).toFixed(2);
+    inp.style.setProperty('--fill', ((inp.value - inp.min) / (inp.max - inp.min) * 100).toFixed(1) + '%');
+  }
+  dials.forEach((inp) => {
+    showDial(inp);
+    inp.addEventListener('input', () => {
+      P[inp.dataset.p] = +inp.value; showDial(inp); stillSince = performance.now();
+      if (!touched) { touched = true; say(paused ? 'Paused' : 'Running'); }
+      if (paused) { state = local(performance.now()); draw(); }
+    });
+  });
   const say = (text, bad) => { if (status.textContent !== text) status.textContent = text; status.title = text; status.classList.toggle('bad', !!bad); };
   function stop() {
     clearTimeout(bootTimer); clearTimeout(answerTimer);
@@ -608,20 +699,21 @@ document.querySelectorAll('.step').forEach((step) => {
     if (s.sy > y1 && y1 <= y2) {   // the stamp just turned back up: how close did it come?
       const gap = y1 - s.paper;
       if (gap < -.02) { strikes++; ringAt = now; say('Too far: the stamp would crash into the anvil', true); }
-      else if (gap <= .02) { strikes++; ringAt = now; say('Running'); }
+      else if (gap <= .02) { strikes++; ringAt = now; say(okText()); }
       else say('The stamp isn’t reaching the paper');
       count.textContent = strikes ? `Strikes ${strikes}` : '';
     }
-    if (!(Math.abs(s.sy - y1) < 1e-7)) stillSince = now; else if (now - stillSince > 2000) say('The stamp isn’t moving');
+    if (!(Math.abs(s.sy - y1) < 1e-7)) stillSince = now; else if (!paused && now - stillSince > 2000) say('The stamp isn’t moving');
     y2 = y1; y1 = s.sy;
   }
-  const V = { x0: -1.55, x1: 2.9, y0: -1.98, y1: 3.02 };   // the part of the stage the drawing shows
+  const VD = { x0: -1.55, x1: 2.9, y0: -1.98, y1: 3.02 }, VP = { x0: -1.55, x1: 2.9, y0: -1.5, y1: 3.02 };   // the stage the drawing shows (phones: cut at the wheel's foot)
   function draw() {
     const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (!w || !h) return;
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     g.clearRect(0, 0, w, h);
     const s = state; if (!s) return;
+    const V = dialMode ? VP : VD;
     const k = Math.min(w / (V.x1 - V.x0), h / (V.y1 - V.y0)) * .94, ox = w / 2 - k * (V.x0 + V.x1) / 2, oy = h / 2 + k * (V.y0 + V.y1) / 2;
     const X = (x) => ox + k * x, Y = (y) => oy - k * y, FLOOR = -1.86, c = Math.cos(s.tilt), sn = Math.sin(s.tilt), yR = s.py - s.arm * sn;
     const disc = (x, y, r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(X(x), Y(y), Math.max(0, k * r), 0, 2 * Math.PI); g.fill(); };
@@ -654,7 +746,8 @@ document.querySelectorAll('.step').forEach((step) => {
   }
   function tick(now) {
     raf = 0;
-    if (!visible || panels[1].hidden || !cv.clientWidth) return;   // nobody can see it: rest
+    if (!visible || panels[1].hidden || !cv.clientWidth) { lastNow = 0; return; }   // nobody can see it: rest
+    if (dialMode) { take(local(now)); draw(); raf = requestAnimationFrame(tick); return; }
     if (worker && ready && !asked && (!paused || !state)) {   // paused: one look, at the moment it stopped
       asked = now; worker.postMessage(((paused ? pausedAt : now) - t0) / 1000);
       clearTimeout(answerTimer); answerTimer = setTimeout(() => fail('It stopped answering: is there a loop that never ends?'), 1000);
@@ -663,28 +756,69 @@ document.querySelectorAll('.step').forEach((step) => {
     if (worker && !paused) raf = requestAnimationFrame(tick);
   }
   function loop() { if (!raf) raf = requestAnimationFrame(tick); }
+  const label = () => { file.textContent = !panels[1].hidden && !dialMode ? 'Runs in your browser. Nothing is saved' : 'film4v2/index.html'; };
   function select(k) {
     tabs.forEach((x, j) => { x.setAttribute('aria-selected', String(j === k)); x.tabIndex = j === k ? 0 : -1; panels[j].hidden = j !== k; });
-    file.textContent = k ? 'Runs in your browser. Nothing is saved' : 'film4v2/index.html';
-    if (k === 1) { if (!started) { started = true; run(); } loop(); }
+    fig.classList.toggle('playing', k === 1); label();
+    if (k === 1) { if (dialMode) { lastNow = 0; if (!touched) say('Drag a slider'); } else if (!started) { started = true; run(); } loop(); }
   }
   tabs.forEach((tb, k) => tb.addEventListener('click', () => select(k)));
+  const openBtn = fig.querySelector('.pg-open'), backBtn = fig.querySelector('.pg-back');
+  openBtn.addEventListener('click', () => { select(1); backBtn.focus({ preventScroll: true }); });
+  backBtn.addEventListener('click', () => { select(0); openBtn.focus({ preventScroll: true }); });
   fig.querySelector('.tabs').addEventListener('keydown', (e) => {
     const i = tabs.indexOf(document.activeElement), n = tabs.length, j = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
     if (i < 0 || j === undefined) return;
     e.preventDefault(); select(j); tabs[j].focus();
   });
   ta.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(run, 350); });
-  resetBtn.addEventListener('click', () => { ta.value = ORIGINAL; run(); });
+  resetBtn.addEventListener('click', () => {
+    if (!dialMode) { ta.value = ORIGINAL; run(); return; }
+    Object.assign(P, DEF); dials.forEach((inp) => { inp.value = DEF[inp.dataset.p]; showDial(inp); });
+    strikes = 0; count.textContent = ''; y1 = y2 = NaN; stillSince = performance.now(); say(paused ? 'Paused' : okText());
+    if (paused) { state = local(performance.now()); draw(); }
+  });
   pauseBtn.addEventListener('click', () => {
     const now = performance.now();
     paused = !paused; pauseBtn.textContent = paused ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-pressed', String(paused));
     if (paused) pausedAt = now; else { t0 += now - pausedAt; stillSince = now; loop(); }
-    if (!failed && ready) say(paused ? 'Paused' : 'Running');
+    if (dialMode || (!failed && ready)) say(paused ? 'Paused' : okText());
   });
+  const onMode = () => {   // turning a tablet or resizing a window across the line: switch between typing and sliders
+    dialMode = touchUI.matches; state = null; strikes = 0; y1 = y2 = NaN; count.textContent = ''; lastNow = 0; label();
+    if (dialMode) { stop(); failed = false; started = false; say(paused ? 'Paused' : okText()); }
+    else if (!panels[1].hidden) { started = true; run(); }
+    else started = false;
+    loop();
+  };
+  if (touchUI.addEventListener) touchUI.addEventListener('change', onMode); else touchUI.addListener(onMode);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }).observe(fig);
   addEventListener('resize', () => { draw(); loop(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loop(); });
+})();
+
+// "Written as code" on phones: the four layers are cards to swipe, and a Geneva ring turns a quarter for each
+(() => {
+  const deck = document.querySelector('.layers'), ring = document.querySelector('.deck-ring'), num = document.querySelector('.deck-num');
+  if (!deck || !ring) return;
+  const cards = [...deck.children], n = cards.length;
+  let svg = '<circle cx="29" cy="29" r="20" fill="none" stroke="#d4a548" stroke-width="1.5"/>';
+  for (let k = 0; k < n; k++) { const a = -Math.PI / 2 + k * 2 * Math.PI / n; svg += `<circle data-k="${k}" cx="${(29 + 20 * Math.cos(a)).toFixed(1)}" cy="${(29 + 20 * Math.sin(a)).toFixed(1)}" r="5" fill="#00073e" stroke="#d4a548" stroke-width="1.5"/>`; }
+  ring.innerHTML = svg;
+  const dots = [...ring.querySelectorAll('[data-k]')];
+  let queued = false, shown = -1;
+  function update() {
+    queued = false;
+    const step = n > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 0; if (!step) return;
+    const p = Math.max(0, Math.min(n - 1, deck.scrollLeft / step)), i = Math.round(p);
+    ring.style.transform = `rotate(${(-p * 360 / n).toFixed(1)}deg)`;   // the card you're on, at the top of the ring
+    if (i === shown) return;
+    shown = i; num.textContent = `${i + 1} / ${n}`;
+    dots.forEach((d, k) => { d.setAttribute('fill', k === i ? '#ff7a24' : '#00073e'); d.setAttribute('stroke', k === i ? '#ff7a24' : '#d4a548'); d.setAttribute('r', k === i ? '6.5' : '5'); });
+  }
+  deck.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', () => { shown = -1; update(); });
+  update();
 })();
 
 // motion: the dive into the logo, the header's eccentric, the services' camshaft, and each part's entrance
