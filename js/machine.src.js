@@ -76,6 +76,7 @@ export function build({ canvas = null, small = false, faces = {}, slot = null, s
   const n = (k) => Math.max(8, Math.round(k * detail));   // curve detail: full on screen, less for the AR model
   const renderer = canvas ? new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }) : null;
   const scene = new THREE.Scene();
+  let floor = null;
   if (renderer) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06; renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = shadows; renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -96,7 +97,7 @@ export function build({ canvas = null, small = false, faces = {}, slot = null, s
     const warm = new THREE.PointLight(0xff6a1a, 10, 8, 2); warm.position.set(-1.8, -1.0, 2.4); scene.add(warm);
     const fc = document.createElement('canvas'); fc.width = fc.height = 256; const fg = fc.getContext('2d'), fr = fg.createRadialGradient(128, 128, 30, 128, 128, 128);   // a round stage that fades out, so no horizon shows as the camera goes round
     fr.addColorStop(0, '#fff'); fr.addColorStop(.55, '#bbb'); fr.addColorStop(1, '#000'); fg.fillStyle = fr; fg.fillRect(0, 0, 256, 256);
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshStandardMaterial({ color: 0x0d1650, roughness: .62, metalness: .25, transparent: true, alphaMap: new THREE.CanvasTexture(fc), depthWrite: false }));
+    floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshStandardMaterial({ color: 0x0d1650, roughness: .62, metalness: .25, transparent: true, alphaMap: new THREE.CanvasTexture(fc), depthWrite: false }));
     floor.rotation.x = -Math.PI / 2; floor.position.set(S0.x, -1.86, 0); floor.receiveShadow = shadows; scene.add(floor);
   }
   const M = {
@@ -172,6 +173,7 @@ export function build({ canvas = null, small = false, faces = {}, slot = null, s
     const e = (d) => ease(clamp((apart - d) / .62));   // each part starts a little after the one before
     P.base.position.set(0, -.62 * e(0), -.35 * e(0)); P.post.position.set(0, 0, -.7 * e(.05)); P.bearings.position.set(0, 0, -.5 * e(.08));
     P.axles.position.set(0, 0, .12 * e(.1));
+    if (floor) floor.position.y = -1.86 - .62 * e(0);   // the stage drops with the base, so the lowest medallion never sinks through it
     station.getObjectByName('turret').position.set(0, 0, -.62 * e(.12));
     station.getObjectByName('star').position.set(0, 0, .62 * e(.18));
     station.getObjectByName('driver').position.set(0, -.42 * e(.22), .3 * e(.22)); cam.position.z = .28 * e(.3); pin.position.z = .46 * e(.34);
@@ -191,7 +193,7 @@ export function build({ canvas = null, small = false, faces = {}, slot = null, s
     const at = (obj, x, y, z) => obj.localToWorld(V(x, y, z));
     const out = {
       star: at(star, GRS * .62 * Math.cos(Math.PI / 4), GRS * .62 * Math.sin(Math.PI / 4), .06),
-      pin: at(pin, 0, GA, GZ + .11), cam: at(cam, -GRL * .7, -.06, GZ + .05), turret: at(turret, RT * Math.cos(Math.PI * .81), RT * Math.sin(Math.PI * .81), .06),
+      pin: at(pin, 0, GA, GZ + .11), cam: at(cam, -GRL * .7, -.06, GZ + .05), turret: at(turret, RT * Math.cos(-Math.PI * .75), RT * Math.sin(-Math.PI * .75), .06),   // the rim's top right once the wheel has turned its half: clear of every medallion
     };
     GONDOLAS.forEach((g) => { out[g.name] = g.grp.localToWorld(V(MED_R * .55, -HANG + MED_R * .45, .06)); });
     return out;
@@ -210,6 +212,10 @@ export function build({ canvas = null, small = false, faces = {}, slot = null, s
   function setSlot(next) { slotFace(slotCanvas, next); slotTex.needsUpdate = true; }
   function size(w, h, dpr) { if (renderer) { renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); } }
   function draw() { if (renderer) renderer.render(scene, camera); }
+  function restore() {   // the GPU gave the context back: three uploads every mesh and picture again from memory, but the
+    if (!renderer) return;   // lighting environment was drawn on the GPU, so it is drawn again
+    const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; pmrem.dispose();
+  }
   pose(A_IDX(0) + .35);
-  return { scene, station, camera, renderer, pose, view, anchors, project, setSlot, size, draw, GONDOLAS, A_IDX, A_LOCK };
+  return { scene, station, camera, renderer, pose, view, anchors, project, setSlot, size, draw, restore, GONDOLAS, A_IDX, A_LOCK };
 }

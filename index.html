@@ -50,6 +50,7 @@ p{margin:0}
 .btn.quiet{box-shadow:inset 0 0 0 1.5px rgba(241,243,255,.34);color:var(--chalk)}
 .btn svg{width:13px;height:13px;flex:none}
 .btn .ecc{width:15px;height:15px;overflow:visible}
+.btn .app{width:20px;height:20px;fill:currentColor}   /* WhatsApp's and Telegram's own marks, in the button's colour */
 .ecc .rim{transform-box:view-box;transform-origin:5.2px 8.4px}   /* the wheel turns about its axle, off its centre */
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 
@@ -60,14 +61,16 @@ p{margin:0}
 .hero-machine{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:#00073e url(img/machine-wide.webp) center/cover no-repeat}
 /* the film's machine, live: drawn over the still once it is ready, with its parts' labels as it comes apart */
 .mx{position:absolute;inset:0;width:100%;height:100%;display:none}
-.hero-machine.live .mx{display:block}
-.hero-machine.live::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 62% at 50% 46%,transparent 55%,rgba(2,5,20,.55) 100%)}
+.hero-machine.live .mx{display:block;animation:mx-in .6s ease-out both}
+@keyframes mx-in{from{opacity:0}}
+.hero-machine.lost .mx,.hero-machine.lost .mx-labels{visibility:hidden}   /* the GPU took the context back: the still shows until it returns */
+.hero-machine.live::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 89%,var(--night)),radial-gradient(ellipse 78% 62% at 50% 46%,transparent 55%,rgba(2,5,20,.55) 100%)}   /* its foot melts into the page, so the hero has no edge as it leaves */
 .mx-labels{position:absolute;inset:0;z-index:2}
 .mx-labels svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .mx-labels path{fill:none;stroke:rgba(241,243,255,.8);stroke-width:1.2}
 .mx-labels circle{fill:var(--chalk)}
 .mx-lab{position:absolute;left:0;top:0;white-space:nowrap;font:600 12px/15px var(--mono);letter-spacing:.07em;color:var(--chalk);text-shadow:0 1px 3px rgba(0,4,40,.9),0 0 10px rgba(0,4,40,.7);--dg:1em;--dgc:var(--brass)}
-.mx-lab span{display:block}.mx-lab .s{margin-top:6px;font-size:10.5px;line-height:13px;font-weight:500;color:var(--brass);letter-spacing:.06em}
+.mx-lab>span{display:block}.mx-lab .s{margin-top:6px;font-size:10.5px;line-height:13px;font-weight:500;color:var(--brass);letter-spacing:.06em}
 .mx-ar{position:absolute;left:50%;bottom:clamp(30px,8vh,72px);z-index:3;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .35s}
 .mx-ar.on{opacity:1;pointer-events:auto}
 .hero-img{--s:min(1080px,80vw,118vh);position:absolute;z-index:-1;left:calc(69% - var(--s) / 2);top:calc(47% - var(--s) / 2);width:var(--s);height:var(--s);margin:0}
@@ -82,6 +85,7 @@ p{margin:0}
 /* the machine: one wheel position per screen */
 .machine{padding-top:clamp(90px,15vh,160px)}
 .machine-head{padding:0 var(--gut);max-width:60rem}
+.machine-head h2{text-wrap:balance}
 h2{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.04em}
 .machine-head p{margin-top:20px;font-size:clamp(18px,1.5vw,21px);color:var(--haze);max-width:30em}
 .steps{list-style:none;margin:0;padding:0}
@@ -131,7 +135,8 @@ button.btn{border:0;cursor:pointer;background:none}
 .stamp.err input[name=name]{box-shadow:inset 0 0 0 1.5px var(--ember)}
 .stamp .btn{justify-self:start;margin-top:6px}
 .stamped .said{margin-top:22px;font:600 18px/1.45 var(--sans);color:var(--chalk);max-width:28em}
-.stamped .actions{margin-top:18px}
+.stamped .actions{margin-top:18px;display:grid;grid-template-columns:max-content;justify-content:start}   /* one column, every button as wide as the widest */
+.stamped .actions .btn{justify-content:center}
 .restamp{display:block;margin-top:14px;padding:4px 0;border:0;background:none;color:var(--haze);font:500 14.5px var(--mono);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:5px;cursor:pointer}
 .yours .other{margin-top:12px;color:var(--haze);font-size:16px;max-width:28em}
 .yours .other a{color:var(--chalk);text-decoration-color:var(--brass);text-underline-offset:4px}
@@ -277,6 +282,8 @@ footer nav{display:flex;gap:20px}
   .step-copy>.wheel{grid-column:1;width:46px;height:46px;margin:0}
   .step-copy>h3{grid-column:2}
   .stamp .btn,.stamped .btn{justify-self:stretch;justify-content:center;flex:1 1 auto}
+  .stamped .actions{grid-template-columns:minmax(0,1fr)}
+  .mx-lab{white-space:normal;max-width:min(132px,34vw)}   /* the parts' names wrap, so the column stays clear of the machine */
   .lens-back{left:50%;right:auto;transform:translateX(-50%);bottom:22px}
   .film{grid-template-columns:minmax(0,1fr);row-gap:0}
   .film-copy{display:contents}
@@ -375,7 +382,7 @@ footer nav{display:flex;gap:20px}
 /* motion: every move is one of the film's mechanisms; none of it runs for visitors who ask for less motion */
 @media (prefers-reduced-motion:no-preference){
   .js .hero{height:175vh;height:175svh}
-  .js .hero.live{height:300vh;height:300svh}   /* the machine, live: the dive goes on into it, and it comes apart */
+  .js .hero.live{height:262vh;height:calc(max(600px,100svh) + 162lvh)}   /* the machine, live: the dive goes on into it, it comes apart, and it goes back together as it leaves */
   .js .hero-pin{position:sticky;top:0;height:100vh;height:100svh;min-height:600px}
   .js .hero-img{will-change:transform}
   .js .hero-pin{touch-action:pan-y}   /* a sideways swipe on the mark spins it; up and down still scroll */
@@ -496,7 +503,7 @@ footer nav{display:flex;gap:20px}
 
 <section class="machine" id="work" aria-labelledby="work-h">
   <div class="machine-head">
-    <h2 id="work-h" data-in="lever">Things that move.</h2>
+    <h2 id="work-h" data-in="lever">We build things that move.</h2>
     <p>The products we built and run today, and one slot still open.</p>
   </div>
   <ol class="steps">
@@ -566,7 +573,7 @@ footer nav{display:flex;gap:20px}
       </figure>
       <div class="step-copy" data-in="steps">
         <svg class="wheel" viewBox="0 0 58 58" aria-hidden="true"></svg>
-        <h3>That one’s yours.</h3>
+        <h3>This one’s yours.</h3>
         <p class="what">Name what you want built, and we’ll stamp it into the slot.</p>
         <form class="stamp" novalidate>
           <label><span>Its name</span><input name="name" maxlength="32" placeholder="e.g. MarketPay" autocomplete="off" autocapitalize="words" enterkeyhint="next" required></label>
@@ -576,7 +583,8 @@ footer nav{display:flex;gap:20px}
         <div class="stamped" hidden>
           <p class="said" aria-live="polite"></p>
           <div class="actions">
-            <a class="btn go" data-wa href="https://wa.me/2347058420004">Send it to us on WhatsApp</a>
+            <a class="btn go" data-send="wa" href="https://wa.me/2347058420004"><svg class="app" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Send it to us on WhatsApp</a>
+            <a class="btn go" data-send="tg" href="https://t.me/degensupervisor"><svg class="app" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Send it to us on Telegram</a>
             <button class="btn quiet" type="button" data-share>Share the picture</button>
           </div>
           <button class="restamp" type="button">Stamp another name</button>
@@ -1052,8 +1060,14 @@ const ER = (() => {
   if (!step) return;
   const fig = step.querySelector('.slot'), medal = fig.querySelector('.medal'), nameEl = medal.querySelector('.medal-name'), subEl = medal.querySelector('.medal-sub');
   const note = fig.querySelector('.note'), form = step.querySelector('form.stamp'), done = step.querySelector('.stamped'), said = done.querySelector('.said');
-  const wa = done.querySelector('[data-wa]'), shareBtn = done.querySelector('[data-share]'), again = done.querySelector('.restamp');
-  const KEY = 'er.slot', NUMBER = '2347058420004', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sends = [...done.querySelectorAll('[data-send]')], actions = done.querySelector('.actions'), shareBtn = done.querySelector('[data-share]'), again = done.querySelector('.restamp');
+  const KEY = 'er.slot', NUMBER = '2347058420004', TG = 'degensupervisor', APP = { wa: 'WhatsApp', tg: 'Telegram' }, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // a chat link carries text only: no website can attach a picture to it. So the picture follows the idea into the same
+  // chat: a phone shares it in (once the chat is open it is at the top of the app's list), a computer puts it on the
+  // clipboard as the chat opens, to paste in.
+  const files = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['.'], 'x.png', { type: 'image/png' })] })); } catch (e) { return false; } })();
+  const handheld = files && matchMedia('(pointer: coarse)').matches, clip = !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem);
+  const paste = /Mac|iP(hone|ad)/.test(navigator.platform || '') ? '⌘V' : 'Ctrl+V';
   const tidy = (t) => (t || '').replace(/\s+/g, ' ').trim();
   const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const day = (d) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
@@ -1083,8 +1097,12 @@ const ER = (() => {
     nameEl.style.setProperty('--fs', `${L.cqw.toFixed(2)}cqw`);
     subEl.textContent = subOf(r);
     note.innerHTML = `<span class="nm">${esc(r.name)}</span><small>stamped into the slot</small>`;
-    said.textContent = `${r.name} is in the slot. Now send it to us: it opens a chat with the founder, with your idea already written.`;
-    wa.href = `https://wa.me/${NUMBER}?text=${encodeURIComponent(message(r))}`;
+    const text = encodeURIComponent(message(r));
+    sends.forEach((a) => {
+      a.href = a.dataset.send === 'wa' ? `https://wa.me/${NUMBER}?text=${text}` : `https://t.me/${TG}?text=${text}`;
+      if (!handheld) { a.target = '_blank'; a.rel = 'noopener'; }   // a computer keeps this page open beside the chat
+    });
+    show(r);
     form.hidden = true; done.hidden = false; wheels(true);
     dispatchEvent(new CustomEvent('er:slot', { detail: r }));
   }
@@ -1172,17 +1190,49 @@ const ER = (() => {
     g.font = `500 29px ${mono}`; g.fillStyle = '#a9b3e3'; g.fillText('eccentric-reach.github.io/#slot', 190, 1816);
     return new Promise((res) => cv.toBlob(res, 'image/png'));
   }
+  function show(r, how) {   // what the panel says and offers: before the chat opens, and after
+    const app = APP[r.sent], next = handheld && !!app;   // on a phone, once the chat is open, the picture is the next step
+    said.textContent = how === 'copied' ? `Your picture is copied. In the chat, press ${paste} to add it, then send it with your idea.`
+      : how === 'saved' ? 'Your picture is saved to your downloads. Drag it into the chat, then send it with your idea.'
+      : next ? `Sent your idea? Now the picture: tap below, choose ${app}, and our chat is at the top.`
+      : `${r.name} is in the slot. Send it to us: the chat opens with your idea already written, ${handheld ? 'and the picture follows in one more tap.' : clip ? 'and your picture goes on your clipboard, ready to paste in.' : 'and your picture is saved to your downloads, ready to drag in.'}`;
+    sends.forEach((a) => { a.classList.toggle('go', !next); a.classList.toggle('quiet', next); });
+    shareBtn.className = `btn ${next ? 'go' : 'quiet'}`;
+    shareBtn.replaceChildren(...(next ? [done.querySelector(`[data-send="${r.sent}"] svg`).cloneNode(true), 'Now send the picture'] : [files ? 'Share the picture' : 'Save the picture']));
+    if (next) actions.prepend(shareBtn); else actions.append(shareBtn);
+  }
+  let pic = null;   // the picture, drawn ahead, so a tap hands it over at once: a share sheet and the clipboard won't wait for it
+  const keyOf = (r) => `${r.name}\n${r.what}\n${r.at}`;
+  const fileName = (r) => `${r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-product'}-in-the-open-slot.png`;
+  function prep(r) {
+    const key = keyOf(r);
+    if (!pic || pic.key !== key) { const mine = { key, p: picture(r), blob: null }; pic = mine; mine.p.then((b) => { mine.blob = b; }, () => { if (pic === mine) pic = null; }); }
+    return pic.p;
+  }
+  const ready = (r) => (pic && pic.key === keyOf(r) && pic.blob) || null;
+  function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+  function handOver(r) {   // a computer: the picture onto the clipboard as the chat opens; if that is refused, a download
+    const p = prep(r), save = () => p.then((b) => { download(b, fileName(r)); show(r, 'saved'); });
+    if (!clip) { save(); return; }
+    try { navigator.clipboard.write([new ClipboardItem({ 'image/png': ready(r) || p })]).then(() => show(r, 'copied'), save); } catch (e) { save(); }
+  }
+  sends.forEach((a) => a.addEventListener('click', () => {   // the chat opens by the link itself; this only remembers it and hands over the picture
+    const r = store.get(); if (!r) return;
+    r.sent = a.dataset.send; store.set(r);
+    if (handheld) show(r); else handOver(r);
+  }));
   shareBtn.addEventListener('click', async () => {
     const r = store.get(); if (!r) return;
     shareBtn.disabled = true;
     try {
-      const blob = await picture(r), file = new File([blob], `${r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-product'}-in-the-open-slot.png`, { type: 'image/png' });
-      const text = `I just stamped ${r.name} into Eccentric Reach's open slot: https://eccentric-reach.github.io/#slot`;
-      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text });
-      else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+      const blob = ready(r) || await prep(r), toUs = handheld && r.sent;
+      const text = toUs ? `${r.name}, stamped into your open slot.` : `I just stamped ${r.name} into Eccentric Reach's open slot: https://eccentric-reach.github.io/#slot`;
+      if (files) await navigator.share({ files: [new File([blob], fileName(r), { type: 'image/png' })], text });
+      else download(blob, fileName(r));
     } catch (e) { /* they closed the share sheet */ }
     shareBtn.disabled = false;
   });
+  if ('IntersectionObserver' in window) new IntersectionObserver((list) => { const r = store.get(); if (r && list.some((e) => e.isIntersecting)) prep(r); }, { rootMargin: '600px 0px' }).observe(done);   // drawn once the panel is near, not at every load
   window.__slotPicture = picture;   // for checking the picture without a share sheet
   const kept = store.get();
   if (kept) { fill(kept); stamp(false); }
@@ -1732,16 +1782,16 @@ const LENS = (() => {
   const machine = document.querySelector('.hero-machine');
   // the film's machine, live (js/machine.js): fetched once the page has settled, drawn over the still when ready. The
   // dive keeps its pace; the hero grows to let the scroll turn the driver (the Geneva law turns the wheel), take the
-  // machine apart with each part named, and put it back together. Old or weak devices keep the still.
+  // machine apart with each part named; scrolling on out of the hero puts it back together. Old or weak devices keep the still.
   const mxCanvas = machine.querySelector('.mx'), mxLabels = machine.querySelector('.mx-labels'), mxSvg = mxLabels.querySelector('svg'), arBtn = document.querySelector('.mx-ar');
-  let MX = null, live = false, sNow = 0, mxRaf = 0, mxLast = 0, mxLab = null;
+  let MX = null, live = false, lost = false, sNow = 0, xOut = 0, sHold = 1.62, mxRaf = 0, mxLast = 0, mxLab = null, mxCalm = 0, mxSeen = -1;
   const phoneW = () => innerWidth < 761;
   const slotNow = () => { try { const v = JSON.parse(localStorage.getItem('er.slot')); return v && v.name ? v : null; } catch (x) { return null; } };
   const LABELS = (slot) => [   // [part, title, subtitle]: true of each part
     ['star', 'GENEVA STAR', 'tan β = sin α / (√2 − cos α)'], ['pin', 'DRIVER PIN', 'OFF-CENTRE: AN ECCENTRIC AGAIN'],
     ['cam', 'LOCKING CAM', 'HOLDS THE WHEEL STILL BETWEEN STEPS'], ['turret', 'THE WHEEL', 'A QUARTER TURN PER TURN OF THE DRIVER'],
     ['reachswap', 'REACHSWAP', '190,000+ TRADES, PRICED LIVE'], ['alldocs', 'ALLDOCS', 'THE PRIVATE PDF EDITOR'],
-    ['codelessdev', 'CODELESSDEV', 'ONE TOKEN, 18 CHAINS'], ['empty', slot ? slot.name.toUpperCase() : 'THE OPEN SLOT', slot ? 'STAMPED INTO THE SLOT BY YOU' : 'THAT ONE’S YOURS'],
+    ['codelessdev', 'CODELESSDEV', 'ONE TOKEN, 18 CHAINS'], ['empty', slot ? slot.name.toUpperCase() : 'THE OPEN SLOT', slot ? 'STAMPED INTO THE SLOT BY YOU' : 'THIS ONE’S YOURS'],
   ];
   function mxLabelsBuild(slot) {
     mxLabels.querySelectorAll('.mx-lab').forEach((n) => n.remove()); mxSvg.innerHTML = '';
@@ -1755,18 +1805,18 @@ const LENS = (() => {
     });
   }
   const sm = (x) => x * x * (3 - 2 * x), seg = (x, a, b) => sm(clamp((x - a) / (b - a)));
+  const blend = (a, b, t) => { const m = (u, v) => u + (v - u) * t; return { target: new MX.V3(m(a.target.x, b.target.x), m(a.target.y, b.target.y), m(a.target.z, b.target.z)), yaw: m(a.yaw, b.yaw), pitch: m(a.pitch, b.pitch), radius: m(a.radius, b.radius), lift: m(a.lift || 0, b.lift || 0) }; };
   function mxPose(s, dt) {   // the scroll's place in the hero -> the driver's angle, how far apart it is, and the camera
-    const W = machine.clientWidth, H = machine.clientHeight, phone = phoneW();
+    const W = machine.clientWidth, H = machine.clientHeight, phone = phoneW(), C = MX.CENTRE, V3 = MX.V3;
     const phi = MX.A_IDX(0) + .35 - seg(s, .42, .98) * 4 * Math.PI;   // two turns of the driver: two quarter turns of the wheel
-    const apart = seg(s, .98, 1.34) * (1 - seg(s, 1.52, 1.78));
+    const back = seg(xOut, 0, .64);   // scrolling on, out of the hero, puts it back together: whole and head on as it leaves
+    const apart = seg(s, .98, 1.34) * (1 - back);
     MX.pose(phi, apart, dt);
-    const close = { target: new MX.V3(.35, .38, .3), yaw: -.06, pitch: .04, radius: phone ? .78 : .92, fov: 30 };
-    const whole = { target: MX.CENTRE, yaw: .04, pitch: .1, radius: phone ? 2.2 : 2.3, fov: 30 };
-    const wide = { target: phone ? new MX.V3(MX.CENTRE.x - .95, MX.CENTRE.y, MX.CENTRE.z) : MX.CENTRE, yaw: .58, pitch: .17, radius: phone ? 3.3 : 3.05, fov: 30, lift: .05 };   // on a phone it stands to the right, its labels in one column on the left
-    const k1 = seg(s, .42, .98), k2 = seg(s, .98, 1.34) * (1 - .7 * seg(s, 1.52, 1.78));
-    const mix = (a, b, t) => a + (b - a) * t, lerp3 = (a, b, t) => new MX.V3(mix(a.x, b.x, t), mix(a.y, b.y, t), mix(a.z, b.z, t));
-    const A = { target: lerp3(close.target, whole.target, k1), yaw: mix(close.yaw, whole.yaw, k1), pitch: mix(close.pitch, whole.pitch, k1), radius: mix(close.radius, whole.radius, k1) };
-    MX.view(W, H, { target: lerp3(A.target, wide.target, k2), yaw: mix(A.yaw, wide.yaw, k2), pitch: mix(A.pitch, wide.pitch, k2), radius: mix(A.radius, wide.radius, k2), fov: 30, lift: wide.lift * k2 });
+    const close = { target: new V3(.35, .38, .3), yaw: -.06, pitch: .04, radius: phone ? .78 : .92 };
+    const whole = { target: C, yaw: .04, pitch: .1, radius: phone ? 2.2 : 2.3 };
+    const wide = { target: phone ? new V3(C.x - 1.45, C.y, C.z) : C, yaw: .58 + .12 * seg(s, 1.34, sHold), pitch: .17, radius: phone ? 3.5 : 3.05, lift: .05 };   // on a phone it stands to the right, its labels in one column on the left; it turns a little while they are read
+    const end = { target: new V3(C.x, phone ? 1.52 : -.03, C.z), yaw: .04, pitch: .1, radius: phone ? 2.2 : 2.44 };   // set low in the frame, so its foot is the last of it to go
+    MX.view(W, H, { ...blend(blend(blend(close, whole, seg(s, .42, .98)), wide, seg(s, .98, 1.34)), end, back), fov: 30 });
     MX.draw();
     // the labels: each part named, in a column at the side nearest it, a leader to the part
     const show = mxLab ? clamp((apart - .45) / .35) : 0;
@@ -1788,13 +1838,14 @@ const LENS = (() => {
       });
     }
   }
-  function mxTick(now) {   // runs only while the machine is on screen; the gondolas keep swinging after the scroll stops
-    mxRaf = 0; if (!live || sNow < .25 || sNow > 1.82 || document.hidden) return;
+  function mxTick(now) {   // runs only while the machine is on screen, and sleeps once nothing on it moves
+    mxRaf = 0; if (!live || lost || sNow < .25 || xOut >= 1 || document.hidden) return;
     const dt = Math.min(.05, Math.max(.001, (now - mxLast) / 1000)); mxLast = now;
     mxPose(sNow, dt);
-    mxRaf = requestAnimationFrame(mxTick);
+    mxCalm = sNow === mxSeen && MX.GONDOLAS.every((g) => Math.abs(g.w) < .004) ? mxCalm + 1 : 0; mxSeen = sNow;   // the scroll has stopped, and the medallions have stopped swinging
+    if (mxCalm < 24) mxRaf = requestAnimationFrame(mxTick);
   }
-  const mxWake = () => { if (live && !mxRaf && sNow >= .25 && sNow <= 1.82) { mxLast = performance.now(); mxRaf = requestAnimationFrame(mxTick); } };
+  const mxWake = () => { if (live && !lost && !mxRaf && sNow >= .25 && xOut < 1) { mxCalm = 0; mxLast = performance.now(); mxRaf = requestAnimationFrame(mxTick); } };
   function mxSize() { if (MX) MX.size(machine.clientWidth, machine.clientHeight, Math.min(devicePixelRatio || 1, phoneW() ? 1.5 : 2)); }
   async function mxLoad() {
     if (MX || !window.WebGL2RenderingContext || (navigator.deviceMemory || 4) <= 2 || (navigator.connection && navigator.connection.saveData)) return;
@@ -1805,11 +1856,30 @@ const LENS = (() => {
       MX = Object.assign(m, { A_IDX: mod.A_IDX, CENTRE: mod.CENTRE, V3: m.camera.position.constructor });
       mxSize(); mxLabelsBuild(slotNow());
       MX.renderer.compile(MX.scene, MX.camera); mxPose(.3, 0);   // the shaders compile now, not in the middle of the dive
-      if (scrollY > innerHeight * .35) return;   // they are already past the top: keep the still this time, so nothing jumps
-      live = true; hero.classList.add('live'); machine.classList.add('live'); arSetup(); frame();
+      // a phone short of memory can take the GPU back: the still shows meanwhile, and the machine returns with it
+      mxCanvas.addEventListener('webglcontextlost', () => { lost = true; machine.classList.add('lost'); arBtn.classList.remove('on'); });
+      mxCanvas.addEventListener('webglcontextrestored', () => { lost = false; machine.classList.remove('lost'); try { MX.restore(); mxPose(sNow, 0); } catch (x) {} mxWake(); });
+      arm();
     } catch (err) { MX = null; }
   }
-  addEventListener('er:slot', (e) => { if (MX) { MX.setSlot(e.detail); mxLabelsBuild(e.detail); } });
+  // live only when the switch moves nothing on screen: at the top (the hero only grows below the screen), or once the
+  // hero is all above it (the page is then held where it is). Ready any later than the top, it waits for that moment.
+  function goLive() {
+    const root = document.documentElement, ref = document.getElementById('work'), was = ref.getBoundingClientRect().top, above = hero.getBoundingClientRect().bottom <= 0;
+    root.style.overflowAnchor = 'none';   // held by hand, the same way in every browser
+    live = true; hero.classList.add('live'); machine.classList.add('live'); arSetup();
+    if (above) { const moved = ref.getBoundingClientRect().top - was; if (Math.abs(moved) > .5) scrollTo(0, scrollY + moved); }
+    requestAnimationFrame(() => { root.style.overflowAnchor = ''; });
+    frame();
+  }
+  function arm() {
+    const safe = () => { const r = hero.getBoundingClientRect(); return -r.top <= innerHeight * .02 || r.bottom <= 0; };
+    if (safe()) { goLive(); return; }
+    let t = 0;
+    const check = () => { clearTimeout(t); t = setTimeout(() => { if (!live && safe()) { removeEventListener('scroll', check); goLive(); } }, 200); };
+    addEventListener('scroll', check, { passive: true });
+  }
+  addEventListener('er:slot', (e) => { if (MX) { MX.setSlot(e.detail); mxLabelsBuild(e.detail); mxWake(); } });
   addEventListener('resize', () => { if (MX) { mxSize(); mxLab && mxLab.forEach((l) => { l.w = 0; }); mxWake(); } });
   // put it on your desk: the same machine as a 3D model, in AR (Android's Scene Viewer, an iPhone's Quick Look)
   function arSetup() {
@@ -1931,8 +2001,12 @@ const LENS = (() => {
     }
     const m = clamp((p - .36) / .2);   // through the ring: the machine inside takes over, sharp, as the zoom softens
     machine.style.opacity = String(m); machine.style.transform = m > 0 && !live ? `scale(${(1.18 - .18 * clamp((p - .36) / .42)).toFixed(4)})` : '';
-    veil.style.opacity = String(live ? clamp((sc - 1.62) / .18) : clamp((p - .72) / .24));
-    if (live) { sNow = Math.max(0, sc); mxWake(); arBtn.classList.toggle('on', sc > 1.5 && sc < 1.8); }
+    veil.style.opacity = String(live ? 0 : clamp((p - .72) / .24));   // live, no veil: the machine leaves with the page
+    if (live) {   // the pin travels to the hero's end; past it, the scroll carries the machine out
+      const travel = hero.offsetHeight - pin.offsetHeight;
+      sNow = Math.max(0, sc); sHold = travel / vh; xOut = clamp((-r.top - travel) / pin.offsetHeight);
+      mxWake(); arBtn.classList.toggle('on', !lost && sc > 1.3 && xOut < .03);
+    }
     if (CALL) CALL.retract(clamp(p / .07));   // the callouts pull back into the mark as the dive begins
     if (e > .5) heroGone = true; else if (heroGone && p < .03) { heroGone = false; ER.decode(h1, { span: .7 }); }   // back at the top, the headline decodes again
     const mids = GEN.map((g) => docTop(g.fig) + g.fig.offsetHeight / 2);   // read every position first, then move (untransformed, so no feedback)
