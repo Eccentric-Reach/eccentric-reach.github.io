@@ -78,6 +78,7 @@ h2{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.04em}
   -webkit-mask:radial-gradient(ellipse 50% 46% at 50% 43%,#000 66%,transparent);mask:radial-gradient(ellipse 50% 46% at 50% 43%,#000 66%,transparent)}
 .note{position:absolute;left:0;top:4%;font:500 14px/1.45 var(--mono);color:var(--chalk);pointer-events:none}
 .note small{display:block;font-size:12.5px;color:var(--haze)}
+.note .nm{display:block;max-width:16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lead{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .lead path{fill:none;stroke:rgba(241,243,255,.75);stroke-width:1}
 .lead circle{fill:var(--chalk)}
@@ -92,7 +93,35 @@ h2{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.04em}
 .detail{margin-top:16px;color:var(--haze);font-size:18px;max-width:28em}
 .addr{display:inline-block;margin-top:26px;font:500 16px var(--mono);text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:1.5px;text-underline-offset:7px}
 .yours .what{color:var(--chalk)}
-.yours .mailto{display:block;margin-top:22px;font:500 15px var(--mono);color:var(--haze)}
+/* the open slot: the visitor names their product and the press stamps it onto a medallion in the slot */
+.medal{position:absolute;left:14.009%;top:21.602%;width:71.944%;height:57.556%;container-type:inline-size;pointer-events:none}
+.medal-face{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.4cqw;padding:0 9cqw;text-align:center;
+  background:radial-gradient(circle at 50% 44%,#4a4643 0,#43403d 52%,#3b3835 86%,#2c2825 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),inset 0 1.4cqw 3.4cqw rgba(0,0,0,.5)}
+.medal-no{font:600 3.9cqw/1 var(--mono);letter-spacing:.24em;color:var(--brass)}
+.medal-name{font:800 var(--fs,16cqw)/.98 var(--sans);letter-spacing:-.035em;color:#f6ebe2;background:linear-gradient(90deg,#ffc69b,#f6f1ef 52%,#bcd2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;--dg:.5em;--dgc:var(--brass)}
+.medal-name.dec{background:none;-webkit-text-fill-color:currentColor}   /* while it decodes: plain, so the code glyphs show */
+.medal-sub{max-width:70cqw;font:600 3.5cqw/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(241,243,255,.86);text-wrap:balance;--dg:1em;--dgc:var(--brass)}
+.medal .shock{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 .55cqw rgba(255,214,140,.85);opacity:0}
+.medal.hit .medal-face{animation:press .52s cubic-bezier(.2,.9,.3,1) both}
+.medal.hit .shock{animation:shock .95s cubic-bezier(.15,.6,.3,1) both}
+.medal.hit .shock:nth-of-type(2){animation-delay:.09s}.medal.hit .shock:nth-of-type(3){animation-delay:.18s}
+@keyframes press{0%{transform:scale(1.1);opacity:0;filter:brightness(2.4)}14%{opacity:1}46%{transform:scale(.982);filter:brightness(1)}100%{transform:none}}
+@keyframes shock{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.42)}}
+button.btn{border:0;cursor:pointer;background:none}
+.stamp{display:grid;gap:12px;margin-top:22px;max-width:30rem}
+.stamp[hidden]{display:none}
+.stamp label{display:grid;gap:7px}
+.stamp label span{font:600 12.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.stamp input{width:100%;min-height:52px;padding:0 16px;border:0;border-radius:12px;background:rgba(10,31,134,.36);box-shadow:inset 0 0 0 1.5px rgba(241,243,255,.24);color:var(--chalk);font:600 17px var(--sans);outline:none;-webkit-appearance:none;appearance:none}
+.stamp input::placeholder{color:rgba(169,179,227,.6)}
+.stamp input:focus{box-shadow:inset 0 0 0 1.5px var(--brass)}
+.stamp.err input[name=name]{box-shadow:inset 0 0 0 1.5px var(--ember)}
+.stamp .btn{justify-self:start;margin-top:6px}
+.stamped .said{margin-top:22px;font:600 18px/1.45 var(--sans);color:var(--chalk);max-width:28em}
+.stamped .actions{margin-top:18px}
+.restamp{display:block;margin-top:14px;padding:4px 0;border:0;background:none;color:var(--haze);font:500 14.5px var(--mono);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:5px;cursor:pointer}
+.yours .other{margin-top:12px;color:var(--haze);font-size:16px;max-width:28em}
+.yours .other a{color:var(--chalk);text-decoration-color:var(--brass);text-underline-offset:4px}
 
 /* the film */
 .film{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:start;padding:clamp(100px,15vh,170px) var(--gut) clamp(50px,7vh,80px);
@@ -234,6 +263,7 @@ footer nav{display:flex;gap:20px}
   .step-copy>*{grid-column:1/-1}
   .step-copy>.wheel{grid-column:1;width:46px;height:46px;margin:0}
   .step-copy>h3{grid-column:2}
+  .stamp .btn,.stamped .btn{justify-self:stretch;justify-content:center;flex:1 1 auto}
   .film{grid-template-columns:minmax(0,1fr);row-gap:0}
   .film-copy{display:contents}
   .film-copy>h2{order:1}.film-copy>p{order:2}.poster-col{order:3;margin-top:32px}.layers{order:4}.deck-nav{order:5}.film .actions{order:6}
@@ -398,7 +428,7 @@ footer nav{display:flex;gap:20px}
     <h1>Persuasive by nature<span>.</span></h1>
     <p class="lede">We build software people use, then the landing pages and ads that bring them users.</p>
     <div class="actions">
-      <a class="btn go" href="#contact">Tell us what you want built</a>
+      <a class="btn go" href="#slot">Tell us what you want built</a>
       <a class="btn quiet" href="#film" data-play><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>Watch the film</a>
       <a class="btn quiet" href="#proof" data-game><svg class="ecc" viewBox="0 0 14 14" aria-hidden="true"><circle class="rim" cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5.2" cy="8.4" r="1.5" fill="currentColor"/></svg>Play the press</a>
     </div>
@@ -471,22 +501,32 @@ footer nav{display:flex;gap:20px}
         <a class="addr" href="https://codelessdev.org">codelessdev.org</a>
       </div>
     </li>
-    <li class="step yours" data-pos="3">
+    <li class="step yours" data-pos="3" id="slot">
       <figure class="slot" data-geneva>
         <img src="img/step-empty.webp" alt="The empty slot at the top of the wheel" width="1080" height="1350" loading="lazy">
+        <div class="medal" hidden><div class="medal-face"><span class="medal-no">SLOT 04</span><span class="medal-name"></span><span class="medal-sub"></span></div><i class="shock"></i><i class="shock"></i><i class="shock"></i></div>
         <svg class="lead" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M110 40L122 122"/><circle cx="122" cy="122" r="2.5"/></svg>
         <figcaption class="note">Your product<small>this slot is open</small></figcaption>
       </figure>
       <div class="step-copy" data-in="steps">
         <svg class="wheel" viewBox="0 0 58 58" aria-hidden="true"></svg>
         <h3>That one’s yours.</h3>
-        <p class="what">Tell us what you want built.</p>
-        <p class="detail">We reply with a scope and a price within 24 hours.</p>
-        <div class="actions">
-          <a class="btn go" href="mailto:info.eccentricreach@gmail.com">Email us</a>
-          <a class="btn quiet" href="https://t.me/degensupervisor">Chat on Telegram</a>
+        <p class="what">Name what you want built, and we’ll stamp it into the slot.</p>
+        <form class="stamp" novalidate>
+          <label><span>Its name</span><input name="name" maxlength="32" placeholder="e.g. MarketPay" autocomplete="off" autocapitalize="words" enterkeyhint="next" required></label>
+          <label><span>What should it do?</span><input name="what" maxlength="80" placeholder="e.g. let traders take card payments" autocomplete="off" enterkeyhint="go"></label>
+          <button class="btn go" type="submit">Stamp it into the slot</button>
+        </form>
+        <div class="stamped" hidden>
+          <p class="said" aria-live="polite"></p>
+          <div class="actions">
+            <a class="btn go" data-wa href="https://wa.me/2347058420004">Send it to us on WhatsApp</a>
+            <button class="btn quiet" type="button" data-share>Share the picture</button>
+          </div>
+          <button class="restamp" type="button">Stamp another name</button>
         </div>
-        <span class="mailto">info.eccentricreach@gmail.com</span>
+        <p class="detail">We reply with a scope and a price within 24 hours.</p>
+        <p class="other">Or reach us directly on <a href="https://wa.me/2347058420004">WhatsApp</a>, by <a href="mailto:info.eccentricreach@gmail.com">email</a> or on <a href="https://t.me/degensupervisor">Telegram</a>.</p>
       </div>
     </li>
   </ol>
@@ -623,6 +663,7 @@ function press(t) {
     <p>We reply with a scope and a price within 24 hours.</p>
     <a class="mail" data-in="stamp" href="mailto:info.eccentricreach@gmail.com">info.eccentricreach<wbr>@gmail.com</a>
     <ul class="tg">
+      <li><a href="https://wa.me/2347058420004">+234 705 842 0004</a>Chat with the founder on WhatsApp</li>
       <li><a href="https://t.me/degensupervisor">@degensupervisor</a>Chat with the founder on Telegram</li>
       <li><a href="https://t.me/reachswapjournal">@reachswapjournal</a>Our Telegram channel</li>
     </ul>
@@ -651,17 +692,20 @@ document.querySelectorAll('[data-play]').forEach((el) => el.addEventListener('cl
   document.getElementById('film').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   v.play().catch(() => {});
 }));
-// each step's wheel: four slots, the one in this step at the top; the open slot is drawn dashed
-document.querySelectorAll('.step').forEach((step) => {
-  const pos = +step.dataset.pos, svg = step.querySelector('.wheel');
-  let s = '<circle cx="29" cy="29" r="20" fill="none" stroke="#d4a548" stroke-width="1.5"/>';
-  for (let k = 0; k < 4; k++) {
-    const slot = (pos + k) % 4, a = -Math.PI / 2 + k * Math.PI / 2, x = 29 + 20 * Math.cos(a), y = 29 + 20 * Math.sin(a);
-    const top = k === 0, open = slot === 3;
-    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${top ? 6.5 : 5}" fill="${top && !open ? '#ff7a24' : '#00073e'}" stroke="${top ? '#ff7a24' : '#d4a548'}" stroke-width="1.5"${open ? ' stroke-dasharray="2.2 2"' : ''}/>`;
-  }
-  svg.innerHTML = s;
-});
+// each step's wheel: four slots, the one in this step at the top; the open slot is drawn dashed until a visitor fills it
+function wheels(taken) {
+  document.querySelectorAll('.step').forEach((step) => {
+    const pos = +step.dataset.pos, svg = step.querySelector('.wheel');
+    let s = '<circle cx="29" cy="29" r="20" fill="none" stroke="#d4a548" stroke-width="1.5"/>';
+    for (let k = 0; k < 4; k++) {
+      const slot = (pos + k) % 4, a = -Math.PI / 2 + k * Math.PI / 2, x = 29 + 20 * Math.cos(a), y = 29 + 20 * Math.sin(a);
+      const top = k === 0, open = slot === 3 && !taken;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${top ? 6.5 : 5}" fill="${top && !open ? '#ff7a24' : '#00073e'}" stroke="${top ? '#ff7a24' : '#d4a548'}" stroke-width="1.5"${open ? ' stroke-dasharray="2.2 2"' : ''}/>`;
+    }
+    svg.innerHTML = s;
+  });
+}
+wheels(false);
 // the playground (desktop): the visitor's code runs on a thread of its own, so a typo or a loop that never ends
 // can't freeze the page, and the drawing runs it again as they type. Nothing is kept: a refresh brings it all back.
 (() => {
@@ -943,6 +987,148 @@ const ER = (() => {
     if (live.size) raf = requestAnimationFrame(tick);
   }
   return { decode, undecode, still };
+})();
+
+// the open slot: the visitor names what they want built and the press stamps it onto the medallion in the slot. Nothing
+// leaves the page until they choose to send it; the name stays on this device only, so it is still there next visit.
+(() => {
+  const step = document.getElementById('slot');
+  if (!step) return;
+  const fig = step.querySelector('.slot'), medal = fig.querySelector('.medal'), nameEl = medal.querySelector('.medal-name'), subEl = medal.querySelector('.medal-sub');
+  const note = fig.querySelector('.note'), form = step.querySelector('form.stamp'), done = step.querySelector('.stamped'), said = done.querySelector('.said');
+  const wa = done.querySelector('[data-wa]'), shareBtn = done.querySelector('[data-share]'), again = done.querySelector('.restamp');
+  const KEY = 'er.slot', NUMBER = '2347058420004', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tidy = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const day = (d) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+  const store = {
+    get() { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.name ? v : null; } catch (e) { return null; } },
+    set(v) { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch (e) {} },
+  };
+  const ctx = document.createElement('canvas').getContext('2d');
+  const em = (t, fam) => { ctx.font = `800 100px ${fam}`; return ctx.measureText(t).width / 100 - .035 * t.length; };   // width in em, with the name's tracking
+  function rows(name) {   // the name as large as the face allows: one line, or two at the best space when it is long
+    const fam = getComputedStyle(nameEl).fontFamily, one = Math.min(17, 76 / em(name, fam));
+    let best = { rows: [name], cqw: one };
+    if (one < 11.5 && name.includes(' ')) {
+      const w = name.split(' ');
+      for (let i = 1; i < w.length; i++) {
+        const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), cqw = Math.min(14, 72 / Math.max(em(a, fam), em(b, fam)));
+        if (cqw > best.cqw) best = { rows: [a, b], cqw };
+      }
+    }
+    return best;
+  }
+  const subOf = (r) => r.what ? r.what.replace(/[.!?]+$/, '') : `Stamped ${day(new Date(r.at))}`;
+  const message = (r) => `Hi Eccentric Reach! I just stamped ${r.name} into your open slot.${r.what ? `\nWhat it should do: ${r.what.replace(/[.!?]+$/, '')}.` : ''}\nCan we talk about building it?`;
+  function fill(r) {   // everything but the stamp itself
+    const L = rows(r.name);
+    nameEl.innerHTML = L.rows.map(esc).join('<br>');
+    nameEl.style.setProperty('--fs', `${L.cqw.toFixed(2)}cqw`);
+    subEl.textContent = subOf(r);
+    note.innerHTML = `<span class="nm">${esc(r.name)}</span><small>stamped into the slot</small>`;
+    said.textContent = `${r.name} is in the slot. Now send it to us: it opens a chat with the founder, with your idea already written.`;
+    wa.href = `https://wa.me/${NUMBER}?text=${encodeURIComponent(message(r))}`;
+    form.hidden = true; done.hidden = false; wheels(true);
+  }
+  function stamp(animate) {
+    medal.hidden = false;
+    if (!animate || still) return;
+    medal.classList.remove('hit'); void medal.offsetWidth; medal.classList.add('hit');
+    setTimeout(() => { nameEl.classList.add('dec'); ER.decode(nameEl, { span: .45, base: .12 }); ER.decode(subEl, { span: .5, base: .28 }); }, 90);
+    setTimeout(() => nameEl.classList.remove('dec'), 1700);   // decoded and settled: the name takes its gradient
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = tidy(form.elements.name.value), what = tidy(form.elements.what.value);
+    if (!name) { form.classList.add('err'); form.elements.name.focus(); return; }
+    form.classList.remove('err');
+    const r = { name, what, at: new Date().toISOString() };
+    store.set(r); fill(r);
+    if (document.activeElement) document.activeElement.blur();   // on a phone: the keyboard goes, so the stamp is seen
+    const b = fig.getBoundingClientRect(), away = b.top < 0 || b.bottom > innerHeight;
+    if (away) { fig.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => stamp(true), still ? 0 : 560); } else stamp(true);
+  });
+  form.elements.name.addEventListener('input', () => form.classList.remove('err'));
+  again.addEventListener('click', () => {
+    const r = store.get() || {};
+    store.set(null); medal.hidden = true; medal.classList.remove('hit');
+    note.innerHTML = 'Your product<small>this slot is open</small>';
+    done.hidden = true; form.hidden = false; wheels(false);
+    form.elements.name.value = r.name || ''; form.elements.what.value = r.what || ''; form.elements.name.focus();
+  });
+  // the picture to share: their medallion in our slot, sized for a WhatsApp status (1080 by 1920)
+  const MARK = 'M970.707 374.119L1071.214 474.625L825.836 707.574L732.053 713.284L737.644 619.382L820.479 532.211A202.712 200.989 0 1 0 922.157 642.999L995.831 579.631A341.146 341.146 0 1 1 886.812 462.406Z';
+  function spaced(g, t, x, y, ls, align) {   // canvas letter-spacing that works in every browser: one character at a time
+    const ws = [...t].map((c) => g.measureText(c).width), total = ws.reduce((a, b) => a + b, 0) + ls * (ws.length - 1);
+    let at = align === 'center' ? x - total / 2 : x;
+    g.textAlign = 'left'; [...t].forEach((c, i) => { g.fillText(c, at, y); at += ws[i] + ls; });
+    return total;
+  }
+  function wrap(g, t, max, ls) {   // greedy lines, then balanced when it makes two, as text-wrap: balance does on the page
+    const wid = (x) => g.measureText(x).width + ls * x.length, words = t.split(' '), out = [];
+    let line = '';
+    for (const w of words) { const test = line ? `${line} ${w}` : w; if (line && wid(test) > max) { out.push(line); line = w; } else line = test; }
+    if (line) out.push(line);
+    if (out.length < 2) return out;
+    const n = out.length, memo = new Map();   // the same number of lines, with the longest one as short as it can be
+    const solve = (i, k) => {
+      if (k === 1) { const l = words.slice(i).join(' '); return { m: wid(l), lines: [l] }; }
+      const key = i * 9 + k; if (memo.has(key)) return memo.get(key);
+      let best = { m: Infinity, lines: [] };
+      for (let j = i + 1; j <= words.length - k + 1; j++) { const l = words.slice(i, j).join(' '), w = wid(l); if (w > max) break; const rest = solve(j, k - 1), m = Math.max(w, rest.m); if (m < best.m) best = { m, lines: [l, ...rest.lines] }; }
+      memo.set(key, best); return best;
+    };
+    const b = solve(0, n); return b.lines.length === n && b.m <= max ? b.lines : out;
+  }
+  async function picture(r) {
+    await document.fonts.ready;
+    const img = new Image(); img.src = fig.querySelector('img').currentSrc || fig.querySelector('img').src; await img.decode();
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; const g = cv.getContext('2d');
+    const sans = getComputedStyle(nameEl).fontFamily, mono = getComputedStyle(subEl).fontFamily;
+    g.fillStyle = '#00073e'; g.fillRect(0, 0, 1080, 1920); g.drawImage(img, 0, 0, 1080, 1350);
+    const cx = 539.8, cy = 680.1, R = 388.5, W = 2 * R, u = W / 100;   // the face, exactly where the picture's empty face is
+    const fg = g.createRadialGradient(cx, cy - .12 * R, 0, cx, cy, R);
+    [[0, '#4a4643'], [.52, '#43403d'], [.86, '#3b3835'], [1, '#2c2825']].forEach(([o, c]) => fg.addColorStop(o, c));
+    g.fillStyle = fg; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.fill();
+    const L = rows(r.name), F = L.cqw * u, subF = 3.5 * u, noF = 3.9 * u, gap = 3.4 * u;
+    g.font = `600 ${subF}px ${mono}`; const subLines = wrap(g, subOf(r).toUpperCase(), 70 * u, .14 * subF);
+    const H = noF + gap + L.rows.length * F * .98 + gap + subLines.length * subF * 1.4;
+    let y = cy - H / 2; g.textBaseline = 'top';
+    g.font = `600 ${noF}px ${mono}`; g.fillStyle = '#d4a548'; spaced(g, 'SLOT 04', cx, y, .24 * noF, 'center'); y += noF + gap;
+    g.font = `800 ${F}px ${sans}`;
+    for (const row of L.rows) {
+      const tw = g.measureText(row).width - .035 * F * row.length, lg = g.createLinearGradient(cx - tw / 2, 0, cx + tw / 2, 0);
+      lg.addColorStop(0, '#ffc69b'); lg.addColorStop(.52, '#f6f1ef'); lg.addColorStop(1, '#bcd2ff'); g.fillStyle = lg;
+      spaced(g, row, cx, y, -.035 * F, 'center'); y += F * .98;
+    }
+    y += gap; g.font = `600 ${subF}px ${mono}`; g.fillStyle = 'rgba(241,243,255,.86)';
+    for (const line of subLines) { spaced(g, line, cx, y, .14 * subF, 'center'); y += subF * 1.4; }
+    // the caption under the wheel
+    g.font = `600 27px ${mono}`; g.fillStyle = '#d4a548'; spaced(g, `SLOT 04 · STAMPED ${day(new Date(r.at))}`, 80, 1418, 5.2);
+    let size = 96; g.font = `800 ${size}px ${sans}`; while (g.measureText(r.name).width > 920 && size > 44) { size -= 4; g.font = `800 ${size}px ${sans}`; }
+    g.fillStyle = '#f1f3ff'; spaced(g, r.name, 80, 1474, -.03 * size);
+    g.font = `700 54px ${sans}`; g.fillStyle = '#a9b3e3'; g.fillText('is in our open slot.', 80, 1474 + size * 1.06);
+    g.font = `500 34px ${sans}`; g.fillStyle = 'rgba(241,243,255,.82)'; g.fillText('Name yours, and the press stamps it in.', 80, 1474 + size * 1.06 + 96);
+    g.save(); g.translate(80, 1762); g.scale(84 / 713.88, 84 / 713.88); g.translate(-357.337, -374.119); g.fillStyle = '#ff6600'; g.fill(new Path2D(MARK)); g.restore();
+    g.font = `700 40px ${sans}`; g.fillStyle = '#f1f3ff'; g.fillText('Eccentric Reach', 190, 1766);
+    g.font = `500 29px ${mono}`; g.fillStyle = '#a9b3e3'; g.fillText('eccentric-reach.github.io/#slot', 190, 1816);
+    return new Promise((res) => cv.toBlob(res, 'image/png'));
+  }
+  shareBtn.addEventListener('click', async () => {
+    const r = store.get(); if (!r) return;
+    shareBtn.disabled = true;
+    try {
+      const blob = await picture(r), file = new File([blob], `${r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-product'}-in-the-open-slot.png`, { type: 'image/png' });
+      const text = `I just stamped ${r.name} into Eccentric Reach's open slot: https://eccentric-reach.github.io/#slot`;
+      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text });
+      else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+    } catch (e) { /* they closed the share sheet */ }
+    shareBtn.disabled = false;
+  });
+  window.__slotPicture = picture;   // for checking the picture without a share sheet
+  const kept = store.get();
+  if (kept) { fill(kept); stamp(false); }
 })();
 
 const CALL = (() => {
