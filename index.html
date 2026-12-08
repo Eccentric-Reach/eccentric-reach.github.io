@@ -45,9 +45,29 @@ p{margin:0}
 .top nav a:hover{opacity:1}
 
 /* actions */
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font:700 16px/1 var(--sans);text-decoration:none;white-space:nowrap}
-.btn.go{background:var(--ember);color:#fff}
-.btn.quiet{box-shadow:inset 0 0 0 1.5px rgba(241,243,255,.34);color:var(--chalk)}
+/* the buttons are the machine's own controls. The orange ones are the press's enamel keys: lit from above, standing on
+   their base, with the warm light of the film falling under them; struck, a key travels down onto its base and sends out
+   the stamp's rings (the same as the medallion's in the slot). The quiet ones are glass in a turned steel rim. */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font:700 16px/1 var(--sans);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  transition:translate .16s cubic-bezier(.3,.7,.4,1),box-shadow .16s,background .16s,opacity .35s}
+.btn.go{color:#fff;text-shadow:0 1px 0 rgba(140,42,0,.42);background:linear-gradient(180deg,#ff9b55,#ff7a24 44%,#f3620f);
+  box-shadow:inset 0 1px 0 rgba(255,234,212,.72),inset 0 -1px 0 rgba(120,34,0,.32),0 4px 0 #b4470a,0 14px 26px -10px rgba(255,106,26,.7)}
+.btn.go svg{filter:drop-shadow(0 1px 0 rgba(140,42,0,.42))}
+.btn.go:active{translate:0 4px;transition-duration:.05s;box-shadow:inset 0 1px 0 rgba(255,234,212,.5),inset 0 3px 7px rgba(120,34,0,.32),0 0 0 #b4470a,0 5px 12px -7px rgba(255,106,26,.6)}
+.btn.go::before,.btn.go::after{content:"";position:absolute;inset:0;border-radius:inherit;outline:2px solid rgba(255,214,140,.9);opacity:0;pointer-events:none}
+.btn.go.struck::before{animation:strike .62s cubic-bezier(.15,.6,.3,1)}
+.btn.go.struck::after{animation:strike .62s cubic-bezier(.15,.6,.3,1) .09s}
+@keyframes strike{0%{opacity:.95;outline-offset:0}100%{opacity:0;outline-offset:15px}}
+.btn.quiet{color:var(--chalk);border:1.5px solid transparent;padding:0 22.5px;
+  background:linear-gradient(180deg,rgba(30,52,166,.42),rgba(6,14,66,.2)) padding-box,linear-gradient(#060e48,#060e48) padding-box,linear-gradient(160deg,rgba(241,243,255,.78),rgba(241,243,255,.2) 36%,rgba(169,179,227,.14) 60%,rgba(212,165,72,.72)) border-box;
+  box-shadow:inset 0 1px 0 rgba(241,243,255,.12),0 10px 22px -14px rgba(0,0,0,.8)}
+.btn.quiet svg{color:var(--brass)}
+.btn.quiet:active{translate:0 2px;transition-duration:.05s;box-shadow:inset 0 2px 6px rgba(0,4,40,.55),0 4px 10px -8px rgba(0,0,0,.8)}
+@media (hover:hover){
+  .btn.go:hover{translate:0 -1px;box-shadow:inset 0 1px 0 rgba(255,242,226,.88),inset 0 -1px 0 rgba(120,34,0,.32),0 5px 0 #b4470a,0 18px 32px -10px rgba(255,106,26,.88)}
+  .btn.go:active{translate:0 4px;box-shadow:inset 0 1px 0 rgba(255,234,212,.5),inset 0 3px 7px rgba(120,34,0,.32),0 0 0 #b4470a,0 5px 12px -7px rgba(255,106,26,.6)}
+  .btn.quiet:hover{background:linear-gradient(180deg,rgba(44,72,204,.55),rgba(10,24,96,.3)) padding-box,linear-gradient(#060e48,#060e48) padding-box,linear-gradient(160deg,rgba(241,243,255,.95),rgba(241,243,255,.3) 36%,rgba(169,179,227,.2) 60%,rgba(212,165,72,.9)) border-box}
+}
 .btn svg{width:13px;height:13px;flex:none}
 .btn .ecc{width:15px;height:15px;overflow:visible}
 .btn .app{width:20px;height:20px;fill:currentColor}   /* WhatsApp's and Telegram's own marks, in the button's colour */
@@ -71,7 +91,7 @@ p{margin:0}
 .mx-labels circle{fill:var(--chalk)}
 .mx-lab{position:absolute;left:0;top:0;white-space:nowrap;font:600 12px/15px var(--mono);letter-spacing:.07em;color:var(--chalk);text-shadow:0 1px 3px rgba(0,4,40,.9),0 0 10px rgba(0,4,40,.7);--dg:1em;--dgc:var(--brass)}
 .mx-lab>span{display:block}.mx-lab .s{margin-top:6px;font-size:10.5px;line-height:13px;font-weight:500;color:var(--brass);letter-spacing:.06em}
-.mx-ar{position:absolute;left:50%;bottom:clamp(30px,8vh,72px);z-index:3;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .35s}
+.mx-ar{position:absolute;left:50%;bottom:clamp(30px,8vh,72px);z-index:3;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .35s,translate .16s cubic-bezier(.3,.7,.4,1),box-shadow .16s}
 .mx-ar.on{opacity:1;pointer-events:auto}
 .hero-img{--s:min(1080px,80vw,118vh);position:absolute;z-index:-1;left:calc(69% - var(--s) / 2);top:calc(47% - var(--s) / 2);width:var(--s);height:var(--s);margin:0}
 .hero-img img{width:100%;height:100%;object-fit:cover}
@@ -190,7 +210,9 @@ button.btn{border:0;cursor:pointer;background:none}
 .pg-btn:hover{background:rgba(212,165,72,.28)}
 .pg-dials,.snippet .lab-m,.snippet .cap-title,.pg-open,.pg-back{display:none}
 .snippet{position:relative}
-.pg-open{position:absolute;right:14px;bottom:14px;z-index:3;align-items:center;gap:8px;border:0;margin:0;cursor:pointer;background:var(--ember);color:#fff;font:700 14px var(--sans);padding:10px 16px 10px 14px;border-radius:999px;box-shadow:0 10px 28px rgba(255,122,36,.38)}
+.pg-open{position:absolute;right:14px;bottom:14px;z-index:3;align-items:center;gap:8px;border:0;margin:0;cursor:pointer;color:#fff;font:700 14px var(--sans);padding:10px 16px 10px 14px;border-radius:999px;-webkit-tap-highlight-color:transparent;
+  text-shadow:0 1px 0 rgba(140,42,0,.42);background:linear-gradient(180deg,#ff9b55,#ff7a24 44%,#f3620f);box-shadow:inset 0 1px 0 rgba(255,234,212,.72),0 3px 0 #b4470a,0 12px 26px -8px rgba(255,106,26,.6);transition:translate .16s,box-shadow .16s}
+.pg-open:active{translate:0 3px;transition-duration:.05s;box-shadow:inset 0 2px 6px rgba(120,34,0,.3),0 0 0 #b4470a,0 5px 12px -7px rgba(255,106,26,.5)}
 .pg-open svg{width:10px;height:12px}
 .pg-back{position:absolute;top:10px;left:10px;z-index:2;align-items:center;gap:7px;border:0;margin:0;cursor:pointer;background:rgba(2,6,36,.78);color:var(--chalk);font:600 12px var(--mono);padding:7px 11px 7px 9px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(169,179,227,.25)}
 .pg-back svg{width:8px;height:12px}
@@ -234,7 +256,11 @@ button.btn{border:0;cursor:pointer;background:none}
 .poster{position:relative;margin:0;justify-self:center;width:min(100%,350px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;
   box-shadow:0 0 0 1px rgba(212,165,72,.45),0 40px 110px rgba(0,0,0,.5)}
 .poster img{width:100%;height:100%;object-fit:cover}
-.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:78px;height:78px;border:0;border-radius:50%;background:var(--ember);color:#fff;cursor:pointer}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:78px;height:78px;border:0;border-radius:50%;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(circle at 50% 28%,#ffa060,#ff7a24 56%,#ef5d0c);box-shadow:inset 0 1.5px 0 rgba(255,234,212,.72),inset 0 -2px 0 rgba(120,34,0,.3),0 4px 0 #b4470a,0 16px 30px -10px rgba(255,106,26,.75);
+  transition:translate .16s cubic-bezier(.3,.7,.4,1),box-shadow .16s}
+.play:active{translate:0 4px;transition-duration:.05s;box-shadow:inset 0 1px 0 rgba(255,234,212,.5),inset 0 3px 8px rgba(120,34,0,.32),0 0 0 #b4470a,0 6px 14px -8px rgba(255,106,26,.6)}
+.play svg{filter:drop-shadow(0 1px 0 rgba(140,42,0,.42))}
 .play svg{width:24px;height:24px;margin-left:4px}
 .poster video{width:100%;height:100%;object-fit:cover;background:#000;display:block}
 
@@ -742,6 +768,14 @@ function press(t) {
 </footer>
 
 <script>
+// struck, an orange key sends out the stamp's rings, as the medallion does in the slot
+(() => {
+  const strike = (b) => { b.classList.remove('struck'); void b.offsetWidth; b.classList.add('struck'); };
+  addEventListener('pointerdown', (e) => { const b = e.button === 0 && e.target.closest && e.target.closest('.btn.go'); if (b) strike(b); }, { passive: true });
+  addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.btn.go')) strike(e.target); });
+  addEventListener('animationend', (e) => { if (e.animationName === 'strike' && e.pseudoElement === '::after') e.target.classList.remove('struck'); });
+  addEventListener('touchstart', () => {}, { passive: true });
+})();
 // the film: nothing is downloaded until someone asks to watch it; then it plays, with sound, in place of the poster
 document.querySelectorAll('[data-play]').forEach((el) => el.addEventListener('click', (e) => {
   e.preventDefault();
