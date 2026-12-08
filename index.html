@@ -27,6 +27,7 @@
   --gut:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{background:var(--night);color:var(--chalk);-webkit-text-size-adjust:100%}
 body{margin:0;font:500 17px/1.6 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -57,6 +58,18 @@ p{margin:0}
 .hero-pin{position:relative;min-height:max(720px,100vh);display:flex;align-items:flex-end;padding:0 var(--gut) clamp(44px,9vh,96px);overflow:hidden;isolation:isolate}
 .hero-veil{position:absolute;inset:0;z-index:2;background:var(--night);opacity:0;pointer-events:none}
 .hero-machine{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:#00073e url(img/machine-wide.webp) center/cover no-repeat}
+/* the film's machine, live: drawn over the still once it is ready, with its parts' labels as it comes apart */
+.mx{position:absolute;inset:0;width:100%;height:100%;display:none}
+.hero-machine.live .mx{display:block}
+.hero-machine.live::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 62% at 50% 46%,transparent 55%,rgba(2,5,20,.55) 100%)}
+.mx-labels{position:absolute;inset:0;z-index:2}
+.mx-labels svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mx-labels path{fill:none;stroke:rgba(241,243,255,.8);stroke-width:1.2}
+.mx-labels circle{fill:var(--chalk)}
+.mx-lab{position:absolute;left:0;top:0;white-space:nowrap;font:600 12px/15px var(--mono);letter-spacing:.07em;color:var(--chalk);text-shadow:0 1px 3px rgba(0,4,40,.9),0 0 10px rgba(0,4,40,.7);--dg:1em;--dgc:var(--brass)}
+.mx-lab span{display:block}.mx-lab .s{margin-top:6px;font-size:10.5px;line-height:13px;font-weight:500;color:var(--brass);letter-spacing:.06em}
+.mx-ar{position:absolute;left:50%;bottom:clamp(30px,8vh,72px);z-index:3;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .35s}
+.mx-ar.on{opacity:1;pointer-events:auto}
 .hero-img{--s:min(1080px,80vw,118vh);position:absolute;z-index:-1;left:calc(69% - var(--s) / 2);top:calc(47% - var(--s) / 2);width:var(--s);height:var(--s);margin:0}
 .hero-img img{width:100%;height:100%;object-fit:cover}
 .hero-open,.hero-logo{position:absolute;inset:0}   /* the mark itself is exact vector geometry, on top of everything */
@@ -362,6 +375,7 @@ footer nav{display:flex;gap:20px}
 /* motion: every move is one of the film's mechanisms; none of it runs for visitors who ask for less motion */
 @media (prefers-reduced-motion:no-preference){
   .js .hero{height:175vh;height:175svh}
+  .js .hero.live{height:300vh;height:300svh}   /* the machine, live: the dive goes on into it, and it comes apart */
   .js .hero-pin{position:sticky;top:0;height:100vh;height:100svh;min-height:600px}
   .js .hero-img{will-change:transform}
   .js .hero-pin{touch-action:pan-y}   /* a sideways swipe on the mark spins it; up and down still scroll */
@@ -474,7 +488,8 @@ footer nav{display:flex;gap:20px}
       <a class="btn quiet" href="#proof" data-game><svg class="ecc" viewBox="0 0 14 14" aria-hidden="true"><circle class="rim" cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5.2" cy="8.4" r="1.5" fill="currentColor"/></svg>Play the press</a>
     </div>
   </div>
-  <div class="hero-machine" aria-hidden="true"></div>
+  <div class="hero-machine" aria-hidden="true"><canvas class="mx"></canvas><div class="mx-labels"><svg></svg></div></div>
+  <a class="btn go mx-ar" href="#" hidden>Put it on your desk</a>
   <div class="hero-veil" aria-hidden="true"></div>
  </div>
 </section>
@@ -1071,6 +1086,7 @@ const ER = (() => {
     said.textContent = `${r.name} is in the slot. Now send it to us: it opens a chat with the founder, with your idea already written.`;
     wa.href = `https://wa.me/${NUMBER}?text=${encodeURIComponent(message(r))}`;
     form.hidden = true; done.hidden = false; wheels(true);
+    dispatchEvent(new CustomEvent('er:slot', { detail: r }));
   }
   function stamp(animate) {
     medal.hidden = false;
@@ -1095,7 +1111,7 @@ const ER = (() => {
     const r = store.get() || {};
     store.set(null); medal.hidden = true; medal.classList.remove('hit');
     note.innerHTML = 'Your product<small>this slot is open</small>';
-    done.hidden = true; form.hidden = false; wheels(false);
+    done.hidden = true; form.hidden = false; wheels(false); dispatchEvent(new CustomEvent('er:slot', { detail: null }));
     form.elements.name.value = r.name || ''; form.elements.what.value = r.what || ''; form.elements.name.focus();
   });
   // the picture to share: their medallion in our slot, sized for a WhatsApp status (1080 by 1920)
@@ -1714,6 +1730,100 @@ const LENS = (() => {
   const hero = document.querySelector('.hero'), fig = document.querySelector('.hero-img'), img = fig.querySelector('img');
   const copy = document.querySelector('.hero-copy'), veil = document.querySelector('.hero-veil'), icon = document.querySelector('.brand img');
   const machine = document.querySelector('.hero-machine');
+  // the film's machine, live (js/machine.js): fetched once the page has settled, drawn over the still when ready. The
+  // dive keeps its pace; the hero grows to let the scroll turn the driver (the Geneva law turns the wheel), take the
+  // machine apart with each part named, and put it back together. Old or weak devices keep the still.
+  const mxCanvas = machine.querySelector('.mx'), mxLabels = machine.querySelector('.mx-labels'), mxSvg = mxLabels.querySelector('svg'), arBtn = document.querySelector('.mx-ar');
+  let MX = null, live = false, sNow = 0, mxRaf = 0, mxLast = 0, mxLab = null;
+  const phoneW = () => innerWidth < 761;
+  const slotNow = () => { try { const v = JSON.parse(localStorage.getItem('er.slot')); return v && v.name ? v : null; } catch (x) { return null; } };
+  const LABELS = (slot) => [   // [part, title, subtitle]: true of each part
+    ['star', 'GENEVA STAR', 'tan β = sin α / (√2 − cos α)'], ['pin', 'DRIVER PIN', 'OFF-CENTRE: AN ECCENTRIC AGAIN'],
+    ['cam', 'LOCKING CAM', 'HOLDS THE WHEEL STILL BETWEEN STEPS'], ['turret', 'THE WHEEL', 'A QUARTER TURN PER TURN OF THE DRIVER'],
+    ['reachswap', 'REACHSWAP', '190,000+ TRADES, PRICED LIVE'], ['alldocs', 'ALLDOCS', 'THE PRIVATE PDF EDITOR'],
+    ['codelessdev', 'CODELESSDEV', 'ONE TOKEN, 18 CHAINS'], ['empty', slot ? slot.name.toUpperCase() : 'THE OPEN SLOT', slot ? 'STAMPED INTO THE SLOT BY YOU' : 'THAT ONE’S YOURS'],
+  ];
+  function mxLabelsBuild(slot) {
+    mxLabels.querySelectorAll('.mx-lab').forEach((n) => n.remove()); mxSvg.innerHTML = '';
+    const keep = phoneW() ? ['star', 'reachswap', 'alldocs', 'codelessdev', 'empty'] : null;
+    mxLab = LABELS(slot).filter(([k]) => !keep || keep.includes(k)).map(([k, t, sub]) => {
+      const el = document.createElement('div'); el.className = 'mx-lab'; el.innerHTML = `<span class="t"></span><span class="s"></span>`;
+      el.firstChild.textContent = t; el.lastChild.textContent = sub; mxLabels.append(el);
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'), dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dot.setAttribute('r', 2.6);
+      mxSvg.append(path, dot);
+      return { k, el, path, dot, w: 0, h: 0, shown: false };
+    });
+  }
+  const sm = (x) => x * x * (3 - 2 * x), seg = (x, a, b) => sm(clamp((x - a) / (b - a)));
+  function mxPose(s, dt) {   // the scroll's place in the hero -> the driver's angle, how far apart it is, and the camera
+    const W = machine.clientWidth, H = machine.clientHeight, phone = phoneW();
+    const phi = MX.A_IDX(0) + .35 - seg(s, .42, .98) * 4 * Math.PI;   // two turns of the driver: two quarter turns of the wheel
+    const apart = seg(s, .98, 1.34) * (1 - seg(s, 1.52, 1.78));
+    MX.pose(phi, apart, dt);
+    const close = { target: new MX.V3(.35, .38, .3), yaw: -.06, pitch: .04, radius: phone ? .78 : .92, fov: 30 };
+    const whole = { target: MX.CENTRE, yaw: .04, pitch: .1, radius: phone ? 2.2 : 2.3, fov: 30 };
+    const wide = { target: phone ? new MX.V3(MX.CENTRE.x - .95, MX.CENTRE.y, MX.CENTRE.z) : MX.CENTRE, yaw: .58, pitch: .17, radius: phone ? 3.3 : 3.05, fov: 30, lift: .05 };   // on a phone it stands to the right, its labels in one column on the left
+    const k1 = seg(s, .42, .98), k2 = seg(s, .98, 1.34) * (1 - .7 * seg(s, 1.52, 1.78));
+    const mix = (a, b, t) => a + (b - a) * t, lerp3 = (a, b, t) => new MX.V3(mix(a.x, b.x, t), mix(a.y, b.y, t), mix(a.z, b.z, t));
+    const A = { target: lerp3(close.target, whole.target, k1), yaw: mix(close.yaw, whole.yaw, k1), pitch: mix(close.pitch, whole.pitch, k1), radius: mix(close.radius, whole.radius, k1) };
+    MX.view(W, H, { target: lerp3(A.target, wide.target, k2), yaw: mix(A.yaw, wide.yaw, k2), pitch: mix(A.pitch, wide.pitch, k2), radius: mix(A.radius, wide.radius, k2), fov: 30, lift: wide.lift * k2 });
+    MX.draw();
+    // the labels: each part named, in a column at the side nearest it, a leader to the part
+    const show = mxLab ? clamp((apart - .45) / .35) : 0;
+    mxLabels.style.opacity = show; if (!mxLab) return;
+    if (show <= 0) { mxLab.forEach((l) => { if (l.shown) { l.shown = false; ER.undecode(l.el.firstChild); ER.undecode(l.el.lastChild); } }); return; }
+    const at = MX.anchors(), pad = phone ? 12 : Math.max(24, W * .04), top = phone ? 70 : 96, bottom = H - (phone ? 120 : 110);
+    const cols = { l: [], r: [] };
+    mxLab.forEach((l) => { const v = at[l.k]; if (!v) return; const [x, y] = MX.project(v, W, H); l.x = x; l.y = y; if (!l.w) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; } (phone || x < W / 2 ? cols.l : cols.r).push(l); });
+    for (const [side, list] of Object.entries(cols)) {
+      list.sort((a, b) => a.y - b.y);
+      let y = top; list.forEach((l) => { l.ly = Math.max(y, l.y - l.h / 2); y = l.ly + l.h + 12; });   // down, keeping clear of each other
+      let lim = bottom; for (let i = list.length - 1; i >= 0; i--) { const l = list[i]; l.ly = Math.min(l.ly, lim - l.h); lim = l.ly - 12; }   // and up from the bottom
+      list.forEach((l) => {
+        const lx = side === 'l' ? pad : W - pad - l.w, ex = side === 'l' ? lx + l.w + 10 : lx - 10, my = l.ly + 15;
+        l.el.style.transform = `translate(${lx.toFixed(1)}px, ${l.ly.toFixed(1)}px)`; l.el.style.textAlign = side === 'l' ? 'left' : 'right';
+        l.path.setAttribute('d', `M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(ex + (side === 'l' ? 14 : -14)).toFixed(1)} ${my.toFixed(1)}L${ex.toFixed(1)} ${my.toFixed(1)}`);
+        l.dot.setAttribute('cx', l.x.toFixed(1)); l.dot.setAttribute('cy', l.y.toFixed(1));
+        if (!l.shown && show > .5) { l.shown = true; ER.decode(l.el.firstChild, { span: .35, base: .02 }); ER.decode(l.el.lastChild, { span: .45, base: .1 }); }
+      });
+    }
+  }
+  function mxTick(now) {   // runs only while the machine is on screen; the gondolas keep swinging after the scroll stops
+    mxRaf = 0; if (!live || sNow < .25 || sNow > 1.82 || document.hidden) return;
+    const dt = Math.min(.05, Math.max(.001, (now - mxLast) / 1000)); mxLast = now;
+    mxPose(sNow, dt);
+    mxRaf = requestAnimationFrame(mxTick);
+  }
+  const mxWake = () => { if (live && !mxRaf && sNow >= .25 && sNow <= 1.82) { mxLast = performance.now(); mxRaf = requestAnimationFrame(mxTick); } };
+  function mxSize() { if (MX) MX.size(machine.clientWidth, machine.clientHeight, Math.min(devicePixelRatio || 1, phoneW() ? 1.5 : 2)); }
+  async function mxLoad() {
+    if (MX || !window.WebGL2RenderingContext || (navigator.deviceMemory || 4) <= 2 || (navigator.connection && navigator.connection.saveData)) return;
+    try {
+      const mod = await import('./js/machine.js'), small = phoneW() || matchMedia('(pointer: coarse)').matches;
+      const faces = { reachswap: 'img/mx/face-reachswap.webp', alldocs: 'img/mx/face-alldocs.webp', codelessdev: 'img/mx/face-codelessdev.webp' };
+      const m = mod.build({ canvas: mxCanvas, small, faces, slot: slotNow() });
+      MX = Object.assign(m, { A_IDX: mod.A_IDX, CENTRE: mod.CENTRE, V3: m.camera.position.constructor });
+      mxSize(); mxLabelsBuild(slotNow());
+      MX.renderer.compile(MX.scene, MX.camera); mxPose(.3, 0);   // the shaders compile now, not in the middle of the dive
+      if (scrollY > innerHeight * .35) return;   // they are already past the top: keep the still this time, so nothing jumps
+      live = true; hero.classList.add('live'); machine.classList.add('live'); arSetup(); frame();
+    } catch (err) { MX = null; }
+  }
+  addEventListener('er:slot', (e) => { if (MX) { MX.setSlot(e.detail); mxLabelsBuild(e.detail); } });
+  addEventListener('resize', () => { if (MX) { mxSize(); mxLab && mxLab.forEach((l) => { l.w = 0; }); mxWake(); } });
+  // put it on your desk: the same machine as a 3D model, in AR (Android's Scene Viewer, an iPhone's Quick Look)
+  function arSetup() {
+    const ios = document.createElement('a').relList.supports('ar'), android = /Android/i.test(navigator.userAgent);
+    if (!ios && !android) return;
+    const glb = new URL('ar/machine.glb', location.href).href, here = location.href.split('#')[0];
+    if (ios) { arBtn.href = 'ar/machine.usdz'; arBtn.rel = 'ar'; arBtn.insertAdjacentHTML('afterbegin', '<img src="img/icon.png" alt="" width="18" height="18">'); }
+    else arBtn.href = `intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(glb)}&mode=ar_preferred&title=${encodeURIComponent('The Eccentric Reach machine')}#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(here)};end;`;
+    arBtn.hidden = false;
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const go = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(mxLoad), 900);
+    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+  }
   const offer = document.querySelector('.offer'), cards = [...offer.children];
   const openImg = fig.querySelector('.hero-open img'), openPic = fig.querySelector('.hero-open');
   const logoPic = fig.querySelector('.hero-logo'), bgPic = fig.querySelector('picture'), pin = document.querySelector('.hero-pin');
@@ -1811,7 +1921,7 @@ const LENS = (() => {
   let queued = false;
   function frame() {
     queued = false;
-    const vh = innerHeight, r = hero.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - vh)), e = p * p * (3 - 2 * p);
+    const vh = innerHeight, r = hero.getBoundingClientRect(), sc = -r.top / vh, p = live ? clamp(sc / .75) : clamp(-r.top / Math.max(1, r.height - vh)), e = p * p * (3 - 2 * p);   // live, the dive keeps its old pace
     fig.style.transform = e > 0 ? `scale(${(1 + 9 * Math.pow(e, 1.7)).toFixed(4)})` : '';
     const wasTop = pTop < .03; pTop = p; if (wasTop !== (p < .03) || (p > 0 && Math.abs(shown) > 1e-5)) wake();   // the dive sets the mark back in its pose
     copy.style.transform = e > 0 ? `translateY(${(-110 * e).toFixed(1)}px)` : ''; copy.style.opacity = String(1 - Math.min(1, 1.7 * e));
@@ -1820,8 +1930,9 @@ const LENS = (() => {
       if (o !== lastOpen) { lastOpen = o; openImg.style.clipPath = o > 0 ? aperture(o) : ''; }
     }
     const m = clamp((p - .36) / .2);   // through the ring: the machine inside takes over, sharp, as the zoom softens
-    machine.style.opacity = String(m); machine.style.transform = m > 0 ? `scale(${(1.18 - .18 * clamp((p - .36) / .42)).toFixed(4)})` : '';
-    veil.style.opacity = String(clamp((p - .72) / .24));
+    machine.style.opacity = String(m); machine.style.transform = m > 0 && !live ? `scale(${(1.18 - .18 * clamp((p - .36) / .42)).toFixed(4)})` : '';
+    veil.style.opacity = String(live ? clamp((sc - 1.62) / .18) : clamp((p - .72) / .24));
+    if (live) { sNow = Math.max(0, sc); mxWake(); arBtn.classList.toggle('on', sc > 1.5 && sc < 1.8); }
     if (CALL) CALL.retract(clamp(p / .07));   // the callouts pull back into the mark as the dive begins
     if (e > .5) heroGone = true; else if (heroGone && p < .03) { heroGone = false; ER.decode(h1, { span: .7 }); }   // back at the top, the headline decodes again
     const mids = GEN.map((g) => docTop(g.fig) + g.fig.offsetHeight / 2);   // read every position first, then move (untransformed, so no feedback)
