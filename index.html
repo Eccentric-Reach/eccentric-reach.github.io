@@ -160,6 +160,10 @@ button.btn{border:0;cursor:pointer;background:none}
 .restamp{display:block;margin-top:14px;padding:4px 0;border:0;background:none;color:var(--haze);font:500 14.5px var(--mono);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:5px;cursor:pointer}
 .yours .other{margin-top:12px;color:var(--haze);font-size:16px;max-width:28em}
 .yours .other a{color:var(--chalk);text-decoration-color:var(--brass);text-underline-offset:4px}
+/* the picture itself, for the browsers inside apps that can't share a file: press and hold it to save it */
+.pic-view{position:fixed;inset:0;z-index:60;display:grid;place-items:center;align-content:center;gap:18px;padding:24px;background:rgba(0,4,30,.95);text-align:center}
+.pic-view img{max-height:64vh;width:auto;border-radius:12px;box-shadow:0 20px 50px -20px #000;-webkit-touch-callout:default}
+.pic-view p{color:var(--chalk);font:600 17px/1.45 var(--sans);max-width:22em}
 
 /* the film */
 .film{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:start;padding:clamp(100px,15vh,170px) var(--gut) clamp(50px,7vh,80px);
@@ -770,10 +774,9 @@ function press(t) {
 <script>
 // struck, an orange key sends out the stamp's rings, as the medallion does in the slot
 (() => {
-  const strike = (b) => { b.classList.remove('struck'); void b.offsetWidth; b.classList.add('struck'); };
+  const strike = (b) => { b.classList.remove('struck'); void b.offsetWidth; b.classList.add('struck'); clearTimeout(b.__strike); b.__strike = setTimeout(() => b.classList.remove('struck'), 800); };
   addEventListener('pointerdown', (e) => { const b = e.button === 0 && e.target.closest && e.target.closest('.btn.go'); if (b) strike(b); }, { passive: true });
   addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.btn.go')) strike(e.target); });
-  addEventListener('animationend', (e) => { if (e.animationName === 'strike' && e.pseudoElement === '::after') e.target.classList.remove('struck'); });
   addEventListener('touchstart', () => {}, { passive: true });
 })();
 // the film: nothing is downloaded until someone asks to watch it; then it plays, with sound, in place of the poster
@@ -1097,10 +1100,11 @@ const ER = (() => {
   const sends = [...done.querySelectorAll('[data-send]')], actions = done.querySelector('.actions'), shareBtn = done.querySelector('[data-share]'), again = done.querySelector('.restamp');
   const KEY = 'er.slot', NUMBER = '2347058420004', TG = 'degensupervisor', APP = { wa: 'WhatsApp', tg: 'Telegram' }, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // a chat link carries text only: no website can attach a picture to it. So the picture follows the idea into the same
-  // chat: a phone shares it in (once the chat is open it is at the top of the app's list), a computer puts it on the
+  // chat: a phone's browser shares it in (the chat is then at the top of the app's list); a browser inside an app
+  // (Instagram, Facebook, TikTok), which can't share a file, shows it to press and hold; a computer puts it on the
   // clipboard as the chat opens, to paste in.
   const files = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['.'], 'x.png', { type: 'image/png' })] })); } catch (e) { return false; } })();
-  const handheld = files && matchMedia('(pointer: coarse)').matches, clip = !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem);
+  const coarse = matchMedia('(pointer: coarse)').matches, clip = !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem);
   const paste = /Mac|iP(hone|ad)/.test(navigator.platform || '') ? '⌘V' : 'Ctrl+V';
   const tidy = (t) => (t || '').replace(/\s+/g, ' ').trim();
   const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1134,7 +1138,7 @@ const ER = (() => {
     const text = encodeURIComponent(message(r));
     sends.forEach((a) => {
       a.href = a.dataset.send === 'wa' ? `https://wa.me/${NUMBER}?text=${text}` : `https://t.me/${TG}?text=${text}`;
-      if (!handheld) { a.target = '_blank'; a.rel = 'noopener'; }   // a computer keeps this page open beside the chat
+      if (!coarse) { a.target = '_blank'; a.rel = 'noopener'; }   // a computer keeps this page open beside the chat
     });
     show(r);
     form.hidden = true; done.hidden = false; wheels(true);
@@ -1190,7 +1194,7 @@ const ER = (() => {
     };
     const b = solve(0, n); return b.lines.length === n && b.m <= max ? b.lines : out;
   }
-  async function picture(r) {
+  async function draw(r) {
     await document.fonts.ready;
     const img = new Image(); img.src = fig.querySelector('img').currentSrc || fig.querySelector('img').src; await img.decode();
     const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; const g = cv.getContext('2d');
@@ -1222,17 +1226,18 @@ const ER = (() => {
     g.save(); g.translate(80, 1762); g.scale(84 / 713.88, 84 / 713.88); g.translate(-357.337, -374.119); g.fillStyle = '#ff6600'; g.fill(new Path2D(MARK)); g.restore();
     g.font = `700 40px ${sans}`; g.fillStyle = '#f1f3ff'; g.fillText('Eccentric Reach', 190, 1766);
     g.font = `500 29px ${mono}`; g.fillStyle = '#a9b3e3'; g.fillText('eccentric-reach.github.io/#slot', 190, 1816);
-    return new Promise((res) => cv.toBlob(res, 'image/png'));
+    return cv;
   }
+  const picture = (r) => draw(r).then((cv) => new Promise((res) => cv.toBlob(res, 'image/png')));
   function show(r, how) {   // what the panel says and offers: before the chat opens, and after
-    const app = APP[r.sent], next = handheld && !!app;   // on a phone, once the chat is open, the picture is the next step
+    const app = APP[r.sent], next = coarse && !!app;   // on a phone, once the chat is open, the picture is the next step
     said.textContent = how === 'copied' ? `Your picture is copied. In the chat, press ${paste} to add it, then send it with your idea.`
       : how === 'saved' ? 'Your picture is saved to your downloads. Drag it into the chat, then send it with your idea.'
-      : next ? `Sent your idea? Now the picture: tap below, choose ${app}, and our chat is at the top.`
-      : `${r.name} is in the slot. Send it to us: the chat opens with your idea already written, ${handheld ? 'and the picture follows in one more tap.' : clip ? 'and your picture goes on your clipboard, ready to paste in.' : 'and your picture is saved to your downloads, ready to drag in.'}`;
+      : next ? (files ? `Sent your idea? Now the picture: tap below, choose ${app}, and our chat is at the top.` : `Sent your idea? Now the picture: tap below, press and hold it to save it, then add it in the ${app} chat.`)
+      : `${r.name} is in the slot. Send it to us: the chat opens with your idea already written, ${coarse ? 'and the picture follows in one more tap.' : clip ? 'and your picture goes on your clipboard, ready to paste in.' : 'and your picture is saved to your downloads, ready to drag in.'}`;
     sends.forEach((a) => { a.classList.toggle('go', !next); a.classList.toggle('quiet', next); });
     shareBtn.className = `btn ${next ? 'go' : 'quiet'}`;
-    shareBtn.replaceChildren(...(next ? [done.querySelector(`[data-send="${r.sent}"] svg`).cloneNode(true), 'Now send the picture'] : [files ? 'Share the picture' : 'Save the picture']));
+    shareBtn.replaceChildren(...(next ? [done.querySelector(`[data-send="${r.sent}"] svg`).cloneNode(true), files ? 'Now send the picture' : 'Now save the picture'] : [files ? 'Share the picture' : 'Save the picture']));
     if (next) actions.prepend(shareBtn); else actions.append(shareBtn);
   }
   let pic = null;   // the picture, drawn ahead, so a tap hands it over at once: a share sheet and the clipboard won't wait for it
@@ -1240,29 +1245,44 @@ const ER = (() => {
   const fileName = (r) => `${r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-product'}-in-the-open-slot.png`;
   function prep(r) {
     const key = keyOf(r);
-    if (!pic || pic.key !== key) { const mine = { key, p: picture(r), blob: null }; pic = mine; mine.p.then((b) => { mine.blob = b; }, () => { if (pic === mine) pic = null; }); }
+    if (!pic || pic.key !== key) {
+      const mine = { key, out: null };
+      mine.p = draw(r).then((cv) => new Promise((res) => cv.toBlob((blob) => res({ cv, blob }), 'image/png')));
+      mine.p.then((o) => { mine.out = o; }, () => { if (pic === mine) pic = null; });
+      pic = mine;
+    }
     return pic.p;
   }
-  const ready = (r) => (pic && pic.key === keyOf(r) && pic.blob) || null;
+  const ready = (r) => (pic && pic.key === keyOf(r) && pic.out) || null;
   function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
   function handOver(r) {   // a computer: the picture onto the clipboard as the chat opens; if that is refused, a download
-    const p = prep(r), save = () => p.then((b) => { download(b, fileName(r)); show(r, 'saved'); });
+    const o = ready(r), p = prep(r).then((x) => x.blob), save = () => p.then((b) => { download(b, fileName(r)); show(r, 'saved'); });
     if (!clip) { save(); return; }
-    try { navigator.clipboard.write([new ClipboardItem({ 'image/png': ready(r) || p })]).then(() => show(r, 'copied'), save); } catch (e) { save(); }
+    try { navigator.clipboard.write([new ClipboardItem({ 'image/png': o ? o.blob : p })]).then(() => show(r, 'copied'), save); } catch (e) { save(); }
+  }
+  function view(o) {   // a browser inside an app: the picture itself, to press and hold and save
+    let box = document.querySelector('.pic-view');
+    if (!box) {
+      box = document.createElement('div'); box.className = 'pic-view'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Your picture');
+      box.innerHTML = '<img alt="Your product in our open slot"><p>Press and hold the picture to save it, then add it in the chat.</p><button class="btn quiet" type="button">Done</button>';
+      document.body.append(box); box.querySelector('button').addEventListener('click', () => { box.hidden = true; });
+    }
+    box.querySelector('img').src = o.cv.toDataURL('image/jpeg', .9); box.hidden = false; box.querySelector('button').focus();
   }
   sends.forEach((a) => a.addEventListener('click', () => {   // the chat opens by the link itself; this only remembers it and hands over the picture
     const r = store.get(); if (!r) return;
     r.sent = a.dataset.send; store.set(r);
-    if (handheld) show(r); else handOver(r);
+    if (coarse) show(r); else handOver(r);
   }));
   shareBtn.addEventListener('click', async () => {
     const r = store.get(); if (!r) return;
     shareBtn.disabled = true;
     try {
-      const blob = ready(r) || await prep(r), toUs = handheld && r.sent;
+      const o = ready(r) || await prep(r), toUs = coarse && r.sent;
       const text = toUs ? `${r.name}, stamped into your open slot.` : `I just stamped ${r.name} into Eccentric Reach's open slot: https://eccentric-reach.github.io/#slot`;
-      if (files) await navigator.share({ files: [new File([blob], fileName(r), { type: 'image/png' })], text });
-      else download(blob, fileName(r));
+      if (files) await navigator.share({ files: [new File([o.blob], fileName(r), { type: 'image/png' })], text });
+      else if (coarse) view(o);
+      else download(o.blob, fileName(r));
     } catch (e) { /* they closed the share sheet */ }
     shareBtn.disabled = false;
   });

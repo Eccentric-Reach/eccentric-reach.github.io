@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eccentric Reach: apps, websites and the ads that sell them</title>
+<meta name="description" content="We build apps and websites, then the ads that bring them customers. A fixed scope and price in writing within 24 hours, before you pay anything.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#00073e">
+<link rel="canonical" href="https://eccentric-reach.github.io/start/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eccentric Reach">
+<meta property="og:title" content="We build apps, websites and the ads that sell them">
+<meta property="og:description" content="Tell us what you need. You get a fixed scope and price in writing within 24 hours, before you pay anything.">
+<meta property="og:url" content="https://eccentric-reach.github.io/start/">
+<meta property="og:image" content="https://eccentric-reach.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/HankenGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script>
+// the ad's angle, read before anything is drawn so the headline never changes in front of anyone: /start/?for=app, page or film
+(() => { const f = new URLSearchParams(location.search).get('for'); if (['app', 'page', 'film'].includes(f)) document.documentElement.dataset.angle = f; })();
+</script>
+<style>
+:root{
+  --night:#00073e; --well:#0a1f86; --brass:#d4a548; --ember:#ff7a24; --chalk:#f1f3ff; --haze:#a9b3e3;
+  --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --gut:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--night);color:var(--chalk);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font:500 17px/1.6 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:6px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1}
+p{margin:0}
+/* the ad's angle: each headline and lede is written for one kind of ad, and that ad's service comes first; the plain
+   address gets the general one */
+[data-for]{display:none}
+html:not([data-angle]) [data-for=all],html[data-angle=app] [data-for=app],html[data-angle=page] [data-for=page],html[data-angle=film] [data-for=film]{display:revert}
+
+/* header */
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px var(--gut)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px/1 var(--sans);letter-spacing:-.015em}
+.brand img{width:28px;height:28px}
+.top-chat{display:inline-flex;align-items:center;gap:8px;font:600 15.5px/1 var(--sans);color:var(--chalk);text-decoration:none;opacity:.88;white-space:nowrap}
+.top-chat:hover{opacity:1}
+.top-chat svg{width:18px;height:18px;fill:currentColor;flex:none}
+
+/* the buttons are the machine's own controls: the orange ones are the press's enamel keys, the quiet ones glass in a
+   turned steel rim (as on the home page) */
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font:700 16px/1 var(--sans);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  transition:translate .16s cubic-bezier(.3,.7,.4,1),box-shadow .16s,background .16s,opacity .35s}
+.btn.go{color:#fff;text-shadow:0 1px 0 rgba(140,42,0,.42);background:linear-gradient(180deg,#ff9b55,#ff7a24 44%,#f3620f);
+  box-shadow:inset 0 1px 0 rgba(255,234,212,.72),inset 0 -1px 0 rgba(120,34,0,.32),0 4px 0 #b4470a,0 14px 26px -10px rgba(255,106,26,.7)}
+.btn.go svg{filter:drop-shadow(0 1px 0 rgba(140,42,0,.42))}
+.btn.go:active{translate:0 4px;transition-duration:.05s;box-shadow:inset 0 1px 0 rgba(255,234,212,.5),inset 0 3px 7px rgba(120,34,0,.32),0 0 0 #b4470a,0 5px 12px -7px rgba(255,106,26,.6)}
+.btn.go::before,.btn.go::after{content:"";position:absolute;inset:0;border-radius:inherit;outline:2px solid rgba(255,214,140,.9);opacity:0;pointer-events:none}
+.btn.go.struck::before{animation:strike .62s cubic-bezier(.15,.6,.3,1)}
+.btn.go.struck::after{animation:strike .62s cubic-bezier(.15,.6,.3,1) .09s}
+@keyframes strike{0%{opacity:.95;outline-offset:0}100%{opacity:0;outline-offset:15px}}
+.btn.quiet{color:var(--chalk);border:1.5px solid transparent;padding:0 22.5px;
+  background:linear-gradient(180deg,rgba(30,52,166,.42),rgba(6,14,66,.2)) padding-box,linear-gradient(#060e48,#060e48) padding-box,linear-gradient(160deg,rgba(241,243,255,.78),rgba(241,243,255,.2) 36%,rgba(169,179,227,.14) 60%,rgba(212,165,72,.72)) border-box;
+  box-shadow:inset 0 1px 0 rgba(241,243,255,.12),0 10px 22px -14px rgba(0,0,0,.8)}
+.btn.quiet svg{color:var(--brass)}
+.btn.quiet:active{translate:0 2px;transition-duration:.05s;box-shadow:inset 0 2px 6px rgba(0,4,40,.55),0 4px 10px -8px rgba(0,0,0,.8)}
+@media (hover:hover){
+  .btn.go:hover{translate:0 -1px;box-shadow:inset 0 1px 0 rgba(255,242,226,.88),inset 0 -1px 0 rgba(120,34,0,.32),0 5px 0 #b4470a,0 18px 32px -10px rgba(255,106,26,.88)}
+  .btn.go:active{translate:0 4px;box-shadow:inset 0 1px 0 rgba(255,234,212,.5),inset 0 3px 7px rgba(120,34,0,.32),0 0 0 #b4470a,0 5px 12px -7px rgba(255,106,26,.6)}
+  .btn.quiet:hover{background:linear-gradient(180deg,rgba(44,72,204,.55),rgba(10,24,96,.3)) padding-box,linear-gradient(#060e48,#060e48) padding-box,linear-gradient(160deg,rgba(241,243,255,.95),rgba(241,243,255,.3) 36%,rgba(169,179,227,.2) 60%,rgba(212,165,72,.9)) border-box}
+}
+.btn svg{width:13px;height:13px;flex:none}
+.btn .app{width:20px;height:20px;fill:currentColor}
+button.btn{border:0;cursor:pointer;background:none}
+
+/* hero: the mark, and what we do, in the first second */
+.hero{position:relative;min-height:max(640px,100svh);display:flex;align-items:flex-end;padding:120px var(--gut) clamp(48px,10vh,100px);overflow:hidden;isolation:isolate}
+.hero-img{--s:min(1080px,80vw,118vh);position:absolute;z-index:-1;left:calc(69% - var(--s) / 2);top:calc(47% - var(--s) / 2);width:var(--s);height:var(--s);margin:0}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-logo{position:absolute;inset:0}
+.hero-copy{max-width:min(37rem,44vw)}   /* clear of the ring on every desktop width */
+.hero h1{font-size:clamp(38px,4.4vw,68px);letter-spacing:-.045em;line-height:.96;text-wrap:balance}
+.hero h1 .dot{color:var(--ember)}
+.lede{margin-top:24px;font-size:clamp(18px,1.55vw,21px);line-height:1.5;color:#dde3fb;max-width:30em}
+.hero .actions{margin-top:30px}
+
+/* sections */
+section{padding:clamp(84px,13vh,150px) var(--gut) 0}
+h2{font-size:clamp(36px,4.6vw,66px);letter-spacing:-.04em;text-wrap:balance;max-width:14em}
+.sub{margin-top:18px;font-size:clamp(18px,1.5vw,21px);color:var(--haze);max-width:31em}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,52px);margin-top:48px}
+.offer article{border-top:2px solid var(--brass);padding-top:24px}
+.offer h3{font-size:25px;letter-spacing:-.02em;line-height:1.15}
+.offer p{margin-top:12px;color:var(--haze);font-size:16.5px}
+.offer .when{margin-top:16px;color:var(--chalk);font-weight:700;font-size:15.5px}
+html[data-angle=app] .offer [data-svc=app],html[data-angle=page] .offer [data-svc=page],html[data-angle=film] .offer [data-svc=film]{order:-1}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,88px);margin-top:24px}
+.slot{position:relative;margin:0;justify-self:end;width:min(100%,520px);aspect-ratio:4/5}
+.slot img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask:radial-gradient(ellipse 50% 46% at 50% 43%,#000 66%,transparent);mask:radial-gradient(ellipse 50% 46% at 50% 43%,#000 66%,transparent)}
+.note{position:absolute;left:0;top:4%;font:500 14px/1.45 var(--mono);color:var(--chalk);pointer-events:none}
+.note small{display:block;font-size:12.5px;color:var(--haze)}
+.note .nm{display:block;max-width:16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.step-copy{max-width:31rem}
+.step h3{font-size:clamp(38px,4.2vw,60px);letter-spacing:-.045em}
+.what{margin-top:14px;font:600 clamp(19px,1.6vw,22px)/1.3 var(--sans);color:#cdd5f5}
+.big{margin-top:18px;font:800 clamp(24px,2.3vw,32px)/1.12 var(--sans);letter-spacing:-.03em;max-width:16em;text-wrap:pretty}
+.facts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;max-width:29em}
+.facts li{position:relative;padding-left:24px;color:var(--haze);font-size:16.5px;line-height:1.5}
+.facts li::before{content:"";position:absolute;left:1px;top:.5em;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.7px var(--brass)}
+.addr{display:inline-block;margin-top:24px;font:500 16px var(--mono);text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:1.5px;text-underline-offset:7px}
+.maker{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:clamp(56px,9vh,96px);max-width:52rem}
+.maker figure{margin:0;width:clamp(110px,15vw,170px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(212,165,72,.35),0 18px 40px -18px rgba(0,0,0,.9)}
+.maker figure img{width:100%;height:100%;object-fit:cover}
+.maker h3{font-size:25px;letter-spacing:-.02em;line-height:1.15}
+.maker p{margin-top:10px;color:var(--haze);font-size:16.5px;max-width:30em}
+.how{list-style:none;margin:40px 0 0;padding:0;counter-reset:s;max-width:44rem}
+.how li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px 0;border-top:1px solid rgba(169,179,227,.2);color:#d3d9f5;font-size:17.5px}
+.how li::before{content:counter(s);font:800 21px/1.4 var(--sans);color:var(--brass)}
+.pay{margin-top:22px;color:var(--haze);font-size:16.5px;max-width:40em}
+
+/* the open slot: the visitor names their product, the press stamps it onto a medallion, and it goes to us */
+.yours h2{font-size:clamp(40px,4.6vw,64px);letter-spacing:-.045em}
+.yours .what{color:var(--chalk)}
+.medal{position:absolute;left:14.009%;top:21.602%;width:71.944%;height:57.556%;container-type:inline-size;pointer-events:none}
+.medal-face{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.4cqw;padding:0 9cqw;text-align:center;
+  background:radial-gradient(circle at 50% 44%,#4a4643 0,#43403d 52%,#3b3835 86%,#2c2825 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),inset 0 1.4cqw 3.4cqw rgba(0,0,0,.5)}
+.medal-no{font:600 3.9cqw/1 var(--mono);letter-spacing:.24em;color:var(--brass)}
+.medal-name{font:800 var(--fs,16cqw)/.98 var(--sans);letter-spacing:-.035em;color:#f6ebe2;background:linear-gradient(90deg,#ffc69b,#f6f1ef 52%,#bcd2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.medal-sub{max-width:70cqw;font:600 3.5cqw/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(241,243,255,.86);text-wrap:balance}
+.medal .shock{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 .55cqw rgba(255,214,140,.85);opacity:0}
+.medal.hit .medal-face{animation:press .52s cubic-bezier(.2,.9,.3,1) both}
+.medal.hit .shock{animation:shock .95s cubic-bezier(.15,.6,.3,1) both}
+.medal.hit .shock:nth-of-type(2){animation-delay:.09s}.medal.hit .shock:nth-of-type(3){animation-delay:.18s}
+@keyframes press{0%{transform:scale(1.1);opacity:0;filter:brightness(2.4)}14%{opacity:1}46%{transform:scale(.982);filter:brightness(1)}100%{transform:none}}
+@keyframes shock{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.42)}}
+.stamp{display:grid;gap:12px;margin-top:22px;max-width:30rem}
+.stamp label{display:grid;gap:7px}
+.stamp label span{font:600 12.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.stamp input{width:100%;min-height:52px;padding:0 16px;border:0;border-radius:12px;background:rgba(10,31,134,.36);box-shadow:inset 0 0 0 1.5px rgba(241,243,255,.24);color:var(--chalk);font:600 17px var(--sans);outline:none;-webkit-appearance:none;appearance:none}
+.stamp input::placeholder{color:rgba(169,179,227,.6)}
+.stamp input:focus{box-shadow:inset 0 0 0 1.5px var(--brass)}
+.stamp.err input[name=name]{box-shadow:inset 0 0 0 1.5px var(--ember)}
+.stamp .btn{justify-self:start;margin-top:6px}
+.stamped .said{margin-top:22px;font:600 18px/1.45 var(--sans);color:var(--chalk);max-width:28em}
+.stamped .actions{margin-top:18px;display:grid;grid-template-columns:max-content;justify-content:start}   /* one column, every button as wide as the widest */
+.stamped .actions .btn{justify-content:center}
+.restamp{display:block;margin-top:14px;padding:4px 0;border:0;background:none;color:var(--haze);font:500 14.5px var(--mono);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:5px;cursor:pointer}
+.detail{margin-top:16px;color:var(--haze);font-size:17px;max-width:28em}
+.yours .other{margin-top:12px;color:var(--haze);font-size:16px;max-width:28em}
+.yours .other a{color:var(--chalk);text-decoration-color:var(--brass);text-underline-offset:4px}
+/* the picture itself, for the browsers inside apps that can't share a file: press and hold it to save it */
+.pic-view{position:fixed;inset:0;z-index:60;display:grid;place-items:center;align-content:center;gap:18px;padding:24px;background:rgba(0,4,30,.95);text-align:center}
+.pic-view img{max-height:64vh;width:auto;border-radius:12px;box-shadow:0 20px 50px -20px #000;-webkit-touch-callout:default}
+.pic-view p{color:var(--chalk);font:600 17px/1.45 var(--sans);max-width:22em}
+
+/* questions, and the end */
+.faq{margin:36px 0 0;max-width:46rem}
+.faq div{padding:18px 0;border-top:1px solid rgba(169,179,227,.2)}
+.faq dt{font:700 19px/1.35 var(--sans);color:var(--chalk)}
+.faq dd{margin:8px 0 0;color:var(--haze);font-size:16.5px}
+.end{padding-bottom:clamp(70px,10vh,120px)}
+.end .actions{margin-top:30px}
+.chat{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px;font-size:17px;color:var(--haze)}
+.chat a{font:600 17px var(--mono);color:var(--chalk);margin-right:12px;text-underline-offset:5px;text-decoration-color:var(--brass)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding:28px var(--gut) 44px;border-top:1px solid rgba(169,179,227,.16);font-size:14.5px;color:var(--haze)}
+footer a{color:var(--chalk);text-decoration-color:var(--brass);text-underline-offset:4px}
+.dock{display:none}
+
+@media (max-width:760px){
+  .top{padding:18px var(--gut)}
+  .brand{white-space:nowrap}
+  .top-chat span{display:none}
+  .hero{min-height:100svh;padding:0 var(--gut) 34px}
+  .hero-copy{max-width:none}
+  .hero-img{left:0;top:0;width:100%;height:56svh}
+  .hero-img img{object-position:50% 36%}
+  .hero h1{font-size:clamp(34px,10vw,46px)}
+  .lede{margin-top:18px;font-size:17.5px}
+  .hero .actions{margin-top:24px}
+  .hero .actions .btn{flex:1 1 auto;justify-content:center}
+  .btn{min-height:50px;padding:0 20px}
+  .btn.quiet{padding:0 18.5px}
+  .offer{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:36px}
+  .step{grid-template-columns:minmax(0,1fr);gap:4px}
+  .slot{justify-self:stretch;width:auto;margin:0 calc(var(--gut) * -1)}
+  .note{left:var(--gut);top:2.5%;padding:7px 11px;border-radius:9px;background:rgba(0,7,62,.8)}
+  .stamp .btn,.stamped .btn{justify-self:stretch;justify-content:center;flex:1 1 auto}
+  .stamped .actions{grid-template-columns:minmax(0,1fr)}
+  .how li{font-size:16.5px}
+  /* on a phone, once the first screen has gone, the one button waits at the bottom until the slot is in view */
+  .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:16px var(--gut) calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,7,62,0),rgba(0,7,62,.94) 40%);translate:0 120%;transition:translate .32s cubic-bezier(.3,.7,.4,1);pointer-events:none}
+  .dock.on{translate:0 0;pointer-events:auto}
+  .dock .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../img/icon.png" alt="" width="28" height="28"><span>eccentric reach</span></a>
+  <a class="top-chat" href="https://wa.me/2347058420004?text=Hi%20Eccentric%20Reach!%20I%E2%80%99d%20like%20to%20talk%20about%20building%20something."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Chat<span>&nbsp;on WhatsApp</span></a>
+</header>
+
+<main>
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <figure class="hero-img" aria-hidden="true">
+    <picture>
+      <source media="(max-width:760px)" srcset="../img/hero-bg-tall.svg">
+      <img src="../img/hero-bg.svg" alt="" width="1080" height="1080">
+    </picture>
+    <picture class="hero-logo">
+      <source media="(max-width:760px)" srcset="../img/hero-logo-tall.svg">
+      <img src="../img/hero-logo.svg" alt="" width="1080" height="1080" fetchpriority="high">
+    </picture>
+  </figure>
+  <div class="hero-copy">
+    <h1 id="hero-h"><span data-for="all">We build apps, websites and the ads that sell them<span class="dot">.</span></span><span data-for="app">Your app, built in weekly milestones<span class="dot">.</span></span><span data-for="page">A landing page that sells, live in 72 hours<span class="dot">.</span></span><span data-for="film">Ads that move, written in code<span class="dot">.</span></span></h1>
+    <p class="lede" data-for="all">Tell us what you need. You get a fixed scope and price in writing within 24 hours, before you pay anything.</p>
+    <p class="lede" data-for="app">Dashboards, platforms, APIs and document tools, from your idea to a live service. You get a fixed scope and price in writing within 24 hours, before you pay anything.</p>
+    <p class="lede" data-for="page">Pages built to turn ad clicks into customers, and the campaigns that send them the right people. You get a fixed scope and price in writing within 24 hours.</p>
+    <p class="lede" data-for="film">3D product films and ad creatives, made the way we made our own. You approve the look in still frames before anything moves.</p>
+    <div class="actions"><a class="btn go" href="#slot">Tell us what you want built</a></div>
+  </div>
+</section>
+
+<section id="build" aria-labelledby="build-h">
+  <h2 id="build-h">What we build.</h2>
+  <div class="offer">
+    <article data-svc="app">
+      <h3>Apps and platforms</h3>
+      <p>Full-stack products from your idea to a live service: dashboards, APIs and document tools.</p>
+      <p class="when">Scoped into weekly milestones.</p>
+    </article>
+    <article data-svc="page">
+      <h3>Landing pages and ads</h3>
+      <p>Pages built to convert, and the ad campaigns that send them the right people.</p>
+      <p class="when">Page live in 72 hours.</p>
+    </article>
+    <article data-svc="film">
+      <h3>Films and ad creatives</h3>
+      <p>3D product films and ads written in code: the script, the machinery, the music and the voice direction. Vertical for Reels, Stories and TikTok, wide for YouTube.</p>
+      <p class="when">Style frames first, so you approve the look before anything moves.</p>
+    </article>
+  </div>
+</section>
+
+<section id="proof" aria-labelledby="proof-h">
+  <h2 id="proof-h">We run our own products too.</h2>
+  <div class="step">
+    <figure class="slot">
+      <img src="../img/step-alldocs.webp" alt="AllDocs' medallion at the top of the wheel" width="1080" height="1350" loading="lazy">
+      <figcaption class="note">AllDocs<small>free, no sign-up</small></figcaption>
+    </figure>
+    <div class="step-copy">
+      <h3>AllDocs</h3>
+      <p class="what">A free, private PDF and document editor.</p>
+      <p class="big">It edits the contents of your PDF without converting it to any other format.</p>
+      <ul class="facts">
+        <li>Reads scanned pages with OCR, and adds signatures, stamps and watermarks.</li>
+        <li>PDF, Word, Excel and PowerPoint in and out through one document model, so your edits survive the trip.</li>
+        <li>Free, no sign-up, and uploads are deleted after 24 hours.</li>
+      </ul>
+      <a class="addr" href="https://getalldocs.com" target="_blank" rel="noopener">getalldocs.com</a>
+    </div>
+  </div>
+  <div class="maker">
+    <figure><img src="../img/film-poster.webp" alt="A frame from our film: the press stamping the Eccentric Reach mark" width="720" height="1280" loading="lazy"></figure>
+    <div>
+      <h3>Who builds it</h3>
+      <p>Ekpe Emmanuel Praise, founder and full-stack engineer. B.Sc. Geology, University of Port Harcourt.</p>
+      <p>The frame beside this is from our own film. There was no camera: every wheel and lever in it, and every frame, is drawn by code we wrote.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How it works.</h2>
+  <ol class="how">
+    <li>A short call or message about what you need.</li>
+    <li>A fixed scope and price, in writing, within 24 hours.</li>
+    <li>50% to start; the first milestone lands in 48 to 72 hours.</li>
+    <li>Daily progress updates; the balance when you approve the delivery.</li>
+  </ol>
+  <p class="pay">Pay by Payoneer invoice (card or bank transfer) or by local bank transfer, with an invoice and a receipt for every payment.</p>
+</section>
+
+<section class="yours" id="slot" aria-labelledby="slot-h">
+  <div class="step">
+    <figure class="slot">
+      <img src="../img/step-empty.webp" alt="The empty slot at the top of the wheel" width="1080" height="1350" loading="lazy">
+      <div class="medal" hidden><div class="medal-face"><span class="medal-no">SLOT 04</span><span class="medal-name"></span><span class="medal-sub"></span></div><i class="shock"></i><i class="shock"></i><i class="shock"></i></div>
+      <figcaption class="note">Your product<small>this slot is open</small></figcaption>
+    </figure>
+    <div class="step-copy">
+      <h2 id="slot-h">This one’s yours.</h2>
+      <p class="what">Name what you want built, and we’ll stamp it into the slot.</p>
+      <form class="stamp" novalidate>
+        <label><span>Its name</span><input name="name" maxlength="32" placeholder="e.g. MarketPay" autocomplete="off" autocapitalize="words" enterkeyhint="next" required></label>
+        <label><span>What should it do?</span><input name="what" maxlength="80" placeholder="e.g. let traders take card payments" autocomplete="off" enterkeyhint="go"></label>
+        <button class="btn go" type="submit">Stamp it into the slot</button>
+      </form>
+      <div class="stamped" hidden>
+        <p class="said" aria-live="polite"></p>
+        <div class="actions">
+          <a class="btn go" data-send="wa" href="https://wa.me/2347058420004"><svg class="app" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Send it to us on WhatsApp</a>
+          <a class="btn go" data-send="tg" href="https://t.me/degensupervisor"><svg class="app" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Send it to us on Telegram</a>
+          <button class="btn quiet" type="button" data-share>Share the picture</button>
+        </div>
+        <button class="restamp" type="button">Stamp another name</button>
+      </div>
+      <p class="detail">We reply with a scope and a price within 24 hours.</p>
+      <p class="other">Or message us directly on <a href="https://wa.me/2347058420004">WhatsApp</a> or <a href="https://t.me/degensupervisor">Telegram</a>, or by <a href="mailto:info.eccentricreach@gmail.com">email</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="questions" aria-labelledby="q-h">
+  <h2 id="q-h">Questions.</h2>
+  <dl class="faq">
+    <div><dt>How much will it cost?</dt><dd>It depends on what you need. Tell us, and you get a fixed scope and price in writing within 24 hours, before you pay anything.</dd></div>
+    <div><dt>How fast is it?</dt><dd>The first milestone lands 48 to 72 hours after you start. A landing page goes live in 72 hours; bigger builds are scoped into weekly milestones.</dd></div>
+    <div><dt>How do I pay?</dt><dd>Half to start and the balance when you approve the delivery, by Payoneer invoice (card or bank transfer) or by local bank transfer.</dd></div>
+    <div><dt>Will I know how it’s going?</dt><dd>Yes. You get a progress update every day until it’s delivered.</dd></div>
+    <div><dt>Where are you?</dt><dd>In Nigeria, working with clients anywhere (WAT, UTC+1).</dd></div>
+  </dl>
+</section>
+
+<section class="end" aria-labelledby="end-h">
+  <h2 id="end-h">Tell us what you want built.</h2>
+  <p class="sub">We reply with a scope and a price within 24 hours.</p>
+  <div class="actions"><a class="btn go" href="#slot">Stamp it into the slot</a></div>
+  <ul class="chat">
+    <li><a href="https://wa.me/2347058420004">+234 705 842 0004</a>WhatsApp</li>
+    <li><a href="https://t.me/degensupervisor">@degensupervisor</a>Telegram</li>
+    <li><a href="mailto:info.eccentricreach@gmail.com">info.eccentricreach@gmail.com</a>Email</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <span>Eccentric Reach, Nigeria. Working worldwide (WAT, UTC+1).</span>
+  <a href="../">eccentric-reach.github.io</a>
+</footer>
+<div class="dock"><a class="btn go" href="#slot">Tell us what you want built</a></div>
+
+<script>
+// struck, an orange key sends out the stamp's rings, as the medallion does in the slot
+(() => {
+  const strike = (b) => { b.classList.remove('struck'); void b.offsetWidth; b.classList.add('struck'); clearTimeout(b.__strike); b.__strike = setTimeout(() => b.classList.remove('struck'), 800); };
+  addEventListener('pointerdown', (e) => { const b = e.button === 0 && e.target.closest && e.target.closest('.btn.go'); if (b) strike(b); }, { passive: true });
+  addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.btn.go')) strike(e.target); });
+  addEventListener('touchstart', () => {}, { passive: true });
+})();
+
+// the open slot: the visitor names what they want built and the press stamps it onto the medallion in the slot. Nothing
+// leaves the page until they choose to send it; the name stays on this device only (shared with the home page).
+(() => {
+  const step = document.getElementById('slot');
+  if (!step) return;
+  const fig = step.querySelector('.slot'), medal = fig.querySelector('.medal'), nameEl = medal.querySelector('.medal-name'), subEl = medal.querySelector('.medal-sub');
+  const note = fig.querySelector('.note'), form = step.querySelector('form.stamp'), done = step.querySelector('.stamped'), said = done.querySelector('.said');
+  const sends = [...done.querySelectorAll('[data-send]')], actions = done.querySelector('.actions'), shareBtn = done.querySelector('[data-share]'), again = done.querySelector('.restamp');
+  const KEY = 'er.slot', NUMBER = '2347058420004', TG = 'degensupervisor', APP = { wa: 'WhatsApp', tg: 'Telegram' }, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // a chat link carries text only: no website can attach a picture to it. So the picture follows the idea into the same
+  // chat: a phone's browser shares it in; a browser inside an app (Instagram, Facebook, TikTok), which can't share a
+  // file, shows it to press and hold; a computer puts it on the clipboard as the chat opens, to paste in.
+  const files = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['.'], 'x.png', { type: 'image/png' })] })); } catch (e) { return false; } })();
+  const coarse = matchMedia('(pointer: coarse)').matches, clip = !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem);
+  const paste = /Mac|iP(hone|ad)/.test(navigator.platform || '') ? '⌘V' : 'Ctrl+V';
+  const tidy = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const day = (d) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+  const store = {
+    get() { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.name ? v : null; } catch (e) { return null; } },
+    set(v) { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch (e) {} },
+  };
+  const ctx = document.createElement('canvas').getContext('2d');
+  const em = (t, fam) => { ctx.font = `800 100px ${fam}`; return ctx.measureText(t).width / 100 - .035 * t.length; };   // width in em, with the name's tracking
+  function rows(name) {   // the name as large as the face allows: one line, or two at the best space when it is long
+    const fam = getComputedStyle(nameEl).fontFamily, one = Math.min(17, 76 / em(name, fam));
+    let best = { rows: [name], cqw: one };
+    if (one < 11.5 && name.includes(' ')) {
+      const w = name.split(' ');
+      for (let i = 1; i < w.length; i++) {
+        const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), cqw = Math.min(14, 72 / Math.max(em(a, fam), em(b, fam)));
+        if (cqw > best.cqw) best = { rows: [a, b], cqw };
+      }
+    }
+    return best;
+  }
+  const subOf = (r) => r.what ? r.what.replace(/[.!?]+$/, '') : `Stamped ${day(new Date(r.at))}`;
+  const message = (r) => `Hi Eccentric Reach! I just stamped ${r.name} into your open slot.${r.what ? `\nWhat it should do: ${r.what.replace(/[.!?]+$/, '')}.` : ''}\nCan we talk about building it?`;
+  function fill(r) {   // everything but the stamp itself
+    const L = rows(r.name);
+    nameEl.innerHTML = L.rows.map(esc).join('<br>');
+    nameEl.style.setProperty('--fs', `${L.cqw.toFixed(2)}cqw`);
+    subEl.textContent = subOf(r);
+    note.innerHTML = `<span class="nm">${esc(r.name)}</span><small>stamped into the slot</small>`;
+    const text = encodeURIComponent(message(r));
+    sends.forEach((a) => {
+      a.href = a.dataset.send === 'wa' ? `https://wa.me/${NUMBER}?text=${text}` : `https://t.me/${TG}?text=${text}`;
+      if (!coarse) { a.target = '_blank'; a.rel = 'noopener'; }   // a computer keeps this page open beside the chat
+    });
+    show(r);
+    form.hidden = true; done.hidden = false;
+  }
+  function stamp(animate) {
+    medal.hidden = false;
+    if (!animate || still) return;
+    medal.classList.remove('hit'); void medal.offsetWidth; medal.classList.add('hit');
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = tidy(form.elements.name.value), what = tidy(form.elements.what.value);
+    if (!name) { form.classList.add('err'); form.elements.name.focus(); return; }
+    form.classList.remove('err');
+    const r = { name, what, at: new Date().toISOString() };
+    store.set(r); fill(r); prep(r);
+    if (document.activeElement) document.activeElement.blur();   // on a phone: the keyboard goes, so the stamp is seen
+    const b = fig.getBoundingClientRect(), away = b.top < 0 || b.bottom > innerHeight;
+    if (away) { fig.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => stamp(true), still ? 0 : 560); } else stamp(true);
+  });
+  form.elements.name.addEventListener('input', () => form.classList.remove('err'));
+  again.addEventListener('click', () => {
+    const r = store.get() || {};
+    store.set(null); medal.hidden = true; medal.classList.remove('hit');
+    note.innerHTML = 'Your product<small>this slot is open</small>';
+    done.hidden = true; form.hidden = false;
+    form.elements.name.value = r.name || ''; form.elements.what.value = r.what || ''; form.elements.name.focus();
+  });
+  // the picture: their medallion in our slot, sized for a WhatsApp status (1080 by 1920)
+  const MARK = 'M970.707 374.119L1071.214 474.625L825.836 707.574L732.053 713.284L737.644 619.382L820.479 532.211A202.712 200.989 0 1 0 922.157 642.999L995.831 579.631A341.146 341.146 0 1 1 886.812 462.406Z';
+  function spaced(g, t, x, y, ls, align) {   // canvas letter-spacing that works in every browser: one character at a time
+    const ws = [...t].map((c) => g.measureText(c).width), total = ws.reduce((a, b) => a + b, 0) + ls * (ws.length - 1);
+    let at = align === 'center' ? x - total / 2 : x;
+    g.textAlign = 'left'; [...t].forEach((c, i) => { g.fillText(c, at, y); at += ws[i] + ls; });
+    return total;
+  }
+  function wrap(g, t, max, ls) {   // greedy lines, then balanced when it makes two or more
+    const wid = (x) => g.measureText(x).width + ls * x.length, words = t.split(' '), out = [];
+    let line = '';
+    for (const w of words) { const test = line ? `${line} ${w}` : w; if (line && wid(test) > max) { out.push(line); line = w; } else line = test; }
+    if (line) out.push(line);
+    if (out.length < 2) return out;
+    const n = out.length, memo = new Map();
+    const solve = (i, k) => {
+      if (k === 1) { const l = words.slice(i).join(' '); return { m: wid(l), lines: [l] }; }
+      const key = i * 9 + k; if (memo.has(key)) return memo.get(key);
+      let best = { m: Infinity, lines: [] };
+      for (let j = i + 1; j <= words.length - k + 1; j++) { const l = words.slice(i, j).join(' '), w = wid(l); if (w > max) break; const rest = solve(j, k - 1), m = Math.max(w, rest.m); if (m < best.m) best = { m, lines: [l, ...rest.lines] }; }
+      memo.set(key, best); return best;
+    };
+    const b = solve(0, n); return b.lines.length === n && b.m <= max ? b.lines : out;
+  }
+  async function draw(r) {
+    await document.fonts.ready;
+    const im = fig.querySelector('img'), img = new Image(); img.src = im.currentSrc || im.src; await img.decode();
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; const g = cv.getContext('2d');
+    const sans = getComputedStyle(nameEl).fontFamily, mono = getComputedStyle(subEl).fontFamily;
+    g.fillStyle = '#00073e'; g.fillRect(0, 0, 1080, 1920); g.drawImage(img, 0, 0, 1080, 1350);
+    const cx = 539.8, cy = 680.1, R = 388.5, W = 2 * R, u = W / 100;   // the face, exactly where the picture's empty face is
+    const fg = g.createRadialGradient(cx, cy - .12 * R, 0, cx, cy, R);
+    [[0, '#4a4643'], [.52, '#43403d'], [.86, '#3b3835'], [1, '#2c2825']].forEach(([o, c]) => fg.addColorStop(o, c));
+    g.fillStyle = fg; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.fill();
+    const L = rows(r.name), F = L.cqw * u, subF = 3.5 * u, noF = 3.9 * u, gap = 3.4 * u;
+    g.font = `600 ${subF}px ${mono}`; const subLines = wrap(g, subOf(r).toUpperCase(), 70 * u, .14 * subF);
+    const H = noF + gap + L.rows.length * F * .98 + gap + subLines.length * subF * 1.4;
+    let y = cy - H / 2; g.textBaseline = 'top';
+    g.font = `600 ${noF}px ${mono}`; g.fillStyle = '#d4a548'; spaced(g, 'SLOT 04', cx, y, .24 * noF, 'center'); y += noF + gap;
+    g.font = `800 ${F}px ${sans}`;
+    for (const row of L.rows) {
+      const tw = g.measureText(row).width - .035 * F * row.length, lg = g.createLinearGradient(cx - tw / 2, 0, cx + tw / 2, 0);
+      lg.addColorStop(0, '#ffc69b'); lg.addColorStop(.52, '#f6f1ef'); lg.addColorStop(1, '#bcd2ff'); g.fillStyle = lg;
+      spaced(g, row, cx, y, -.035 * F, 'center'); y += F * .98;
+    }
+    y += gap; g.font = `600 ${subF}px ${mono}`; g.fillStyle = 'rgba(241,243,255,.86)';
+    for (const line of subLines) { spaced(g, line, cx, y, .14 * subF, 'center'); y += subF * 1.4; }
+    g.font = `600 27px ${mono}`; g.fillStyle = '#d4a548'; spaced(g, `SLOT 04 · STAMPED ${day(new Date(r.at))}`, 80, 1418, 5.2);
+    let size = 96; g.font = `800 ${size}px ${sans}`; while (g.measureText(r.name).width > 920 && size > 44) { size -= 4; g.font = `800 ${size}px ${sans}`; }
+    g.fillStyle = '#f1f3ff'; spaced(g, r.name, 80, 1474, -.03 * size);
+    g.font = `700 54px ${sans}`; g.fillStyle = '#a9b3e3'; g.fillText('is in our open slot.', 80, 1474 + size * 1.06);
+    g.font = `500 34px ${sans}`; g.fillStyle = 'rgba(241,243,255,.82)'; g.fillText('Name yours, and the press stamps it in.', 80, 1474 + size * 1.06 + 96);
+    g.save(); g.translate(80, 1762); g.scale(84 / 713.88, 84 / 713.88); g.translate(-357.337, -374.119); g.fillStyle = '#ff6600'; g.fill(new Path2D(MARK)); g.restore();
+    g.font = `700 40px ${sans}`; g.fillStyle = '#f1f3ff'; g.fillText('Eccentric Reach', 190, 1766);
+    g.font = `500 29px ${mono}`; g.fillStyle = '#a9b3e3'; g.fillText('eccentric-reach.github.io/#slot', 190, 1816);
+    return cv;
+  }
+  function show(r, how) {   // what the panel says and offers: before the chat opens, and after
+    const app = APP[r.sent], next = coarse && !!app;   // on a phone, once the chat is open, the picture is the next step
+    said.textContent = how === 'copied' ? `Your picture is copied. In the chat, press ${paste} to add it, then send it with your idea.`
+      : how === 'saved' ? 'Your picture is saved to your downloads. Drag it into the chat, then send it with your idea.'
+      : next ? (files ? `Sent your idea? Now the picture: tap below, choose ${app}, and our chat is at the top.` : `Sent your idea? Now the picture: tap below, press and hold it to save it, then add it in the ${app} chat.`)
+      : `${r.name} is in the slot. Send it to us: the chat opens with your idea already written, ${coarse ? 'and the picture follows in one more tap.' : clip ? 'and your picture goes on your clipboard, ready to paste in.' : 'and your picture is saved to your downloads, ready to drag in.'}`;
+    sends.forEach((a) => { a.classList.toggle('go', !next); a.classList.toggle('quiet', next); });
+    shareBtn.className = `btn ${next ? 'go' : 'quiet'}`;
+    shareBtn.replaceChildren(...(next ? [done.querySelector(`[data-send="${r.sent}"] svg`).cloneNode(true), files ? 'Now send the picture' : 'Now save the picture'] : [files ? 'Share the picture' : 'Save the picture']));
+    if (next) actions.prepend(shareBtn); else actions.append(shareBtn);
+  }
+  let pic = null;   // the picture, drawn ahead, so a tap hands it over at once: a share sheet and the clipboard won't wait for it
+  const keyOf = (r) => `${r.name}\n${r.what}\n${r.at}`;
+  const fileName = (r) => `${r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-product'}-in-the-open-slot.png`;
+  function prep(r) {
+    const key = keyOf(r);
+    if (!pic || pic.key !== key) {
+      const mine = { key, out: null };
+      mine.p = draw(r).then((cv) => new Promise((res) => cv.toBlob((blob) => res({ cv, blob }), 'image/png')));
+      mine.p.then((o) => { mine.out = o; }, () => { if (pic === mine) pic = null; });
+      pic = mine;
+    }
+    return pic.p;
+  }
+  const ready = (r) => (pic && pic.key === keyOf(r) && pic.out) || null;
+  function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+  function handOver(r) {   // a computer: the picture onto the clipboard as the chat opens; if that is refused, a download
+    const o = ready(r), p = prep(r).then((x) => x.blob), save = () => p.then((b) => { download(b, fileName(r)); show(r, 'saved'); });
+    if (!clip) { save(); return; }
+    try { navigator.clipboard.write([new ClipboardItem({ 'image/png': o ? o.blob : p })]).then(() => show(r, 'copied'), save); } catch (e) { save(); }
+  }
+  function view(o) {   // a browser inside an app: the picture itself, to press and hold and save
+    let box = document.querySelector('.pic-view');
+    if (!box) {
+      box = document.createElement('div'); box.className = 'pic-view'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Your picture');
+      box.innerHTML = '<img alt="Your product in our open slot"><p>Press and hold the picture to save it, then add it in the chat.</p><button class="btn quiet" type="button">Done</button>';
+      document.body.append(box); box.querySelector('button').addEventListener('click', () => { box.hidden = true; });
+    }
+    box.querySelector('img').src = o.cv.toDataURL('image/jpeg', .9); box.hidden = false; box.querySelector('button').focus();
+  }
+  sends.forEach((a) => a.addEventListener('click', () => {   // the chat opens by the link itself; this only remembers it and hands over the picture
+    const r = store.get(); if (!r) return;
+    r.sent = a.dataset.send; store.set(r);
+    if (coarse) show(r); else handOver(r);
+  }));
+  shareBtn.addEventListener('click', async () => {
+    const r = store.get(); if (!r) return;
+    shareBtn.disabled = true;
+    try {
+      const o = ready(r) || await prep(r), toUs = coarse && r.sent;
+      const text = toUs ? `${r.name}, stamped into your open slot.` : `I just stamped ${r.name} into Eccentric Reach's open slot: https://eccentric-reach.github.io/#slot`;
+      if (files) await navigator.share({ files: [new File([o.blob], fileName(r), { type: 'image/png' })], text });
+      else if (coarse) view(o);
+      else download(o.blob, fileName(r));
+    } catch (e) { /* they closed the share sheet */ }
+    shareBtn.disabled = false;
+  });
+  if ('IntersectionObserver' in window) new IntersectionObserver((list) => { const r = store.get(); if (r && list.some((e) => e.isIntersecting)) prep(r); }, { rootMargin: '600px 0px' }).observe(done);   // drawn once the panel is near, not at every load
+  const kept = store.get();
+  if (kept) { fill(kept); stamp(false); }
+})();
+
+// on a phone, once the first screen has gone, the one button waits at the bottom until the slot is in view
+(() => {
+  const dock = document.querySelector('.dock'), first = document.querySelector('.hero .actions'), own = [document.getElementById('slot'), document.querySelector('.end')];
+  if (!dock || !first || own.some((x) => !x) || !('IntersectionObserver' in window)) return;
+  let gone = false; const near = new Set();   // the slot itself, or the closing section with its own button
+  const set = () => dock.classList.toggle('on', gone && !near.size);
+  new IntersectionObserver(([e]) => { gone = !e.isIntersecting && e.boundingClientRect.top < 0; set(); }).observe(first);
+  const io = new IntersectionObserver((list) => { list.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target))); set(); }, { rootMargin: '0px 0px -25% 0px' });
+  own.forEach((x) => io.observe(x));
+})();
+</script>
+</body>
+</html>
