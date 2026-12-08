@@ -18,8 +18,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/HankenGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero-mark-shut.webp" as="image" media="(min-width:761px)">
-<link rel="preload" href="img/hero-mark-tall-shut.webp" as="image" media="(max-width:760px)">
 <link rel="stylesheet" href="fonts/fonts.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -59,10 +57,9 @@ p{margin:0}
 .hero-pin{position:relative;min-height:max(720px,100vh);display:flex;align-items:flex-end;padding:0 var(--gut) clamp(44px,9vh,96px);overflow:hidden;isolation:isolate}
 .hero-veil{position:absolute;inset:0;z-index:2;background:var(--night);opacity:0;pointer-events:none}
 .hero-machine{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:#00073e url(img/machine-wide.webp) center/cover no-repeat}
-.hero-img{--s:min(1080px,80vw,118vh);position:absolute;z-index:-1;left:calc(69% - var(--s) / 2);top:calc(47% - var(--s) / 2);width:var(--s);height:var(--s);margin:0;
-  -webkit-mask:radial-gradient(closest-side,#000 79%,transparent);mask:radial-gradient(closest-side,#000 79%,transparent)}
+.hero-img{--s:min(1080px,80vw,118vh);position:absolute;z-index:-1;left:calc(69% - var(--s) / 2);top:calc(47% - var(--s) / 2);width:var(--s);height:var(--s);margin:0}
 .hero-img img{width:100%;height:100%;object-fit:cover}
-.hero-open{position:absolute;inset:0}
+.hero-open,.hero-logo{position:absolute;inset:0}   /* the mark itself is exact vector geometry, on top of everything */
 .hero-open img{clip-path:circle(0)}   /* the logo starts shut: the wheel inside shows only once the dive opens it */
 .hero-copy{max-width:40rem}
 .hero h1{font-size:clamp(56px,8.4vw,122px);letter-spacing:-.05em;line-height:.9}
@@ -223,8 +220,7 @@ footer nav{display:flex;gap:20px}
   .top{padding:18px var(--gut)}
   .top nav a:not(.to-contact){display:none}
   .hero-pin{min-height:100svh;padding-bottom:34px}
-  .hero-img{left:0;top:0;width:100%;height:72svh;
-    -webkit-mask:linear-gradient(transparent,#000 10%,#000 62%,transparent);mask:linear-gradient(transparent,#000 10%,#000 62%,transparent)}
+  .hero-img{left:0;top:0;width:100%;height:72svh}
   .hero-img img{object-position:50% 36%}
   .hero-machine{background-image:url(img/machine-tall.webp)}
   .lede{margin-top:20px}
@@ -385,13 +381,17 @@ footer nav{display:flex;gap:20px}
 <section class="hero" id="top">
  <div class="hero-pin">
   <figure class="hero-img">
-    <picture>
-      <source media="(max-width:760px)" srcset="img/hero-mark-tall-shut.webp">
-      <img src="img/hero-mark-shut.webp" alt="The Eccentric Reach mark, stamped in orange on blue paper" width="1080" height="1080" fetchpriority="high">
+    <picture aria-hidden="true">
+      <source media="(max-width:760px)" srcset="img/hero-bg-tall.svg">
+      <img src="img/hero-bg.svg" alt="" width="1080" height="1080">
     </picture>
     <picture class="hero-open" aria-hidden="true">
-      <source media="(max-width:760px)" srcset="img/hero-mark-tall.webp">
-      <img src="img/hero-mark.webp" alt="" width="1080" height="1080" fetchpriority="low">
+      <source media="(max-width:760px)" srcset="img/hero-inside-tall.webp">
+      <img src="img/hero-inside.webp" alt="" width="1080" height="1080" fetchpriority="low">
+    </picture>
+    <picture class="hero-logo">
+      <source media="(max-width:760px)" srcset="img/hero-logo-tall.svg">
+      <img src="img/hero-logo.svg" alt="The Eccentric Reach mark: an orange ring with its hole off-centre, and a bar reaching out of it at 45 degrees" width="1080" height="1080" fetchpriority="high">
     </picture>
   </figure>
   <div class="hero-copy">
@@ -955,12 +955,12 @@ const CALL = (() => {
   const svg = document.createElementNS(NS, 'svg');
   layer.append(svg); pin.insertBefore(layer, copy);
   const mk = (tag, attrs, into) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); (into || svg).append(n); return n; };
-  // measured on the renders, as fractions of the picture. The mark is itself an eccentric: its hole sits 0.13 of the
-  // ring's radius off-centre, at 45 degrees, the same way the arrow points.
-  const GEO = { wide: { ring: [.4752, .5092], hole: [.5017, .4822], tip: [.7102, .1926] }, tall: { ring: [.4752, .4599], hole: [.5017, .4405], tip: [.7102, .2320] }, R: .2955 };
+  // measured on the logo itself, as fractions of the picture. The mark is itself an eccentric: its hole sits 0.14 of the
+  // ring's radius off-centre at 45 degrees, the bar starts at the hole's centre, and points the same way.
+  const GEO = { wide: { ring: [.47302, .51222], hole: [.5023, .48292], tip: [.75318, .23205] }, tall: { ring: [.47302, .46213], hole: [.5023, .44104], tip: [.75318, .26041] }, R: .29638 };
   const items = [
     { key: 'band', title: 'AN ECCENTRIC', sub: 'A WHEEL WITH ITS HOLE OFF-CENTRE', phone: false },
-    { key: 'hole', title: 'OFF-CENTRE: e = 0.13 R', sub: 'SCROLL TO OPEN <span class="bob">↓</span>', phone: true, dim: true },
+    { key: 'hole', title: 'OFF-CENTRE: e = 0.14 R', sub: 'SCROLL TO OPEN <span class="bob">↓</span>', phone: true, dim: true },
     { key: 'tip', title: 'REACH: 45°', sub: 'THE WAY THE HOLE LEANS', phone: true },
   ].map((c) => {
     c.g = mk('g', {});
@@ -984,7 +984,26 @@ const CALL = (() => {
   const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
   const boxOf = (el, pad) => ({ x: el.offsetLeft - pad, y: el.offsetTop - pad, w: el.offsetWidth + 2 * pad, h: el.offsetHeight + 2 * pad });
   const cross = (x, y, s) => `M${x - s} ${y}H${x + s}M${x} ${y - s}V${y + s}`;
+  const through = (p, q, b) => { for (let i = 1; i < 32; i++) { const x = p[0] + (q[0] - p[0]) * i / 32, y = p[1] + (q[1] - p[1]) * i / 32; if (x > b.x - 4 && x < b.x + b.w + 4 && y > b.y - 4 && y < b.y + b.h + 4) return true; } return false; };
+  const turn = (a, b, c) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+  const crosses = (p1, p2, p3, p4) => turn(p1, p2, p3) * turn(p1, p2, p4) < 0 && turn(p3, p4, p1) * turn(p3, p4, p2) < 0;
+  // the mark's extent in the tall picture, as fractions: from the top of the bar to the bottom of the ring
+  const MARK = { top: .22897, bottom: .67552, cx: .48674 };
+  function fit() {   // on a phone: the whole mark above the headline, with a row above and below it for the callouts when that costs little
+    for (const k of ['width', 'height', 'left', 'top']) fig.style[k] = '';
+    const nw = img.naturalWidth, nh = img.naturalHeight, W = pin.clientWidth;
+    if (!nw || W > 760 || nh < nw * 1.2) return;
+    const bw = fig.offsetWidth, bh = fig.offsetHeight, s0 = Math.max(bw / nw, bh / nh), mh = (MARK.bottom - MARK.top) * nh;
+    const oy = (bh - nh * s0) * parseFloat(getComputedStyle(img).objectPosition.split(' ')[1]) / 100;
+    const head = ((document.querySelector('.top') || {}).offsetHeight || 66) + 6, floor = copy.offsetTop - 16, room = floor - head, row = 52;
+    const bare = Math.min(s0, room / mh), plan = [2, 1, 0].map((n) => ({ n, s: Math.min(s0, (room - n * row) / mh) })).find((o) => o.s >= .9 * bare);
+    const above = plan.n === 2 ? row : 0, below = plan.n ? row : 0;
+    if (oy + MARK.top * nh * s0 >= head + above && oy + MARK.bottom * nh * s0 <= floor - below) return;   // it fits as it is
+    const s = plan.s, r = room - above - below;
+    Object.assign(fig.style, { width: `${(nw * s).toFixed(1)}px`, height: `${(nh * s).toFixed(1)}px`, left: `${(W / 2 - MARK.cx * nw * s).toFixed(1)}px`, top: `${(head + above + (r - mh * s) / 2 - MARK.top * nh * s).toFixed(1)}px` });
+  }
   function layout() {   // where each callout goes on this screen: clear of the headline, the header and each other
+    fit();
     const nw = img.naturalWidth, nh = img.naturalHeight;
     if (!nw) return false;
     const W = pin.clientWidth, H = pin.clientHeight, phone = W < 761, G = nh > nw * 1.2 ? GEO.tall : GEO.wide;
@@ -994,7 +1013,7 @@ const CALL = (() => {
     const P = ([fx, fy]) => [ox + fx * dw, oy + fy * dh];
     const ring = P(G.ring), hole = P(G.hole), R = GEO.R * dw;
     const at = { band: [ring[0] - .608 * R, ring[1] + .608 * R], hole, tip: P(G.tip) };   // the band where the ring is thickest
-    const keep = [boxOf(copy, 18), { x: 0, y: 0, w: W, h: phone ? 66 : 84 }];
+    const base = [boxOf(copy, 18), { x: 0, y: 0, w: W, h: phone ? 66 : 84 }];
     // the bar: a capsule along its 45-degree axis from the hole's centre, 0.36 of the picture's width long, 0.07 either side
     const ux = Math.SQRT1_2, uy = -Math.SQRT1_2, aL = .36 * dw, rA = .07 * dw;
     const onArrow = (x, y) => { const t = Math.max(0, Math.min(aL, (x - hole[0]) * ux + (y - hole[1]) * uy)); return Math.hypot(x - hole[0] - t * ux, y - hole[1] - t * uy) < rA + 8; };
@@ -1003,30 +1022,49 @@ const CALL = (() => {
       for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { const x = b.x + b.w * (i + .5) / 6, y = b.y + b.h * (j + .5) / 3; if (Math.hypot(x - ring[0], y - ring[1]) < R + 10 || onArrow(x, y)) n++; }
       return n / 18;
     };
-    let order = 0;
-    for (const c of items) {
-      c.lab.classList.toggle('ph', phone);
-      c.on = !phone || c.phone;
-      if (!c.on) continue;
-      const w = c.lab.offsetWidth, h = c.lab.offsetHeight, a = at[c.key];
+    const live = items.filter((c) => { c.lab.classList.toggle('ph', phone); return (c.on = !phone || c.phone); });
+    live.forEach((c) => { c.w = c.lab.offsetWidth; c.h = c.lab.offsetHeight; });
+    const spot = (c, keep, legs) => {   // the best place for one label, given the ones already placed
+      const w = c.w, h = c.h, a = at[c.key];
       let best = null;
-      for (const deg of [-100, -90, -80, -60, -40, -20, 0, 20, 40, 60, 80, 90, 100, 120, 140, 160, 180, 200, 220, 240]) {
-        for (const L of (c.key === 'tip' ? [34, 56, 84, 120, 170] : [60, 110, 170, 240, 320, 400])) {
+      const degs = phone ? Array.from({ length: 36 }, (_, i) => -100 + 10 * i) : [-100, -90, -80, -60, -40, -20, 0, 20, 40, 60, 80, 90, 100, 120, 140, 160, 180, 200, 220, 240];
+      const lens = c.key === 'tip' ? (phone ? [34, 45, 56, 70, 84, 100, 120, 145, 170] : [34, 56, 84, 120, 170]) : (phone ? [60, 80, 100, 120, 140, 155, 170, 185, 200, 220, 240, 280, 320] : [60, 110, 170, 240, 320, 400]);
+      for (const deg of degs) {   // a phone has little room, so it looks more finely
+        for (const L of lens) {
           const rad = deg * Math.PI / 180, cs = Math.cos(rad), k = [a[0] + cs * L, a[1] + Math.sin(rad) * L];
           const side = Math.abs(cs) < .3 ? 0 : cs > 0 ? 1 : -1;   // 0: a near-vertical leader, with the label centred on it
           const b = { x: side === 0 ? k[0] - w / 2 : side > 0 ? k[0] + 8 : k[0] - 8 - w, y: k[1] - 19, w, h };
+          // a sideways leader meets the rule between title and subtitle; an upright one stops at the label's near edge
+          // and the rule runs there instead, so no line ever crosses the words
+          const e = side !== 0 ? k : [k[0], a[1] < k[1] ? b.y - 4 : b.y + b.h + 4];
           if (b.x < 10 || b.y < 10 || b.x + b.w > W - 10 || b.y + b.h > H - 10 || keep.some((o) => hit(o, b))) continue;
-          const score = overRing(b) * 10 + L / 160 + Math.abs(Math.abs(deg > 90 ? 180 - deg : deg) - 40) / 120;
-          if (!best || score < best.score) best = { score, k, side, b };
+          if (keep.some((o) => through(a, e, o)) || legs.some(([p, q]) => through(p, q, b) || crosses(p, q, a, e))) continue;   // no line through a label, nor across another line
+          const on = overRing(b);
+          if (on > (phone ? .12 : .5)) continue;   // a label is never laid over the mark: better left out
+          const score = on * 10 + L / 160 + Math.abs(Math.abs(deg > 90 ? 180 - deg : deg) - 40) / 120;
+          if (!best || score < best.score) best = { score, k, e, side, b };
         }
       }
+      return best;
+    };
+    const orders = (l) => l.length < 2 ? [l] : l.flatMap((x, i) => orders(l.filter((_, j) => j !== i)).map((r) => [x, ...r]));
+    let plan = null;
+    for (const seq of orders(live)) {   // try every order of placing them, and keep the arrangement that is best overall
+      const keep = [...base], legs = [], pick = new Map();
+      let total = 0;
+      for (const c of seq) { const sp = spot(c, keep, legs); if (!sp) { total += 50; continue; } pick.set(c, sp); keep.push(sp.b); legs.push([at[c.key], sp.e]); total += sp.score; }
+      if (!plan || total < plan.total - 1e-9) plan = { total, pick };
+    }
+    let order = 0;
+    for (const c of items) {
+      if (!c.on) continue;
+      const best = plan && plan.pick.get(c);
       c.on = !!best;
       if (!best) continue;
-      keep.push(best.b);
       c.order = order++;
-      const k = best.k, end = [k[0] + best.side * (w + 16), k[1]];
-      c.path.setAttribute('d', best.side === 0 ? `M${a[0]} ${a[1]}L${k[0]} ${k[1]}M${k[0] - w / 2 - 8} ${k[1]}H${k[0] + w / 2 + 8}` : `M${a[0]} ${a[1]}L${k[0]} ${k[1]}L${end[0]} ${end[1]}`);
-      c.len = Math.hypot(k[0] - a[0], k[1] - a[1]) + w + 16;
+      const a = at[c.key], w = c.w, k = best.k, e = best.e, end = [k[0] + best.side * (w + 16), k[1]];
+      c.path.setAttribute('d', best.side === 0 ? `M${a[0]} ${a[1]}L${e[0]} ${e[1]}M${k[0] - w / 2 - 8} ${e[1]}H${k[0] + w / 2 + 8}` : `M${a[0]} ${a[1]}L${k[0]} ${k[1]}L${end[0]} ${end[1]}`);
+      c.len = Math.hypot(e[0] - a[0], e[1] - a[1]) + w + 16;
       c.path.style.strokeDasharray = c.len;
       c.lab.style.transform = `translate(${best.b.x.toFixed(1)}px, ${best.b.y.toFixed(1)}px)`;
       c.lab.style.textAlign = best.side === 0 ? 'center' : best.side > 0 ? 'left' : 'right';
@@ -1076,7 +1114,7 @@ const CALL = (() => {
   }
   if (img.complete) document.fonts.ready.then(start); else img.addEventListener('load', () => document.fonts.ready.then(start));
   addEventListener('resize', () => { if (laid && layout()) draw(performance.now()); });
-  return { retract(k) { if (Math.abs(k - retract) > .001) { retract = k; if (!raf) draw(performance.now()); } } };
+  return { fit, retract(k) { if (Math.abs(k - retract) > .001) { retract = k; if (!raf) draw(performance.now()); } } };
 })();
 
 // motion: the dive into the logo, the header's eccentric, the services' camshaft, and each part's entrance
@@ -1099,7 +1137,7 @@ const CALL = (() => {
   const copy = document.querySelector('.hero-copy'), veil = document.querySelector('.hero-veil'), icon = document.querySelector('.brand img');
   const machine = document.querySelector('.hero-machine');
   const offer = document.querySelector('.offer'), cards = [...offer.children];
-  const openImg = fig.querySelector('.hero-open img');
+  const openImg = fig.querySelector('.hero-open img'), openPic = fig.querySelector('.hero-open');
   let hole = null, lastOpen = -1;
   function aperture(o) {   // as in the film's iris: a nine-sided opening on the ring's hole that turns as it grows
     const r = o * hole.r * 1.22, th = -Math.PI / 2 + o * Math.PI / 3, pts = [];
@@ -1108,14 +1146,16 @@ const CALL = (() => {
   }
   function origin() {   // the dive zooms about the hole in the logo's ring, wherever the picture puts it on this screen
     const nw = img.naturalWidth, nh = img.naturalHeight; if (!nw) return;
+    if (CALL) CALL.fit();   // a short phone fits the whole mark above the headline first
     const bw = img.offsetWidth, bh = img.offsetHeight, tall = nh > nw * 1.2;
-    const hx = tall ? 546 / 1080 : .5056, hy = tall ? 658 / 1500 : .4796;   // measured on the renders
+    const hx = .5023, hy = tall ? .44104 : .48292, ha = .17611, hb = .17462;   // the hole: an ellipse, measured on the logo to a tenth of a pixel
     const s = Math.max(bw / nw, bh / nh), dw = nw * s, dh = nh * s, op = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
-    hole = { x: (bw - dw) * op[0] + hx * dw, y: (bh - dh) * op[1] + hy * dh, r: 186 / 1080 * dw }; lastOpen = -1;   // the ring's hole, on this screen
+    hole = { x: (bw - dw) * op[0] + hx * dw, y: (bh - dh) * op[1] + hy * dh, r: ha * dw }; lastOpen = -1;   // the ring's hole, on this screen
+    openPic.style.clipPath = `ellipse(${(ha * dw + 1).toFixed(1)}px ${(hb * dw + 1).toFixed(1)}px at ${hole.x.toFixed(1)}px ${hole.y.toFixed(1)}px)`;   // the film shows only inside the hole, tucked a pixel under the ring's edge
     fig.style.transformOrigin = `${hole.x}px ${hole.y}px`;
   }
   if (img.complete) origin(); else img.addEventListener('load', origin);
-  addEventListener('resize', origin);
+  addEventListener('resize', origin); document.fonts.ready.then(origin);   // the headline's real font can change the room above it
   // the products index like the film's Geneva drive, turned by your scroll: a lurch in (slow, fast, slow), still while
   // centred, a lurch out. The star's angle is the real Geneva law for four slots: tan b = sin a / (sqrt 2 - cos a).
   const geneva = (x) => { const a = (x - .5) * Math.PI / 2; return (Math.atan2(Math.sin(a), Math.SQRT2 - Math.cos(a)) + Math.PI / 4) / (Math.PI / 2); };
