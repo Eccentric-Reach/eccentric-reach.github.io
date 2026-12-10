@@ -98,8 +98,15 @@ p{margin:0}
 .hero-open,.hero-logo{position:absolute;inset:0}   /* the mark itself is exact vector geometry, on top of everything */
 .hero-open img{clip-path:circle(0)}   /* the logo starts shut: the wheel inside shows only once the dive opens it */
 .hero-copy{max-width:40rem}
-.hero h1{font-size:clamp(56px,8.4vw,122px);letter-spacing:-.05em;line-height:.9}
+.hero h1{font-size:clamp(56px,min(8.4vw,12.4vh),122px);letter-spacing:-.05em;line-height:.9}
 .hero h1 span{color:var(--ember)}
+/* the headline takes turns: the brand's line, then the offer, each decoding out of the code. Both stand in one box as tall
+   as the longer one, so nothing around them moves when they switch */
+.hero .flip{display:grid}
+.hero .flip>span{grid-area:1/1;align-self:end}
+.hero .lede.flip>span{align-self:start}
+.hero .flip>span:not(.on){visibility:hidden}
+.hero h1 .say{color:var(--chalk);text-wrap:balance}   /* even lines: "Persuasive / by nature." */
 .lede{margin-top:28px;font-size:clamp(19px,1.65vw,23px);line-height:1.45;max-width:27em}
 
 /* the machine: one wheel position per screen */
@@ -166,6 +173,27 @@ button.btn{border:0;cursor:pointer;background:none}
 .pic-view p{color:var(--chalk);font:600 17px/1.45 var(--sans);max-width:22em}
 
 /* the film */
+/* the offer: every build comes with its first ads, drawn as the kit's own plan, each format to scale */
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,100px);align-items:center;padding:clamp(100px,15vh,170px) var(--gut) 0}
+.kit h2{text-wrap:balance;max-width:12em}
+.kit-sub{margin-top:20px;font-size:clamp(18px,1.6vw,22px);color:var(--haze);max-width:30em}
+.kit .facts{margin-top:26px}
+.kit .facts b{color:var(--chalk);font-weight:700}
+.kit-note{margin-top:16px;color:var(--haze);font:500 14.5px var(--mono)}
+.kit-plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:clamp(10px,1.4vw,20px);margin:0}
+.kit-plan .fr{display:grid;gap:10px;color:var(--haze);font:500 11.5px/1.35 var(--mono);text-decoration:none}
+.kit-plan .box{position:relative;display:grid;place-items:center;border:1.5px dashed rgba(212,165,72,.72);border-radius:10px;overflow:hidden;color:rgba(212,165,72,.92);font:600 11px var(--mono);letter-spacing:.03em;text-align:center}
+.kit-plan .s916 .box{aspect-ratio:9/16}.kit-plan .s45 .box{aspect-ratio:4/5}.kit-plan .s11 .box{aspect-ratio:1}
+.kit-plan .vid .box{border-style:solid;border-color:rgba(212,165,72,.9);box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+.kit-plan .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kit-plan .kplay{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;
+  background:radial-gradient(circle at 50% 28%,#ffa060,#ff7a24 56%,#ef5d0c);box-shadow:inset 0 1px 0 rgba(255,234,212,.72),0 3px 0 #b4470a,0 10px 22px -8px rgba(255,106,26,.7)}
+.kit-plan .kplay svg{width:14px;height:14px;margin-left:3px}
+.kit-plan .fr b{display:block;color:var(--chalk);font:700 13.5px/1.3 var(--sans);letter-spacing:0}
+.promise{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:22px 44px;margin-top:clamp(8px,2vh,24px);padding:clamp(24px,3vw,38px);border-radius:18px;
+  background:linear-gradient(160deg,rgba(18,40,150,.4),rgba(4,10,54,.55));box-shadow:inset 0 0 0 1px rgba(212,165,72,.42)}
+.promise h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;line-height:1.1}
+.promise p{margin-top:12px;color:var(--haze);font-size:17px;max-width:42em}
 .film{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:start;padding:clamp(100px,15vh,170px) var(--gut) clamp(50px,7vh,80px);
   background:radial-gradient(52% 64% at 74% 50%,rgba(10,31,134,.6),transparent 72%)}
 .film-copy p{margin-top:22px;font-size:clamp(18px,1.5vw,21px);color:var(--haze);max-width:29em}
@@ -301,6 +329,7 @@ footer nav{display:flex;gap:20px}
   .hero-img img{object-position:50% 36%}
   .hero-machine{background-image:url(img/machine-tall.webp)}
   .lede{margin-top:20px}
+  .hero h1{font-size:clamp(42px,12.6vw,56px)}
   .actions{margin-top:28px}
   .btn{min-height:50px;padding:0 20px}
   .step{grid-template-columns:minmax(0,1fr);min-height:0;gap:4px;padding:24px var(--gut) 72px}
@@ -313,6 +342,14 @@ footer nav{display:flex;gap:20px}
   .step-copy>h3{grid-column:2}
   .stamp .btn,.stamped .btn{justify-self:stretch;justify-content:center;flex:1 1 auto}
   .stamped .actions{grid-template-columns:minmax(0,1fr)}
+  .kit{grid-template-columns:minmax(0,1fr);gap:34px}
+  .kit-plan{gap:8px}
+  .kit-plan .fr{font-size:10px;gap:8px}
+  .kit-plan .fr b{font-size:12px}
+  .kit-plan .box{font-size:9.5px}
+  .kit-plan .kplay{width:34px;height:34px}
+  .promise{grid-template-columns:minmax(0,1fr)}
+  .promise .btn{justify-self:stretch;justify-content:center}
   .mx-lab{white-space:normal;max-width:min(132px,34vw)}   /* the parts' names wrap, so the column stays clear of the machine */
   .lens-back{left:50%;right:auto;transform:translateX(-50%);bottom:22px}
   .film{grid-template-columns:minmax(0,1fr);row-gap:0}
@@ -517,8 +554,8 @@ footer nav{display:flex;gap:20px}
   </figure>
   <div class="hero-copy">
     <button class="look" type="button">Look closer: see how this page is made</button>
-    <h1>Persuasive by nature<span>.</span></h1>
-    <p class="lede">We build software people use, then the landing pages and ads that bring them users.</p>
+    <h1 class="flip"><span class="say on">Persuasive by nature<span>.</span></span><span class="say" aria-hidden="true">Free ad content for your business<span>.</span></span></h1>
+    <p class="lede flip"><span class="on">We build software people use, then the landing pages and ads that bring them users.</span><span aria-hidden="true">Every app or website we build for a business comes with its first ads: a video ad and three image ads.</span></p>
     <div class="actions">
       <a class="btn go" href="#slot">Tell us what you want built</a>
       <a class="btn quiet" href="#film" data-play><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>Watch the film</a>
@@ -619,11 +656,37 @@ footer nav{display:flex;gap:20px}
           </div>
           <button class="restamp" type="button">Stamp another name</button>
         </div>
-        <p class="detail">We reply with a scope and a price within 24 hours.</p>
+        <p class="detail">Within 24 hours you get a written plan and price for the first part.</p>
         <p class="other">Or reach us directly on <a href="https://wa.me/2347058420004">WhatsApp</a>, by <a href="mailto:info.eccentricreach@gmail.com">email</a> or on <a href="https://t.me/degensupervisor">Telegram</a>.</p>
       </div>
     </li>
   </ol>
+</section>
+
+<section class="kit" id="offer" aria-labelledby="offer-h">
+  <div class="kit-copy">
+    <h2 id="offer-h" data-in="lever">Free ad content for your business.</h2>
+    <p class="kit-sub">Every app or website we build for a business comes with its first ads, made the way we made our own film.</p>
+    <ul class="facts" data-in="steps">
+      <li><b>One video ad,</b> 15 to 20 seconds, vertical.</li>
+      <li><b>Three image ads,</b> for feeds, Stories and WhatsApp Status.</li>
+      <li>Sized for Instagram, Facebook, TikTok and WhatsApp, with one round of changes.</li>
+    </ul>
+    <p class="kit-note">Ad spend and running the ads are separate.</p>
+  </div>
+  <figure class="kit-plan" aria-label="The ads you get: one vertical video ad and three image ads">
+    <a class="fr s916 vid" href="#film" data-play aria-label="Watch our film, 38 seconds"><span class="box"><img src="img/film-poster.webp" alt="" width="720" height="1280" loading="lazy"><i class="kplay"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></i></span><span><b>Video ad</b>15 to 20 s, 9:16</span></a>
+    <div class="fr s45"><span class="box">1080 × 1350</span><span><b>Image ad</b>feeds, 4:5</span></div>
+    <div class="fr s11"><span class="box">1080 × 1080</span><span><b>Image ad</b>feeds, 1:1</span></div>
+    <div class="fr s916"><span class="box">1080 × 1920</span><span><b>Image ad</b>Stories and Status</span></div>
+  </figure>
+  <div class="promise">
+    <div>
+      <h3>You only pay for what you approve.</h3>
+      <p>We split your build into parts, and each part is planned and priced in writing before it starts. You pay half to start it and the rest when you approve it. If it doesn't do what its plan says, we fix it free first.</p>
+    </div>
+    <a class="btn go" href="#slot">Tell us what you want built</a>
+  </div>
 </section>
 
 <section class="film" id="film" aria-labelledby="film-h">
@@ -739,9 +802,9 @@ function press(t) {
       <h3>How we work</h3>
       <ol data-in="stamp">
         <li>A short call or message about what you need.</li>
-        <li>A fixed scope and price, in writing, within 24 hours.</li>
-        <li>50% to start; the first milestone lands in 48 to 72 hours.</li>
-        <li>Daily progress updates; the balance when you approve the delivery.</li>
+        <li>Within 24 hours, a written plan and price for the first part.</li>
+        <li>Half to start it; it lands in 48 to 72 hours, with daily progress updates.</li>
+        <li>The rest when you approve it. Each next part is planned and priced before it starts.</li>
       </ol>
     </div>
     <div class="terms">
@@ -754,7 +817,7 @@ function press(t) {
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="contact-copy">
     <h2 id="contact-h" data-in="lever">Tell us what you want built.</h2>
-    <p>We reply with a scope and a price within 24 hours.</p>
+    <p>Within 24 hours you get a written plan and price for the first part.</p>
     <a class="mail" data-in="stamp" href="mailto:info.eccentricreach@gmail.com">info.eccentricreach<wbr>@gmail.com</a>
     <ul class="tg">
       <li><a href="https://wa.me/2347058420004">+234 705 842 0004</a>Chat with the founder on WhatsApp</li>
@@ -1642,7 +1705,7 @@ const LENS = (() => {
   const NOTES = [   // [what it moves, the line of this page's script that moves it]
     ['.hero-img', "fig.style.transform = e > 0 ? `scale("], ['.hero-pin', 'hole.r * 1.22'], ['[data-geneva]', 'const geneva = (x) =>'],
     ['.offer', 'a camshaft: each card rides its lobe'], ['.brand img', 'icon.style.transform = `rotate('], ['#slot .slot', "medal.classList.add('hit')"],
-    ['.hero h1', "ER.decode(h1, { span: .7 })"], ['#work-h', 'c.at = base + span * Math.abs(i - axle)'], ['.snippet', 'new Worker('],
+    ['.hero h1', "ER.decode(now, { span: .7 })"], ['#work-h', 'c.at = base + span * Math.abs(i - axle)'], ['.snippet', 'new Worker('],
   ];
   const TEXTS = 'h1,h2,h3,p,li,figcaption,dt,dd,label,.btn,button,input,.note,.medal-name,.medal-sub,.co-label,.addr,.mail,small';
   const SEL = `${TEXTS},img,svg,canvas,pre,figure,section,header,footer,nav,form,video,div[class],ul,ol,dl,article`;
@@ -1975,7 +2038,11 @@ const LENS = (() => {
   // plumb. It moves only while the page is at the top; the dive takes it back to its pose first.
   const HB = PHYS.body(), hitCtx = document.createElement('canvas').getContext('2d');
   const MARKD = new Path2D('M766.280 203.461L860.585 297.765L630.350 516.337L542.355 521.695L547.601 433.588L625.324 351.796A190.202 188.585 0 1 0 720.726 455.747L789.853 396.290A320.092 320.092 0 1 1 687.562 286.300Z');   // the wide frame's mark; the tall frame's is 140 px lower
-  let hbRaf = 0, hbLast = 0, grab = null, shown = 0;
+  let hbRaf = 0, hbLast = 0, grab = null, shown = 0, spin = 0;   // spin: the turn the dive gives it, on top of its own swing
+  function turnMark() {   // the mark and its paper turn together on the pin through its hole
+    const a = shown + spin, tf = Math.abs(PHYS.wrap(a)) > 1e-5 ? `rotate(${(a * 180 / Math.PI).toFixed(3)}deg)` : '';
+    logoPic.style.transform = bgPic.style.transform = tf;
+  }
   function onMark(cx, cy) {   // is this point on the orange: the exact shape, turned as it is turned now?
     if (!map || !hole || pTop > .002) return false;
     const r = fig.getBoundingClientRect(), x = cx - r.left - hole.x, y = cy - r.top - hole.y, c = Math.cos(-shown), s = Math.sin(-shown);
@@ -1986,7 +2053,7 @@ const LENS = (() => {
   const heroCopy = document.querySelector('.hero-copy');
   function onWords(cx, cy) {   // on the headline's actual words or a button (not the empty part of their boxes): those win
     const rects = [];
-    for (const el of heroCopy.querySelectorAll('h1, .lede')) { const r = document.createRange(); r.selectNodeContents(el); rects.push(...r.getClientRects()); }
+    for (const el of heroCopy.querySelectorAll('.flip > .on')) { const r = document.createRange(); r.selectNodeContents(el); rects.push(...r.getClientRects()); }
     heroCopy.querySelectorAll('.btn').forEach((b) => rects.push(b.getBoundingClientRect()));
     return rects.some((r) => cx > r.left - 4 && cx < r.right + 4 && cy > r.top - 4 && cy < r.bottom + 4);
   }
@@ -2000,8 +2067,7 @@ const LENS = (() => {
     if (still) { const eq = PHYS.rest(HB.th); if (Math.abs(HB.th - eq) < .03) HB.th = eq; else still = false; }
     if (still && Math.abs(HB.th) > 6.3) HB.th = PHYS.wrap(HB.th);
     shown = HB.th * (1 - clamp(pTop / .03));
-    const tf = Math.abs(PHYS.wrap(shown)) > 1e-5 ? `rotate(${(shown * 180 / Math.PI).toFixed(3)}deg)` : '';
-    logoPic.style.transform = bgPic.style.transform = tf;
+    turnMark();
     if (CALL) CALL.pose(shown, !still, HB.w);
     if (!still || grab) hbRaf = requestAnimationFrame(hbTick);
   }
@@ -2041,12 +2107,29 @@ const LENS = (() => {
   const docTop = (el) => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
   const GEN = [...document.querySelectorAll('[data-geneva]')].map((f) => ({ fig: f, wheel: f.closest('.step').querySelector('.wheel') }));
   const h1 = document.querySelector('.hero h1');
+  // the headline takes turns: the brand's line, then the offer, each decoding out of the code. It switches only while the
+  // top of the page is in view, and rests while the pointer or the keyboard is on the hero's words
+  const flips = [...document.querySelectorAll('.hero .flip')], says = (k) => flips.map((f) => f.children[k]);
+  let flipK = 0, flipT = 0, flipRest = false;
+  const sayNow = () => flips[0].children[flipK];
+  function flipTo(k) {
+    says(flipK).forEach((el) => { ER.undecode(el); el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); });
+    flipK = k;
+    const [now, lede] = says(k);
+    [now, lede].forEach((el) => { el.classList.add('on'); el.removeAttribute('aria-hidden'); });
+    ER.decode(now, { span: .7 });
+    if (lede.animate) lede.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  }
+  function flipLater() { clearTimeout(flipT); flipT = setTimeout(() => { if (pTop < .03 && !document.hidden && !flipRest && !(LENS && LENS.isOpen)) flipTo(1 - flipK); flipLater(); }, flipK ? 7000 : 5200); }
+  heroCopy.addEventListener('pointerenter', () => { flipRest = true; }); heroCopy.addEventListener('pointerleave', () => { flipRest = false; });
+  heroCopy.addEventListener('focusin', () => { flipRest = true; }); heroCopy.addEventListener('focusout', () => { flipRest = false; });
   let heroGone = false;
   let queued = false;
   function frame() {
     queued = false;
     const vh = innerHeight, r = hero.getBoundingClientRect(), sc = -r.top / vh, p = live ? clamp(sc / .75) : clamp(-r.top / Math.max(1, r.height - vh)), e = p * p * (3 - 2 * p);   // live, the dive keeps its old pace
     fig.style.transform = e > 0 ? `scale(${(1 + 9 * Math.pow(e, 1.7)).toFixed(4)})` : '';
+    spin = 2 * Math.PI * seg(p, 0, .62); turnMark();   // diving in, the mark makes a full turn on its hole, the eccentric it is, while the view through the hole stays upright
     const wasTop = pTop < .03; pTop = p; if (wasTop !== (p < .03) || (p > 0 && Math.abs(shown) > 1e-5)) wake();   // the dive sets the mark back in its pose
     copy.style.transform = e > 0 ? `translateY(${(-110 * e).toFixed(1)}px)` : ''; copy.style.opacity = String(1 - Math.min(1, 1.7 * e));
     if (hole) {   // the first steps of the scroll open the logo onto the wheel inside
@@ -2062,7 +2145,7 @@ const LENS = (() => {
       mxWake(); arBtn.classList.toggle('on', !lost && sc > 1.3 && xOut < .03);
     }
     if (CALL) CALL.retract(clamp(p / .07));   // the callouts pull back into the mark as the dive begins
-    if (e > .5) heroGone = true; else if (heroGone && p < .03) { heroGone = false; ER.decode(h1, { span: .7 }); }   // back at the top, the headline decodes again
+    if (e > .5) heroGone = true; else if (heroGone && p < .03) { heroGone = false; ER.decode(sayNow(), { span: .7 }); flipLater(); }   // back at the top, the headline decodes again
     const mids = GEN.map((g) => docTop(g.fig) + g.fig.offsetHeight / 2);   // read every position first, then move (untransformed, so no feedback)
     GEN.forEach((g, k) => {
       const y = (mids[k] - scrollY) / vh, uin = geneva(clamp((1.08 - y) / .48)), uout = geneva(clamp((.36 - y) / .48)), turn = uout - (1 - uin);
@@ -2076,7 +2159,7 @@ const LENS = (() => {
   }
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
   frame();
-  document.fonts.ready.then(() => ER.decode(h1, { span: .7 }));   // the headline decodes out of the code as the page lands
+  document.fonts.ready.then(() => { ER.decode(sayNow(), { span: .7 }); flipLater(); });   // the headline decodes out of the code as the page lands
 })();
 </script>
 </body>
