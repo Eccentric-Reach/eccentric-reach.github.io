@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icon.png">
-<link rel="preload" href="../fonts/HankenGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/EccentricSans-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <script>
 // the ad's angle, read before anything is drawn so the headline never changes in front of anyone: /start/?for=app, page or film
@@ -27,7 +27,8 @@
 <style>
 :root{
   --night:#00073e; --well:#0a1f86; --brass:#d4a548; --ember:#ff7a24; --chalk:#f1f3ff; --haze:#a9b3e3;
-  --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --sans:'Eccentric Sans','Eccentric Fill',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  font-synthesis:style;   /* Eccentric Sans has one weight, the logo's: never fake a bold */
   --gut:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box}
@@ -85,14 +86,14 @@ button.btn{border:0;cursor:pointer;background:none}
 .hero-img img{width:100%;height:100%;object-fit:cover}
 .hero-logo{position:absolute;inset:0}
 .hero-copy{max-width:min(37rem,44vw)}   /* clear of the ring on every desktop width */
-.hero h1{font-size:clamp(38px,4.4vw,68px);letter-spacing:-.045em;line-height:.96;text-wrap:balance}
+.hero h1{font-size:clamp(38px,4.4vw,68px);letter-spacing:-.03em;line-height:.96;text-wrap:balance}
 .hero h1 .dot{color:var(--ember)}
 .lede{margin-top:24px;font-size:clamp(18px,1.55vw,21px);line-height:1.5;color:#dde3fb;max-width:30em}
 .hero .actions{margin-top:30px}
 
 /* sections */
 section{padding:clamp(84px,13vh,150px) var(--gut) 0}
-h2{font-size:clamp(36px,4.6vw,66px);letter-spacing:-.04em;text-wrap:balance;max-width:14em}
+h2{font-size:clamp(36px,4.6vw,66px);letter-spacing:-.03em;text-wrap:balance;max-width:14em}
 .sub{margin-top:18px;font-size:clamp(18px,1.5vw,21px);color:var(--haze);max-width:31em}
 .offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,52px);margin-top:48px}
 .offer article{border-top:2px solid var(--brass);padding-top:24px}
@@ -108,7 +109,7 @@ html[data-angle=app] .offer [data-svc=app],html[data-angle=page] .offer [data-sv
 .note small{display:block;font-size:12.5px;color:var(--haze)}
 .note .nm{display:block;max-width:16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .step-copy{max-width:31rem}
-.step h3{font-size:clamp(38px,4.2vw,60px);letter-spacing:-.045em}
+.step h3{font-size:clamp(38px,4.2vw,60px);letter-spacing:-.03em}
 .what{margin-top:14px;font:600 clamp(19px,1.6vw,22px)/1.3 var(--sans);color:#cdd5f5}
 .big{margin-top:18px;font:800 clamp(24px,2.3vw,32px)/1.12 var(--sans);letter-spacing:-.03em;max-width:16em;text-wrap:pretty}
 .facts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;max-width:29em}
@@ -126,7 +127,7 @@ html[data-angle=app] .offer [data-svc=app],html[data-angle=page] .offer [data-sv
 .pay{margin-top:22px;color:var(--haze);font-size:16.5px;max-width:40em}
 
 /* the open slot: the visitor names their product, the press stamps it onto a medallion, and it goes to us */
-.yours h2{font-size:clamp(40px,4.6vw,64px);letter-spacing:-.045em}
+.yours h2{font-size:clamp(40px,4.6vw,64px);letter-spacing:-.03em}
 .yours .what{color:var(--chalk)}
 .medal{position:absolute;left:14.009%;top:21.602%;width:71.944%;height:57.556%;container-type:inline-size;pointer-events:none}
 .medal-face{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.4cqw;padding:0 9cqw;text-align:center;
