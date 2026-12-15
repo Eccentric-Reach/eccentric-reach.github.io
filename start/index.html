@@ -90,6 +90,10 @@ button.btn{border:0;cursor:pointer;background:none}
 .hero h1 .dot{color:var(--ember)}
 .lede{margin-top:24px;font-size:clamp(18px,1.55vw,21px);line-height:1.5;color:#dde3fb;max-width:30em}
 .hero .actions{margin-top:30px}
+.eyebrow{margin:0 0 14px;font:800 clamp(13px,1.05vw,15px)/1.35 var(--sans);letter-spacing:.015em;text-transform:uppercase;color:var(--ember)}
+.lede .free{color:var(--ember)} .lede .pf{color:var(--chalk)}
+.slots{margin-top:16px;font:600 clamp(16px,1.4vw,18px)/1.45 var(--sans);color:var(--brass)}
+.slots b{color:var(--ember);font-weight:600}
 
 /* sections */
 section{padding:clamp(84px,13vh,150px) var(--gut) 0}
@@ -251,10 +255,14 @@ footer a{color:var(--chalk);text-decoration-color:var(--brass);text-underline-of
     </picture>
   </figure>
   <div class="hero-copy">
-    <h1 id="hero-h"><span data-for="all">We build apps, websites and the ads that sell them<span class="dot">.</span></span><span data-for="app">Your app, built in weekly milestones<span class="dot">.</span></span><span data-for="page">A landing page that sells, live in 72 hours<span class="dot">.</span></span><span data-for="film">Ads that move, written in code<span class="dot">.</span></span></h1>
-    <p class="lede" data-for="all">Tell us what you need. Within 24 hours you get a written plan and price for the first part, and every app or website comes with its first ads free.</p>
-    <p class="lede" data-for="app">Dashboards, platforms, APIs and document tools, from your idea to a live service. Within 24 hours you get a written plan and price for the first part, before you pay anything.</p>
-    <p class="lede" data-for="page">Pages built to turn ad clicks into customers, and the campaigns that send them the right people. Within 24 hours you get a written plan and price for the first part.</p>
+    <p class="eyebrow" data-for="all">Attention: business owners losing customers to competitors online</p>
+    <p class="eyebrow" data-for="app">Attention: founders who need their app built without the drama</p>
+    <p class="eyebrow" data-for="page">Attention: businesses burning ad money on pages that don’t convert</p>
+    <p class="eyebrow" data-for="film">Attention: brands who want ads that stop the scroll</p>
+    <h1 id="hero-h"><span data-for="all">Discover the secret to a website or app that sells for you 24/7 — even while you sleep<span class="dot">.</span></span><span data-for="app">The team that turns your idea into a live app, in weekly milestones<span class="dot">.</span></span><span data-for="page">The landing page that turns ad clicks into paying customers, live in 72 hours<span class="dot">.</span></span><span data-for="film">Ad films so real, people forget they’re watching code<span class="dot">.</span></span></h1>
+    <p class="lede" data-for="all">We build it, launch it, and run your <span class="free">first ad campaign free</span> — from the team behind a platform with <span class="pf">190,000+ transactions</span>. A written plan and price in 24 hours. It works, or we fix it free.</p>
+    <p class="lede" data-for="app">Dashboards, platforms, APIs — your idea to a live service, built by the team behind <span class="pf">190,000+ transactions on 20+ networks</span>. A written plan and price in 24 hours, before you pay a thing. It works, or we fix it free.</p>
+    <p class="lede" data-for="page">A page built to sell, and the campaign that sends it the right people. Your <span class="free">first ad campaign free</span>. Plan and price in 24 hours. It works, or we fix it free.</p>
     <p class="lede" data-for="film">3D product films and ad creatives, made the way we made our own. You approve the look in still frames before anything moves.</p>
     <div class="actions"><a class="btn go" href="#slot">Tell us what you want built</a></div>
   </div>
@@ -357,6 +365,7 @@ footer a{color:var(--chalk);text-decoration-color:var(--brass);text-underline-of
     <div class="step-copy">
       <h2 id="slot-h">This one’s yours.</h2>
       <p class="what">Name what you want built, and we’ll stamp it into the slot.</p>
+      <p class="slots">We take only <b>10 new builds a month</b>, so every client gets our full attention. Claim one of this month’s slots before they’re gone.</p>
       <form class="stamp" novalidate>
         <label><span>Its name</span><input name="name" maxlength="32" placeholder="e.g. MarketPay" autocomplete="off" autocapitalize="words" enterkeyhint="next" required></label>
         <label><span>What should it do?</span><input name="what" maxlength="80" placeholder="e.g. let traders take card payments" autocomplete="off" enterkeyhint="go"></label>
@@ -390,8 +399,8 @@ footer a{color:var(--chalk);text-decoration-color:var(--brass);text-underline-of
 </section>
 
 <section class="end" aria-labelledby="end-h">
-  <h2 id="end-h">Tell us what you want built.</h2>
-  <p class="sub">Within 24 hours you get a written plan and price for the first part.</p>
+  <h2 id="end-h">Your competitor isn’t waiting. Neither should you.</h2>
+  <p class="sub">Only 10 build slots a month. Claim yours, and within 24 hours you get a written plan and price for the first part.</p>
   <div class="actions"><a class="btn go" href="#slot">Stamp it into the slot</a></div>
   <ul class="chat">
     <li><a href="https://wa.me/2347058420004">+234 705 842 0004</a>WhatsApp</li>
